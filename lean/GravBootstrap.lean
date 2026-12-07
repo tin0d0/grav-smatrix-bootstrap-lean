@@ -21,3 +21,7 @@ import GravBootstrap.Unconditional4DSpinning
 import GravBootstrap.CurvedSpacetimeGR
 import GravBootstrap.WorldRecordR3
 import GravBootstrap.NoGo4D
+import GravBootstrap.TidalLoveAndExtremalKerr
+import GravBootstrap.StringCornerSiege
+import GravBootstrap.SharpUnconditionalAndLoops
+import GravBootstrap.CosmicCausalityCage

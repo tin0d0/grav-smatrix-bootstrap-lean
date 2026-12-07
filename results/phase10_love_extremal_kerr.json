@@ -1,0 +1,240 @@
+{
+  "phase": "Phase 10 Shot #1",
+  "title": "First-Principles Schwarzschild Tidal Love-Number ODEs & Near-Extremal Kerr Horizon Tidal Singularity",
+  "verified": true,
+  "pillar_a_schwarzschild_love_odes": {
+    "gr_static_odes_verified": true,
+    "gr_love_numbers": {
+      "k2_plus": 0,
+      "k2_minus": 0,
+      "k2_mix": 0
+    },
+    "r4_perturbed_solutions": {
+      "psi_minus_xi1": "-192*(39130*M**4 - 23205*M**3*r + 540*M**2*r**2 + 315*M*r**3 + 189*r**4)/(175*M*r**6)",
+      "psi_minus_xi2": "384*(60*M**2 + 35*M*r + 21*r**2)/(35*M*r**4)",
+      "psi_plus_xi1": "32*(-32400*M**8 - 98400*M**7*r + 111600*M**6*r**2 + 86700*M**5*r**3 - 38428*M**4*r**4 - 18837*M**3*r**5 + 11124*M**2*r**6 + 5544*M*r**7 + 1512*r**8)/(25*M*r**8*(3*M + 2*r)**2)",
+      "psi_minus_xi3_polar_to_axial": "-64*(-46200*M**7 + 24570*M**6*r + 36540*M**5*r**2 - 7070*M**4*r**3 - 8685*M**3*r**4 + 1350*M**2*r**5 + 798*M*r**6 + 252*r**7)/(35*M*r**8*(3*M + 2*r))",
+      "psi_plus_xi3_axial_to_polar": "-32*(36300*M**5 + 10325*M**4*r - 18234*M**3*r**2 + 2070*M**2*r**3 + 1092*M*r**4 + 504*r**5)/(35*M*r**6*(3*M + 2*r))"
+    },
+    "horizon_values_at_2M": {
+      "psi_minus_0": "8*M**3",
+      "psi_plus_0": "8*M**3",
+      "psi_minus_xi1": "-1272/(175*M**3)",
+      "psi_minus_xi2": "5136/(35*M**3)",
+      "psi_plus_xi1": "26818/(175*M**3)",
+      "psi_minus_xi3": "-2861/(35*M**3)",
+      "psi_plus_xi3": "-2441/(35*M**3)"
+    },
+    "extracted_love_coefficients": {
+      "k2_plus_over_xi1_R6": "1008/25",
+      "k2_minus_over_xi1_R6": "-432/25",
+      "k2_minus_over_xi2_R6": "96/5",
+      "k2_mix_p2a_over_xi3_R6": "-96/5",
+      "k2_mix_a2p_over_xi3_R6": "-96/5",
+      "reciprocity_verified": true,
+      "teukolsky_cross_check_verified": true
+    },
+    "causality_cone_identities": {
+      "7*k2_minus + 3*k2_plus": "(672/5) * xi_2 / R^6",
+      "40*k2_plus*(7*k2_minus+3*k2_plus) - 147*k2_mix^2": "(1354752/25) * (4*xi_1*xi_2 - xi_3^2) / R^12"
+    }
+  },
+  "pillar_b_extremal_kerr_singularity": {
+    "nhek_odes_verified": true,
+    "indicial_equation": "gamma*(gamma + 1) = ell*(ell + 1) + delta_lambda",
+    "hkrs_cano_david_exact_coefficients": {
+      "delta_lambda_ev_over_u_ev": "120/7",
+      "delta_gamma_ev_over_u_ev": "24/7",
+      "delta_lambda_dom_over_u1": "-(9/4)*(8576 + 3045*pi)",
+      "delta_lambda_dom_over_u2": "-(189/4)*(384 + 145*pi)",
+      "delta_gamma_dom_over_u1": "-(9/20)*(8576 + 3045*pi)",
+      "delta_gamma_dom_over_u2": "-(189/20)*(384 + 145*pi)",
+      "delta_lambda_sub_over_u1": "-21*(32 + 45*pi)",
+      "delta_lambda_sub_over_u2": "-3*(736 + 315*pi)",
+      "delta_gamma_sub_over_u1": "-(21/5)*(32 + 45*pi)",
+      "delta_gamma_sub_over_u2": "-(3/5)*(736 + 315*pi)",
+      "delta_lambda_cp_offdiag_over_u3": "672",
+      "delta_gamma_cp_offdiag_over_u3": "672/5",
+      "numerical": {
+        "delta_lambda_dom_u1": -40819.83666790707,
+        "delta_lambda_dom_u2": -39667.83666790707,
+        "delta_gamma_dom_u1": -8163.967333581414,
+        "delta_gamma_dom_u2": -7933.5673335814145,
+        "delta_lambda_sub_u1": -3640.8050576423548,
+        "delta_lambda_sub_u2": -5176.805057642355,
+        "delta_gamma_sub_u1": -728.1610115284709,
+        "delta_gamma_sub_u2": -1035.361011528471,
+        "cp_determinant_cross_margin": 353932861.2808031
+      }
+    },
+    "cygnus_x1_exact_rational_eps2": "11991/4000000",
+    "string_theory_benchmarks": {
+      "type_II_superstring": {
+        "xi1_over_ap3": 0.004695534777967165,
+        "xi2_over_ap3": 0.004695534777967165,
+        "ratio_xi2_over_xi1": 1.0,
+        "delta_gamma_dom_over_ap3_R6": -75.58653386919515,
+        "delta_gamma_sub_over_ap3_R6": -8.280678990974883,
+        "horizon_verdict": "SINGULAR (both polarizations gamma < 2)"
+      },
+      "heterotic_type_I_string": {
+        "xi1_over_ap3": 0.006648659777967165,
+        "xi2_over_ap3": 0.006648659777967165,
+        "ratio_xi2_over_xi1": 1.0,
+        "delta_gamma_dom_over_ap3_R6": -107.02703126599755,
+        "delta_gamma_sub_over_ap3_R6": -11.725057942257973,
+        "horizon_verdict": "SINGULAR (both polarizations gamma < 2)"
+      },
+      "bosonic_string": {
+        "xi1_over_ap3": 0.055476784777967164,
+        "xi2_over_ap3": 0.008601784777967164,
+        "ratio_xi2_over_xi1": 0.15505197016001906,
+        "delta_gamma_dom_over_ap3_R6": -521.1534974244287,
+        "delta_gamma_sub_over_ap3_R6": -49.30198430893814,
+        "horizon_verdict": "SINGULAR (both polarizations gamma < 2)"
+      }
+    },
+    "astrophysical_black_holes": [
+      {
+        "name": "Cygnus X-1",
+        "reference": "Miller-Jones et al., Science 371 (2021) 1046; Zhao et al., ApJ 908 (2021) 117",
+        "mass_Msun": 21.2,
+        "spin_lower_bound": 0.9985,
+        "spin_note": "a/M > 0.9985 (3-sigma, continuum-fitting with VLBA distance 2.22 kpc)",
+        "R_g_km": 31.304450806662647,
+        "extremality_eps": 0.054751712301990246,
+        "hawking_4pi_M_T": 0.051909574228132714,
+        "amp_eps_dg_minus_0p1": 1.3370887335716723,
+        "amp_eps_dg_minus_0p5": 4.273671602855959,
+        "amp_eps_dg_minus_1p0": 18.264268969057422,
+        "amp_T_dg_minus_0p5": 4.3891079924122876,
+        "amp_T_dg_minus_1p0": 19.264268969057422,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 10.714403353595197,
+          "amp_eps_indicial_exact": 19.78787405632783
+        }
+      },
+      {
+        "name": "Thorne Accretion Limit",
+        "reference": "Thorne, ApJ 191 (1974) 507",
+        "mass_Msun": 10.0,
+        "spin_lower_bound": 0.998,
+        "spin_note": "Canonical thin-disk radiative capture spin ceiling a/M = 0.998",
+        "R_g_km": 14.76625038050125,
+        "extremality_eps": 0.06321392251711642,
+        "hawking_4pi_M_T": 0.05945550672197745,
+        "amp_eps_dg_minus_0p1": 1.318010062743663,
+        "amp_eps_dg_minus_0p5": 3.977348354017827,
+        "amp_eps_dg_minus_1p0": 15.819299929208318,
+        "amp_T_dg_minus_0p5": 4.101133980889714,
+        "amp_T_dg_minus_1p0": 16.81929992920832,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 9.52823723969864,
+          "amp_eps_indicial_exact": 17.07114319727304
+        }
+      },
+      {
+        "name": "GRS 1915+105",
+        "reference": "McClintock et al., ApJ 652 (2006) 518; Miller et al., ApJL 775 (2013) L45; Reid et al., ApJ 796 (2014) 2",
+        "mass_Msun": 12.4,
+        "spin_lower_bound": 0.98,
+        "spin_note": "a/M > 0.98 (continuum-fitting & relativistic Fe K-alpha reflection)",
+        "R_g_km": 18.31015047182155,
+        "extremality_eps": 0.1989974874213242,
+        "hawking_4pi_M_T": 0.1659698952741817,
+        "amp_eps_dg_minus_0p1": 1.1752093571659847,
+        "amp_eps_dg_minus_0p5": 2.241693350192228,
+        "amp_eps_dg_minus_1p0": 5.025189076296055,
+        "amp_T_dg_minus_0p5": 2.454626056305941,
+        "amp_T_dg_minus_1p0": 6.025189076296056,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 3.736100367371681,
+          "amp_eps_indicial_exact": 5.254013928254869
+        }
+      },
+      {
+        "name": "MCG-6-30-15",
+        "reference": "Brenneman & Reynolds, ApJ 652 (2006) 1028; Marinucci et al., ApJ 787 (2014) 83",
+        "mass_Msun": 2000000.0,
+        "spin_lower_bound": 0.98,
+        "spin_note": "Supermassive Seyfert 1 AGN, a/M > 0.98",
+        "R_g_km": 2953250.07610025,
+        "extremality_eps": 0.1989974874213242,
+        "hawking_4pi_M_T": 0.1659698952741817,
+        "amp_eps_dg_minus_0p1": 1.1752093571659847,
+        "amp_eps_dg_minus_0p5": 2.241693350192228,
+        "amp_eps_dg_minus_1p0": 5.025189076296055,
+        "amp_T_dg_minus_0p5": 2.454626056305941,
+        "amp_T_dg_minus_1p0": 6.025189076296056,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 3.736100367371681,
+          "amp_eps_indicial_exact": 5.254013928254869
+        }
+      },
+      {
+        "name": "Near-Extremal Benchmark (1 - a/M = 1e-4)",
+        "reference": "Theoretical near-extremal probe",
+        "mass_Msun": 10.0,
+        "spin_lower_bound": 0.9999,
+        "spin_note": "1 - a/M = 1e-4",
+        "R_g_km": 14.76625038050125,
+        "extremality_eps": 0.014141782065918275,
+        "hawking_4pi_M_T": 0.013944580842641066,
+        "amp_eps_dg_minus_0p1": 1.5309097394291435,
+        "amp_eps_dg_minus_0p5": 8.409069267874687,
+        "amp_eps_dg_minus_1p0": 70.71244595191452,
+        "amp_T_dg_minus_0p5": 8.468320137542895,
+        "amp_T_dg_minus_1p0": 71.71244595191452,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 32.35358260203837,
+          "amp_eps_indicial_exact": 79.52573117403016
+        }
+      },
+      {
+        "name": "Ultra-Extremal Benchmark (1 - a/M = 1e-6)",
+        "reference": "Theoretical ultra-extremal probe",
+        "mass_Msun": 10.0,
+        "spin_lower_bound": 0.999999,
+        "spin_note": "1 - a/M = 1e-6",
+        "R_g_km": 14.76625038050125,
+        "extremality_eps": 0.0014142132088478148,
+        "hawking_4pi_M_T": 0.0014122160342783917,
+        "amp_eps_dg_minus_0p1": 1.927296403941713,
+        "amp_eps_dg_minus_0p5": 26.591482808396222,
+        "amp_eps_dg_minus_1p0": 707.1069579492319,
+        "amp_T_dg_minus_0p5": 26.610279178340683,
+        "amp_T_dg_minus_1p0": 708.1069579492317,
+        "benchmark_u1_1e_4": {
+          "u1": 0.0001,
+          "k2_plus": 0.004032,
+          "delta_gamma_linear": -0.8163967333581414,
+          "gamma_indicial_exact": 0.9724185319430385,
+          "amp_eps_linear": 211.98754049791856,
+          "amp_eps_indicial_exact": 847.3797732673859
+        }
+      }
+    ],
+    "eft_regime_note": "For Planck-scale UV completions (xi_1 ~ l_Pl^6), u_1 = (l_Pl / R)^6 ~ 10^-230 for stellar-mass black holes so |delta_gamma| is unobservably tiny; macroscopic tidal amplification at astrophysical spins requires either an IR/km-scale EFT cutoff (L_new ~ 0.1-10 km, u_1 ~ 10^-6 to 10^-4, probed by LIGO/EHT) or microscopic/primordial black holes with R ~ L_new."
+  },
+  "plot_path": "plots/phase10_extremal_kerr.png"
+}

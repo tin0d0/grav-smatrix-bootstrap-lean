@@ -1,0 +1,4145 @@
+{
+  "schema": "phase12.1",
+  "source_files": {
+    "bao_cov": {
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt"
+    },
+    "bao_mean": {
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt"
+    },
+    "cmb_distance_paper": {
+      "sha256": "09effe1d0d8caa0173bf8c826a621fb3606ab884a4d2931b198212a4f47310b5",
+      "url": "https://arxiv.org/pdf/1808.05724"
+    },
+    "dr1_shapefit_0": {
+      "sha256": "4f836a69b4c1fe9ee9b4edb716e8467ea2c2b7666a0439fa8f3265d63de65c41",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_BGS_BRIGHT-21.5_GCcomb_z0.1-0.4_thetacut0.05.h5"
+    },
+    "dr1_shapefit_1": {
+      "sha256": "5bdcf7f873b6f9c5168893ea67b10ccdeb7cabb2cc2b106653a79acf85b677a2",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_ELG_LOPnotqso_GCcomb_z1.1-1.6_thetacut0.05.h5"
+    },
+    "dr1_shapefit_2": {
+      "sha256": "fdad35c791e069c43058298625332c307e53827075126717d8730bda9b30d766",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_LRG_GCcomb_z0.4-0.6_thetacut0.05.h5"
+    },
+    "dr1_shapefit_3": {
+      "sha256": "b8e08ca9e4de83ef8f667ce6c9e11a5bd72b9ce6fd7562b032937a5abbf4af0f",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_LRG_GCcomb_z0.6-0.8_thetacut0.05.h5"
+    },
+    "dr1_shapefit_4": {
+      "sha256": "297690bca6a174dd3ec17e851b0e7932126cb903e3b0f635f4ae679538ee0c12",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_LRG_GCcomb_z0.8-1.1_thetacut0.05.h5"
+    },
+    "dr1_shapefit_5": {
+      "sha256": "bb76db24aa1659eedbccb794ab48a73cef26239eace8147019c737ba18ec67d7",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-bao-clustering/v1.0/data/likelihood/likelihood_shapefit_spectrum-poles-rotated%2Bbao-recon_syst-rotation-hod-photo_QSO_GCcomb_z0.8-2.1_thetacut0.05.h5"
+    },
+    "growth_LRG": {
+      "sha256": "a098ea4df320ac1c18a9404237a75ae26953e16403a20294beb1d9573be33c56",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_LRG_FSBAO_DMDHfs8.dat"
+    },
+    "growth_LRG_covtot": {
+      "sha256": "409cabbf4ccf6993053427f5a34d52e6557f2429c17777267459471180e72f96",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_LRG_FSBAO_DMDHfs8_covtot.txt"
+    },
+    "growth_QSO": {
+      "sha256": "cddd6cbbca7dadc910a5e8742f1f2144c066cb347b8ba03ae0bd4876fa06d8ed",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_QSO_FSBAO_DMDHfs8.dat"
+    },
+    "growth_QSO_covtot": {
+      "sha256": "88f844447fb546792769cdf09b4df7b7a7f77a948f02ef371f54a6f7dddb3d41",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_QSO_FSBAO_DMDHfs8_covtot.txt"
+    },
+    "lens_cov": {
+      "sha256": "f4db1c9fddda9d1c59f133ba03bc78ccdd6163b7dce5ecf5d095e2a221f73df0",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_cov.dat"
+    },
+    "lens_data": {
+      "sha256": "712ffa482d98436dd46ab2f76782a11490c177a738d3ac89670a7700394d52ed",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_bandpowers.dat"
+    },
+    "lens_definition": {
+      "sha256": "64b318fc5445931a0d6fa718e154c8bc154cf3f3cee2fbdfd27ae23374b7c2ff",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1.dataset"
+    },
+    "lens_fid": {
+      "sha256": "df4fe3c9fcb34ecb681810810312a1672a2b298935b704e527f1fe8629a5f8ce",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lensing_fiducial_correction.dat"
+    },
+    "lens_marginal": {
+      "sha256": "83d2c438226bc7f4477fa27ef1512cdc92abe0e60be5ef794c11fce2e30e7f8c",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged.dataset"
+    },
+    "response1": {
+      "sha256": "b4a7bb7a0deca2d441a1d9c60a8c8974c0ec286347c163352bc74fe33ec101b9",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window1.dat"
+    },
+    "response2": {
+      "sha256": "6eddca78a6470de1f2f0499f9dcb234da7c6b4ca2c96c0e9ff92c4d3d2b23284",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window2.dat"
+    },
+    "response3": {
+      "sha256": "da37c23165cd94448f809ecd467e398ca22c4f020e1c58ba10e61f20deaf98cf",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window3.dat"
+    },
+    "response4": {
+      "sha256": "c5a2df3330eb666e9e3cdab5d00b9b6a5cd63cc517a148819ad2f5b00be2f463",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window4.dat"
+    },
+    "response5": {
+      "sha256": "cd438d7a4cb08fc0aca6cb0ddb4583223dc798be3c0f69b72368d85fb53693ea",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window5.dat"
+    },
+    "response6": {
+      "sha256": "e956dd380a450f371df8e7c373cd7721586c23b4988235539b1329974fea5b28",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window6.dat"
+    },
+    "response7": {
+      "sha256": "467a79e135af77e027b8997db2eb575c5f157bf8a2979b9e2d292fcaaeca18fe",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window7.dat"
+    },
+    "response8": {
+      "sha256": "3d82e39fb7a304b5e5b514c2ff21ffd7fc2511c75604d5cb0444f909e3c7c4e2",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window8.dat"
+    },
+    "response9": {
+      "sha256": "533b4bec2bd1ea8b94a6276bc0420a714c90ffa9302988746f5d0ef0e0c07f07",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window9.dat"
+    },
+    "sn_cov": {
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov"
+    },
+    "sn_data": {
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat"
+    },
+    "window1": {
+      "sha256": "5e27206e7d336b2ff2a38501d12260c62d9d705f8ff403cef9237ea4d6c7fb3b",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window1.dat"
+    },
+    "window2": {
+      "sha256": "e22cb4e63d63088b2a984da6ab6bd1df973fe4ed9bb138a63450279cfa9e719e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window2.dat"
+    },
+    "window3": {
+      "sha256": "b7b55672fa67cf36df47e62852a655cf587bfb75ee64bd9df201c88b71f410e1",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window3.dat"
+    },
+    "window4": {
+      "sha256": "9b86d2b3d46ab96da338608b3a48f5b09e88b1a9bd56f92105bfe99cdccd001e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window4.dat"
+    },
+    "window5": {
+      "sha256": "2ce9fc4011f96e7b4705f2d9ce043cbb57ece9c654c5021b12b386c6887fec0e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window5.dat"
+    },
+    "window6": {
+      "sha256": "f604cb6ec5c4bc56236c5f4a6dea15de96ebfa8ce5af4a5c58e6b19b88708f18",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window6.dat"
+    },
+    "window7": {
+      "sha256": "2c3ce56a1d3e1609dfad1ed9d4588792407312064d007b68d11cd30bf1ff281d",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window7.dat"
+    },
+    "window8": {
+      "sha256": "9a133818ae57cee9bbe3072cd212ac892ea373cf8f72968868da7c3a1795c79d",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window8.dat"
+    },
+    "window9": {
+      "sha256": "0e75c66ed1cfa4b8a5e1cf760751836a546c4bfdf51896a35588c6af43885224",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window9.dat"
+    },
+    "primary_chains": {
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip",
+      "sha256": "52cf6793f14e250ffc1436ce7f6fe6d92f6a066c433ec9efc66e4178f3d45a1f"
+    }
+  },
+  "camb_version": "2.0.5",
+  "question": "Compare explicit conformal scalar families in a common compressed likelihood. The differential cage is necessary for the Jordan kinetic condition; it does not select a unique function or a UV theory.",
+  "primary_data": {
+    "DESI_DR2_BAO": {
+      "source": "https://arxiv.org/abs/2503.14738",
+      "measurements": [
+        [
+          0.295,
+          7.94167639,
+          "DV_over_rs"
+        ],
+        [
+          0.51,
+          13.58758434,
+          "DM_over_rs"
+        ],
+        [
+          0.51,
+          21.86294686,
+          "DH_over_rs"
+        ],
+        [
+          0.706,
+          17.35069094,
+          "DM_over_rs"
+        ],
+        [
+          0.706,
+          19.45534918,
+          "DH_over_rs"
+        ],
+        [
+          0.934,
+          21.57563956,
+          "DM_over_rs"
+        ],
+        [
+          0.934,
+          17.64149464,
+          "DH_over_rs"
+        ],
+        [
+          1.321,
+          27.60085612,
+          "DM_over_rs"
+        ],
+        [
+          1.321,
+          14.17602155,
+          "DH_over_rs"
+        ],
+        [
+          1.484,
+          30.51190063,
+          "DM_over_rs"
+        ],
+        [
+          1.484,
+          12.81699964,
+          "DH_over_rs"
+        ],
+        [
+          2.33,
+          8.631545674846294,
+          "DH_over_rs"
+        ],
+        [
+          2.33,
+          38.988973961958784,
+          "DM_over_rs"
+        ]
+      ],
+      "covariance": [
+        [
+          0.005789986870000001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.028347374200000004,
+          -0.0326062007,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0326062007,
+          0.18392804000000001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.03237524419999999,
+          -0.023744564599999997,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.023744564599999997,
+          0.111469198,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.026173281599999997,
+          -0.011293800600000002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.011293800600000002,
+          0.0404183878,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.10533651600000002,
+          -0.0290308418,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0290308418,
+          0.0504233092,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.583020277,
+          -0.195215562,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.195215562,
+          0.268336193,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0102136194,
+          -0.023139521600000004
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.023139521600000004,
+          0.282685779
+        ]
+      ]
+    },
+    "PantheonPlus": {
+      "source": "https://arxiv.org/abs/2202.04077",
+      "rows": 1590,
+      "redshift_selection": "zHD>0.01; use zHEL in the luminosity prefactor. Full submatrix of 1701x1701 STAT+SYS covariance, single uncalibrated M_B analytically profiled. Fixed standardized candle luminosity in primary fits; no SH0ES distance calibration."
+    },
+    "Planck_primary": {
+      "source": "https://arxiv.org/abs/1807.06209",
+      "archive": "primary_chains",
+      "variables": [
+        "R",
+        "l_A",
+        "omega_b",
+        "ln(1e10 As)"
+      ],
+      "selected_rows": 17148,
+      "segment_sha256": {
+        "base/plikHM_TTTEEE_lowl_lowE/base_plikHM_TTTEEE_lowl_lowE_1.txt": "f17a149cbb9bdd4095e279419d6bd0146f96dc5755d92e6ca2d9527e6920bc9d",
+        "base/plikHM_TTTEEE_lowl_lowE/base_plikHM_TTTEEE_lowl_lowE_2.txt": "09b2ed8d7ae529febcb4f0c97406ce7f043c624c332cafbc8ce1db7e39150ff7",
+        "base/plikHM_TTTEEE_lowl_lowE/base_plikHM_TTTEEE_lowl_lowE_3.txt": "0306d99bee018976f726e07cb0a6ced02fda939de367e482ab917f3781df965b",
+        "base/plikHM_TTTEEE_lowl_lowE/base_plikHM_TTTEEE_lowl_lowE_4.txt": "fd3ede90215a5e11ce066bd9d0551325101bf7fa5a1d0d0a935d7822f5d5f165"
+      },
+      "mean": [
+        1.7504767016275278,
+        301.75878297497064,
+        0.02236550050220879,
+        3.0448069640652085
+      ],
+      "covariance": [
+        [
+          2.0631809486973982e-05,
+          0.00017200118023491932,
+          -4.385122486438865e-07,
+          -6.601572956226671e-06
+        ],
+        [
+          0.00017200118023491932,
+          0.007862586973913446,
+          -4.03944185596476e-06,
+          -8.84391744185504e-05
+        ],
+        [
+          -4.385122486438865e-07,
+          -4.03944185596476e-06,
+          2.176214629608191e-08,
+          3.495353660383528e-07
+        ],
+        [
+          -6.601572956226671e-06,
+          -8.84391744185504e-05,
+          3.495353660383528e-07,
+          0.0002620996447238357
+        ]
+      ],
+      "method": "Gaussian moment compression of official PR3 TTTEEE+lowE base-LCDM chains. Drop initial round(30% of stored rows) per segment; use release weights. R=H0 sqrt(Omega_m) D_M(zstar)/c; lA=100 pi/thetastar. The perturbation response of primary spectra outside near-standard early cosmology is not refit."
+    },
+    "Planck_PR4_lensing": {
+      "source": "https://arxiv.org/abs/2206.07773",
+      "observed_bands": [
+        1.32141e-07,
+        1.34342e-07,
+        1.00564e-07,
+        6.94278e-08,
+        5.53126e-08,
+        4.5642e-08,
+        4.38998e-08,
+        3.7145e-08,
+        2.49098e-08
+      ],
+      "covariance": [
+        [
+          1.3589896903722252e-16,
+          5.9946954012313545e-18,
+          2.817036098075996e-18,
+          -1.42014568463993e-19,
+          1.851749012372929e-18,
+          2.1766817655671028e-18,
+          3.4059584228282765e-18,
+          2.7109696033376057e-18,
+          6.529920774263018e-19
+        ],
+        [
+          5.994695401229559e-18,
+          3.827008821702852e-17,
+          4.0929676097407264e-18,
+          3.16257629673942e-20,
+          1.4219629199165644e-18,
+          1.0749956940213401e-18,
+          1.8382674179072316e-18,
+          1.3141472354593463e-18,
+          -1.1499849654023661e-18
+        ],
+        [
+          2.8170360980722765e-18,
+          4.0929676097385486e-18,
+          1.8889967548979267e-17,
+          2.5191779037829173e-18,
+          4.548946779416613e-19,
+          3.4344946027806616e-20,
+          6.759505120449302e-19,
+          7.763411272353839e-19,
+          4.699723532042848e-19
+        ],
+        [
+          -1.4201456846753593e-19,
+          3.162576296494095e-20,
+          2.519177903782124e-18,
+          1.4101666169027175e-17,
+          9.609612916212464e-19,
+          -7.852472125529794e-19,
+          -4.495412544420828e-19,
+          -7.980040363109155e-19,
+          5.323314991985698e-19
+        ],
+        [
+          1.8517490123703392e-18,
+          1.4219629199146408e-18,
+          4.548946779407956e-19,
+          9.60961291620954e-19,
+          1.3036780327950404e-17,
+          1.0858614826865075e-18,
+          9.857482079680585e-19,
+          -3.1792249838978592e-19,
+          8.585727982350782e-19
+        ],
+        [
+          2.176681765565591e-18,
+          1.0749956940201597e-18,
+          3.434494602716586e-20,
+          -7.852472125533055e-19,
+          1.0858614826863825e-18,
+          1.5176558501920466e-17,
+          5.8200576917707875e-19,
+          -8.648981817448835e-20,
+          1.1522316866347938e-18
+        ],
+        [
+          3.405958422827679e-18,
+          1.8382674179067498e-18,
+          6.759505120446438e-19,
+          -4.495412544422479e-19,
+          9.857482079679818e-19,
+          5.820057691770649e-19,
+          1.6765108101659367e-17,
+          3.7602490331268575e-19,
+          5.34535349264697e-19
+        ],
+        [
+          2.710969603337644e-18,
+          1.3141472354594017e-18,
+          7.763411272354568e-19,
+          -7.980040363108492e-19,
+          -3.179224983897368e-19,
+          -8.648981817445775e-20,
+          3.760249033126985e-19,
+          1.5472546092986157e-17,
+          7.3491243998468385e-19
+        ],
+        [
+          6.529920774266181e-19,
+          -1.149984965402058e-18,
+          4.699723532045476e-19,
+          5.323314991987639e-19,
+          8.5857279823519945e-19,
+          1.152231686634853e-18,
+          5.3453534926471845e-19,
+          7.34912439984689e-19,
+          1.5337722939370552e-17
+        ]
+      ],
+      "method": "Nine NPIPE lensing reconstruction bandpowers, L=8-400, CMB-marginalized covariance plus all nine PP and linear response windows and fiducial correction. Physical lensing reconstruction; independent acoustic-peak smoothing parameter A_L is not measured by this fit."
+    },
+    "eBOSS": {
+      "source": "https://arxiv.org/abs/2007.08991",
+      "z": [
+        0.38,
+        0.51,
+        0.698,
+        1.48
+      ],
+      "fsigma8": [
+        0.4974,
+        0.459,
+        0.4730038921505922,
+        0.462
+      ],
+      "covariance": [
+        [
+          0.00203355,
+          0.000811829,
+          0.0,
+          0.0
+        ],
+        [
+          0.000811829,
+          0.0014228899999999996,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0019616235334774944,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.00201957
+        ]
+      ],
+      "method": "DR16 BAOplus LRG and QSO consensus; marginal covariance submatrices of f sigma8 including LRG cross-bin covariance; no second use of the distance columns."
+    },
+    "DESI_DR1_growth_alternative": {
+      "source": "https://data.desi.lbl.gov/doc/releases/dr1/vac/full-shape-bao-clustering/",
+      "measurements": [
+        {
+          "source": "dr1_shapefit_0",
+          "z": 0.29536404346937617,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            0.981954152132113,
+            0.9667718643371258,
+            0.8708173148916097,
+            -0.04903200256548699
+          ],
+          "covariance": [
+            [
+              0.0003687093290545153,
+              -0.00024420552845391366,
+              0.0009454176260115667,
+              -0.00040919143604736867
+            ],
+            [
+              -0.0002442055284539132,
+              0.007475830782676851,
+              -0.010343101239522208,
+              -0.0005637357417787338
+            ],
+            [
+              0.0009454176260115629,
+              -0.010343101239522211,
+              0.04993847961743091,
+              -0.010377438764742288
+            ],
+            [
+              -0.0004091914360473658,
+              -0.0005637357417787352,
+              -0.010377438764742286,
+              0.016797261546122474
+            ]
+          ],
+          "df": 0.8708173148916097,
+          "sigma": 0.22346919165162546
+        },
+        {
+          "source": "dr1_shapefit_1",
+          "z": 1.3170658832980264,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            0.992440141173366,
+            0.9670571299602909,
+            0.9155474023518131,
+            0.04172331246865807
+          ],
+          "covariance": [
+            [
+              0.00020195643644756,
+              -0.00012896380439602253,
+              0.0004221723276665016,
+              -0.00016849801327886574
+            ],
+            [
+              -0.00012896380439602267,
+              0.0017857182944727072,
+              -0.0014887041928401074,
+              -0.00022901630641670618
+            ],
+            [
+              0.00042217232766650185,
+              -0.0014887041928401076,
+              0.006320023878640409,
+              -0.0006817323185891194
+            ],
+            [
+              -0.0001684980132788657,
+              -0.0002290163064167065,
+              -0.0006817323185891187,
+              0.003846566688997072
+            ]
+          ],
+          "df": 0.9155474023518131,
+          "sigma": 0.07949857784036397
+        },
+        {
+          "source": "dr1_shapefit_2",
+          "z": 0.5096288678782911,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            0.9839951457585143,
+            0.9342701256977402,
+            1.1393952125649411,
+            0.020345368753518632
+          ],
+          "covariance": [
+            [
+              0.00011292481764014184,
+              -1.0587382632026572e-05,
+              0.00024944783777733055,
+              -0.0001053886112735406
+            ],
+            [
+              -1.0587382632026595e-05,
+              0.0010810524365301136,
+              -0.0017194815570328794,
+              -0.00012858648182985225
+            ],
+            [
+              0.00024944783777733104,
+              -0.0017194815570328796,
+              0.014209577098483413,
+              -0.0009917202204604977
+            ],
+            [
+              -0.00010538861127354058,
+              -0.00012858648182985223,
+              -0.000991720220460497,
+              0.004209106430060403
+            ]
+          ],
+          "df": 1.1393952125649411,
+          "sigma": 0.11920393071741978
+        },
+        {
+          "source": "dr1_shapefit_3",
+          "z": 0.7057956472488681,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            0.9674904744253517,
+            1.0367005806990437,
+            1.0232653079298666,
+            0.022316654861488722
+          ],
+          "covariance": [
+            [
+              0.00011442589999714059,
+              3.532266903258262e-05,
+              0.00026149125020567707,
+              -0.00017038929643734788
+            ],
+            [
+              3.5322669032582554e-05,
+              0.0011745563264812416,
+              -0.0014157204420697858,
+              -0.00015331894342859905
+            ],
+            [
+              0.0002614912502056775,
+              -0.001415720442069786,
+              0.011043681345475325,
+              -0.002135906605122861
+            ],
+            [
+              -0.00017038929643734788,
+              -0.00015331894342859908,
+              -0.0021359066051228615,
+              0.0045717817232431126
+            ]
+          ],
+          "df": 1.0232653079298666,
+          "sigma": 0.10508892113574735
+        },
+        {
+          "source": "dr1_shapefit_4",
+          "z": 0.9185851971138159,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            1.0018735786261135,
+            1.011024512780565,
+            1.0159448206006483,
+            -0.02498728241840923
+          ],
+          "covariance": [
+            [
+              7.707816256619244e-05,
+              -1.3292493393403703e-05,
+              0.00013123466978931568,
+              -4.4591150759503535e-05
+            ],
+            [
+              -1.3292493393403823e-05,
+              0.0008303147966391559,
+              -0.0011162447919013463,
+              -4.035594596086042e-05
+            ],
+            [
+              0.00013123466978931725,
+              -0.0011162447919013468,
+              0.009302997888623724,
+              -0.0011797689678798243
+            ],
+            [
+              -4.4591150759503616e-05,
+              -4.0355945960860515e-05,
+              -0.001179768967879824,
+              0.002696024011113552
+            ]
+          ],
+          "df": 1.0159448206006483,
+          "sigma": 0.09645204968596428
+        },
+        {
+          "source": "dr1_shapefit_5",
+          "z": 1.4905017757527006,
+          "parameters": [
+            "qiso",
+            "qap",
+            "df",
+            "dm"
+          ],
+          "values": [
+            0.9899921409906087,
+            1.0066870362892015,
+            1.111642878334129,
+            0.061951655480501744
+          ],
+          "covariance": [
+            [
+              0.000383971744002847,
+              -2.205930560930333e-05,
+              0.0006568018704184894,
+              -0.00029909060873817923
+            ],
+            [
+              -2.2059305609303394e-05,
+              0.003177318028911264,
+              -0.003776212496937757,
+              -0.0006514810115284047
+            ],
+            [
+              0.0006568018704184891,
+              -0.0037762124969377576,
+              0.012878187336823966,
+              -0.0005019974739612868
+            ],
+            [
+              -0.00029909060873817907,
+              -0.0006514810115284054,
+              -0.0005019974739612856,
+              0.002673308871382377
+            ]
+          ],
+          "df": 1.111642878334129,
+          "sigma": 0.11348210139411398
+        }
+      ],
+      "method": "Six original rotated-spectrum + post-reconstruction BAO ShapeFit likelihoods; use only the marginalized df entries and variances. df is f sqrt(Ap) normalized by the DESI reference, not f sigma8. Physical pivot k=0.03 h_fid r_d,fid/r_d. Replace all eBOSS growth data in this run. Uses scale dependent density and velocity windows in finite-mass models. Transfer calibration approximates cb spectra with total matter for fixed 0.06 eV neutrino."
+    }
+  },
+  "blocks": "Gaussian product with complete released within-block covariances. Survey-overlap cross-covariances between DR2 BAO and eBOSS or DR1 growth, and primary geometry/PR4 lensing cross-covariances are unavailable here and set to zero. No official collaboration joint likelihood or evidence ratio is implied. BIC uses nominal dimension of the data vector, including correlated SN rows.",
+  "alternatives": "Separate sensitivity tables: replace Planck joint compression with Chen, Huang & Wang distance-only mean and published inverse covariance, Appendix B, https://arxiv.org/abs/1808.05724; replace growth by DESI DR1; or apply a conditional WD luminosity shift 3.75 log10(mu(z)/mu(0)) under common local high-k gravity and L proportional to the Chandrasekhar mass. An anchored constant-kinetic finite-mass sensitivity and an additional anchored background-only high-k sensitivity are exported separately. Neither establishes the stellar luminosity law.",
+  "theory": {
+    "background": "Flat minimally coupled cold matter and standard CAMB 0.06 eV neutrino/radiation background; F_ref chosen for early matter calibration. f=F/F_ref, N=ln a, E=H/H0, g=rho_standard/(3 F_ref H0^2). Prescribe positive q=2X/(F_ref H0^2), integrate (f+f_N/2)(E^2)_N + (f_NN-f_N) E^2 = g_N-q, with E(1)=1. Then reconstruct canonical K=X-V. This enforces the source equation including pressure instead of imposing a posterior penalty for negative kinetic energy.",
+    "power": "Screened power: f=1+c a^4. Screened polynomial: f=1+a^4[c+d(1-a)]; anchored/unscreened multiplies the deformation by (1-a)^2, enforcing f(1)=1 and f_N(1)=0. q=q0 a^2 or q=q0 for names with constant kinetic. The mixed-kinetic extension also fits eta in q=q0[(1-eta)+eta a\u00b2], 0<=eta<=1. Free normalization assumes environmental screening for local calibration. An actual Solar-System screening mechanism has not been solved.",
+    "perturbations": "Linear subhorizon growing mode with Sigma=1/f. With Einstein scalar normalized dvarphi/dN=sqrt(q/(f E^2)+1.5(f_N/f)^2), V_E=V_J/f^2, coupling A_c=f^-1/2, approximate m_E^2=V_E,varphivarphi + rho_dust,* A_c,varphivarphi. Finite-mass fits solve 36 k-dependent growth ODEs with mu=Sigma+(mu_infinity-Sigma) k\u00b2/(k\u00b2+a\u00b2 f m_E\u00b2), using consistent H0/c units; pressureless massive neutrinos enter the trace at late times. For growth use clustered cold matter, a standard early growing-mode approximation and fixed neutrino correction. This is a quasi-static linear calculation, not a full relativistic Boltzmann solution for the scalar.",
+    "mass": "High-k diagnostics enforce F>0 and q>0 but can have negative reconstructed mass squared. Main scalar fits also impose positive reconstructed m_E\u00b2/H_E\u00b2 with margin ~0.02 on the redshift grid through z~80 and replay at double resolution. Early effects suppressed by a^4 background and GR initial conditions. Numerical mass and force conditions, without a formal proof of stability on all scales.",
+    "lensing": "Linear Weyl potential projected with Limber kernels from CAMB transfer shapes; a fixed L-dependent calibration reproduces nonlinear CAMB fiducial C_L^phiphi. Recompute geometry, growth and Sigma for each trial. GR comparisons validate the approximation at selected GR fits. Nonlinear scalar screening, very large-scale non-quasi-static responses and correlations of CMB blocks are modeling uncertainties.",
+    "cosmology": "Flat; fixed n_s=0.9649, N_eff=3.044, sum mnu=0.06 eV, standard recombination, free omega_m h\u00b2, h, omega_b h\u00b2, sigma8. CAMB grid supplies zstar, rstar, rdrag and linear transfer shapes. The fit uses sigma8 as an amplitude coordinate and predicts the correlated primordial amplitude."
+  },
+  "numerical": "Model-dependent floating-point minima of the stated compressed chi-square; multistart bounded least squares and constrained SLSQP. M_B counted in every model. Namely profiled likelihoods, AIC and nominal BIC; no posterior model probabilities, look-elsewhere correction or proof of a global optimum over all F,K.",
+  "parameter_boxes": {
+    "omega_m_h2": [
+      0.124,
+      0.162
+    ],
+    "omega_b_h2": [
+      0.021,
+      0.0238
+    ],
+    "h": [
+      0.6,
+      0.77
+    ],
+    "sigma8": [
+      0.64,
+      0.97
+    ],
+    "w0": [
+      -1.5,
+      -0.4
+    ],
+    "wa": [
+      -2.8,
+      1.0
+    ],
+    "mu0": [
+      -0.85,
+      1.5
+    ],
+    "Sigma0": [
+      -0.75,
+      1.0
+    ],
+    "c": [
+      -0.25,
+      0.25
+    ],
+    "d": [
+      -0.38,
+      0.38
+    ],
+    "q": [
+      0.0001,
+      1.6
+    ],
+    "eta": [
+      0.0,
+      1.0
+    ]
+  },
+  "anchored_overrides": {
+    "c": [
+      -3,
+      3
+    ],
+    "d": [
+      -12,
+      12
+    ]
+  },
+  "selection": "Discrete kinetic histories are reported separately; comparing the best of several trial families carries additional selection freedom not included in individual information criteria.",
+  "main": {
+    "LCDM": {
+      "parameters": {
+        "omega_m_h2": 0.14106606103986571,
+        "h": 0.6829076489993113,
+        "omega_b_h2": 0.022522193662741254,
+        "sigma8": 0.8087399618523601
+      },
+      "M_B": -19.41446131079761,
+      "chi2_blocks": {
+        "BAO": 12.821968268170714,
+        "CMB_geometry": 3.2188821881684557,
+        "SN": 1405.5597557171936,
+        "RSD": 4.5332328908495345,
+        "CMB_lensing": 8.622129207809781
+      },
+      "chi2": 1434.7559682721921,
+      "n": 1620,
+      "k": 5,
+      "AIC": 1444.7559682721921,
+      "BIC": 1471.7068754133243,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1434.7559682721921
+      ],
+      "S8": 0.8120776698678105,
+      "sigma8": 0.8087399618523601,
+      "ln_1e10_As": 3.057099633221157,
+      "predicted_BAO": [
+        7.954822204133213,
+        13.340079084600022,
+        22.568887844310204,
+        17.513973060155223,
+        20.067102685511113,
+        21.791154320884687,
+        17.518559549082056,
+        27.868609065538582,
+        14.059565159826203,
+        30.062533843873773,
+        12.884443121927744,
+        8.636763721711727,
+        38.98269278778839
+      ],
+      "predicted_growth": [
+        0.4683491435738942,
+        0.4680206466673618,
+        0.45801012665324026,
+        0.3765352436946009
+      ],
+      "predicted_lensing_bands": [
+        1.367595696159176e-07,
+        1.2440398067635183e-07,
+        9.607900859205873e-08,
+        7.333408343163791e-08,
+        5.7452097631976495e-08,
+        4.629767960014067e-08,
+        3.8170386905394623e-08,
+        3.205349844414629e-08,
+        2.726934399625213e-08
+      ],
+      "predicted_geometry": [
+        1.742884312688534,
+        301.67902252312933,
+        0.022522193662741254
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": 0.0,
+        "AIC": 0.0,
+        "BIC": 0.0
+      }
+    },
+    "CPL": {
+      "parameters": {
+        "omega_m_h2": 0.14211049374982748,
+        "h": 0.6767505315562323,
+        "omega_b_h2": 0.02243845664688991,
+        "sigma8": 0.811935071308718,
+        "w0": -0.850529667869399,
+        "wa": -0.5567349247018901
+      },
+      "M_B": -19.415284285651218,
+      "chi2_blocks": {
+        "BAO": 9.969277481606426,
+        "CMB_geometry": 0.702010936831126,
+        "SN": 1402.9851884558466,
+        "RSD": 4.141226013201754,
+        "CMB_lensing": 8.233265463386612
+      },
+      "chi2": 1426.0309683508724,
+      "n": 1620,
+      "k": 7,
+      "AIC": 1440.0309683508724,
+      "BIC": 1477.7622383484575,
+      "success": true,
+      "evaluations": 7,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1426.0309683554426,
+        1426.0309683508724
+      ],
+      "S8": 0.8257434592318164,
+      "sigma8": 0.811935071308718,
+      "ln_1e10_As": 3.04878972620687,
+      "predicted_BAO": [
+        7.913182925011967,
+        13.26933499374595,
+        22.409240778058575,
+        17.422818078057777,
+        20.01557197312827,
+        21.699098215771002,
+        17.55380987392493,
+        27.803336473713305,
+        14.147498731122313,
+        30.011837507997694,
+        12.974143912179219,
+        8.690553364831494,
+        38.99438974180173
+      ],
+      "predicted_growth": [
+        0.46738087867898853,
+        0.46838906556315146,
+        0.4606101633650822,
+        0.38155883662769385
+      ],
+      "predicted_lensing_bands": [
+        1.385630042633847e-07,
+        1.2613223271218406e-07,
+        9.753445996216829e-08,
+        7.456317608812483e-08,
+        5.8504059112879457e-08,
+        4.72123087606891e-08,
+        3.898080051727646e-08,
+        3.277616017924803e-08,
+        2.7905956043381416e-08
+      ],
+      "predicted_geometry": [
+        1.7467947769004941,
+        301.7199261611954,
+        0.02243845664688991
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -8.72499992131975,
+        "AIC": -4.72499992131975,
+        "BIC": 6.055362935133189
+      }
+    },
+    "DESI template": {
+      "parameters": {
+        "omega_m_h2": 0.14093144158748355,
+        "h": 0.6834177862256293,
+        "omega_b_h2": 0.022525720653988727,
+        "sigma8": 0.824258415777715,
+        "mu0": 0.18702111791116646,
+        "Sigma0": 0.041371618503549965
+      },
+      "M_B": -19.413082809438063,
+      "chi2_blocks": {
+        "BAO": 12.318209438192278,
+        "CMB_geometry": 3.1652767292770485,
+        "SN": 1405.6992586138203,
+        "RSD": 4.179069919230464,
+        "CMB_lensing": 8.24020777436455
+      },
+      "chi2": 1433.6020224748847,
+      "n": 1620,
+      "k": 7,
+      "AIC": 1447.6020224748847,
+      "BIC": 1485.3332924724698,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1433.6020224748847
+      ],
+      "S8": 0.8266476444492096,
+      "sigma8": 0.824258415777715,
+      "ln_1e10_As": 3.0495034376156305,
+      "predicted_BAO": [
+        7.948796787608721,
+        13.330613788836722,
+        22.558729760516904,
+        17.502942034440856,
+        20.061026305364507,
+        21.779118477400708,
+        17.51557287038422,
+        27.85601816395154,
+        14.059290166141082,
+        30.04994903685686,
+        12.88475488075797,
+        8.638063642741317,
+        38.970944182846665
+      ],
+      "predicted_growth": [
+        0.4904747337260124,
+        0.4862317695608882,
+        0.4714479256009577,
+        0.37992684386126496
+      ],
+      "predicted_lensing_bands": [
+        1.4157834997433577e-07,
+        1.2711958709432297e-07,
+        9.754426852418921e-08,
+        7.422496222030444e-08,
+        5.80419399114236e-08,
+        4.671271695840226e-08,
+        3.8482475064914576e-08,
+        3.2301375362890557e-08,
+        2.7465123956589546e-08
+      ],
+      "predicted_geometry": [
+        1.7424603714592577,
+        301.6802465916782,
+        0.022525720653988727
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.04137161850355,
+          1.030390621075528,
+          1.0240959797900477,
+          1.0132884407941178,
+          1.0076388869748092,
+          1.0046739735582182
+        ],
+        "mu_large_k": [
+          1.1870211179111665,
+          1.137381328870955,
+          1.1089262939305335,
+          1.0600706267365145,
+          1.0345317208584248,
+          1.0211287784129157
+        ],
+        "homogeneous_siren_ratio": null
+      },
+      "difference_from_LCDM": {
+        "chi2": -1.153945797307415,
+        "AIC": 2.846054202692585,
+        "BIC": 13.626417059145524
+      }
+    },
+    "Screened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.1408185236641171,
+        "h": 0.6743654609292286,
+        "omega_b_h2": 0.022537319694315838,
+        "sigma8": 0.8265427326241744,
+        "c": -0.055286822249007106,
+        "d": -0.10736789826483106,
+        "q": 0.03363531960012478
+      },
+      "M_B": -19.423757153132584,
+      "chi2": 1429.7577513211413,
+      "chi2_blocks": {
+        "BAO": 10.983928674503602,
+        "CMB_geometry": 3.488705166919981,
+        "SN": 1402.7648962530475,
+        "RSD": 4.242726171460627,
+        "CMB_lensing": 8.277495055209547
+      },
+      "n": 1620,
+      "k": 8,
+      "AIC": 1445.7577513211413,
+      "BIC": 1488.8792027469528,
+      "success": true,
+      "evaluations": 497,
+      "minimum_mass_ratio": 6.395648480961145,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1429.7577718839598,
+        1429.7577513211413,
+        1429.7577700019685
+      ],
+      "S8": 0.8397292071529966,
+      "sigma8": 0.8265427326241744,
+      "ln_1e10_As": 3.049536749173513,
+      "predicted_BAO": [
+        7.94126590170475,
+        13.31725426834492,
+        22.49904565091863,
+        17.481352905292926,
+        20.034213513671546,
+        21.7540796698189,
+        17.50950748024472,
+        27.831512443018116,
+        14.065075877105588,
+        30.026503030116274,
+        12.891773827063743,
+        8.643820312671771,
+        38.95327198352343
+      ],
+      "predicted_growth": [
+        0.4959357590151697,
+        0.491246532663146,
+        0.475728014761443,
+        0.38089770672618506
+      ],
+      "predicted_lensing_bands": [
+        1.4189745501613704e-07,
+        1.2716151269613624e-07,
+        9.74962286186794e-08,
+        7.415073626588844e-08,
+        5.796253083273423e-08,
+        4.663567134742168e-08,
+        3.840985897395141e-08,
+        3.2234305666311656e-08,
+        2.740447608537997e-08
+      ],
+      "predicted_geometry": [
+        1.7420377830280886,
+        301.67886763405545,
+        0.022537319694315838
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0585223362509077,
+          1.0288411356495473,
+          1.0183199268357412,
+          1.0068573765351392,
+          1.0030739336591767,
+          1.001568696718224
+        ],
+        "mu_large_k": [
+          1.1923590206233283,
+          1.1765192498974388,
+          1.146341618674983,
+          1.0896955428593773,
+          1.0572515273535972,
+          1.038324329192021
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9858802050323041,
+          0.980826311869975,
+          0.9752904345537918,
+          0.973456297625786,
+          0.9727256274061423
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 6.413076767533317,
+        "minimum_kinetic_q_z0_80": 5.146577715004483e-06,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0005906942396244341,
+        "min_F_z0_80": 0.9447131777509928,
+        "max_F_z0_80": 0.9999999962229568,
+        "max_QS_force_mu_over_Sigma": 1.149188519175016,
+        "max_compton_wavenumber_Mpc_z0_2": 0.00163748555302921,
+        "refined_RSD": [
+          0.4959536974086974,
+          0.49126114428328327,
+          0.4757404190105121,
+          0.38089730616068546
+        ],
+        "refined_lensing": [
+          1.418955731391626e-07,
+          1.2715986204313651e-07,
+          9.749501421615768e-08,
+          7.414983873128498e-08,
+          5.796183554875498e-08,
+          4.663510459075924e-08,
+          3.8409375512948714e-08,
+          3.223388451294534e-08,
+          2.740411447360464e-08
+        ],
+        "refined_ln10As": 3.049527698712017
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.998216951050836,
+        "AIC": 1.0017830489491644,
+        "BIC": 17.172327333628573
+      }
+    },
+    "Unscreened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.1410423383124217,
+        "h": 0.6747859845626158,
+        "omega_b_h2": 0.022528630614927533,
+        "sigma8": 0.8022167122594315,
+        "c": -0.017208381712880146,
+        "d": 0.6311057156834337,
+        "q": 0.06398712250558392
+      },
+      "M_B": -19.427759814478726,
+      "chi2": 1430.678867037353,
+      "chi2_blocks": {
+        "BAO": 10.597716494920657,
+        "CMB_geometry": 3.4158139031625625,
+        "SN": 1402.9945922398972,
+        "RSD": 4.895015427093603,
+        "CMB_lensing": 8.775728972278904
+      },
+      "n": 1620,
+      "k": 8,
+      "AIC": 1446.678867037353,
+      "BIC": 1489.8003184631646,
+      "success": true,
+      "evaluations": 165,
+      "minimum_mass_ratio": 0.020001285092725005,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1430.67886707184,
+        1430.678867037353,
+        1430.6788670730525
+      ],
+      "S8": 0.8151542063821715,
+      "sigma8": 0.8022167122594315,
+      "ln_1e10_As": 3.0587115067059782,
+      "predicted_BAO": [
+        7.953092724800105,
+        13.33001694311072,
+        22.458105292473505,
+        17.488337227103916,
+        20.01714772713762,
+        21.75986766592349,
+        17.51368039747604,
+        27.84149955758514,
+        14.07862983279365,
+        30.038646340398856,
+        12.904451016265662,
+        8.647230811881151,
+        38.97204523545046
+      ],
+      "predicted_growth": [
+        0.46108580008213884,
+        0.4614555427377512,
+        0.45306084007300773,
+        0.3746016995478053
+      ],
+      "predicted_lensing_bands": [
+        1.3624990451782114e-07,
+        1.2402661105422768e-07,
+        9.583806242797414e-08,
+        7.316587918621148e-08,
+        5.7326034873314154e-08,
+        4.61989866092574e-08,
+        3.808964070911907e-08,
+        3.198535894035896e-08,
+        2.7212381550572218e-08
+      ],
+      "predicted_geometry": [
+        1.742775622721446,
+        301.6794975189299,
+        0.022528630614927533
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          0.9999999999999998,
+          0.9976110074153477,
+          0.9957784417086896,
+          0.9953599975313631,
+          0.9966798901112074,
+          0.9977907420386543
+        ],
+        "mu_large_k": [
+          0.9999999999999998,
+          1.0002038411832561,
+          0.9969491091874726,
+          0.9958362976424148,
+          0.9985185733530172,
+          0.9999000105329028
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9988047894416908,
+          0.9978869884456234,
+          0.9976773013010071,
+          0.998338564872177,
+          0.9988947602418653
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 0.01982852888545742,
+        "minimum_kinetic_q_z0_80": 0.06398712250558392,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0019808037625628216,
+        "min_F_z0_80": 0.9999982434186265,
+        "max_F_z0_80": 1.004961852385826,
+        "max_QS_force_mu_over_Sigma": 1.0025990586243478,
+        "max_compton_wavenumber_Mpc_z0_2": 0.0003698830702163705,
+        "refined_RSD": [
+          0.46109212882042816,
+          0.4614629432649565,
+          0.4530706877024128,
+          0.37460404878777087
+        ],
+        "refined_lensing": [
+          1.3625036400782777e-07,
+          1.2402703545477797e-07,
+          9.583834972703544e-08,
+          7.31660654168126e-08,
+          5.732616654288094e-08,
+          4.619909281207794e-08,
+          3.808972708682583e-08,
+          3.198543005284594e-08,
+          2.7212440831692463e-08
+        ],
+        "refined_ln10As": 3.058728670596342
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.07710123483912,
+        "AIC": 1.9228987651608804,
+        "BIC": 18.09344304984029
+      }
+    },
+    "Screened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.1408687666073039,
+        "h": 0.6744437766974458,
+        "omega_b_h2": 0.022534946189745324,
+        "sigma8": 0.8247444743070469,
+        "c": -0.05845624485474652,
+        "d": -0.11553330875681236,
+        "q": 0.009490788407482964
+      },
+      "M_B": -19.4233654516007,
+      "chi2": 1430.2437108712995,
+      "chi2_blocks": {
+        "BAO": 11.188794689550015,
+        "CMB_geometry": 3.399829058165108,
+        "SN": 1402.796318059858,
+        "RSD": 4.510322499197144,
+        "CMB_lensing": 8.34844656452915
+      },
+      "n": 1620,
+      "k": 8,
+      "AIC": 1446.2437108712995,
+      "BIC": 1489.365162297111,
+      "success": true,
+      "evaluations": 66,
+      "minimum_mass_ratio": 5.790658266169102,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1430.2437108712995,
+        1430.2437353330802,
+        1430.2437325164935
+      ],
+      "S8": 0.8379544112067357,
+      "sigma8": 0.8247444743070469,
+      "ln_1e10_As": 3.05140207588241,
+      "predicted_BAO": [
+        7.940901888337609,
+        13.317547710046156,
+        22.50696872749087,
+        17.48322001271048,
+        20.041878152943152,
+        21.757461928591677,
+        17.515030957944095,
+        27.83635141039683,
+        14.067337272493932,
+        30.031634186327572,
+        12.893142246894858,
+        8.643352919310848,
+        38.958553075530936
+      ],
+      "predicted_growth": [
+        0.4969672696861606,
+        0.4898600567996478,
+        0.47194526251706204,
+        0.37634064951294005
+      ],
+      "predicted_lensing_bands": [
+        1.4117057884642633e-07,
+        1.2653295957199385e-07,
+        9.70862340185521e-08,
+        7.387174566181759e-08,
+        5.7759673318657237e-08,
+        4.648100962085644e-08,
+        3.8286435498527315e-08,
+        3.2132629131041607e-08,
+        2.7321202760878723e-08
+      ],
+      "predicted_geometry": [
+        1.7422064155315877,
+        301.6790629710358,
+        0.022534946189745324
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0620855319100155,
+          1.030717547539071,
+          1.019528085831781,
+          1.007317081953604,
+          1.0032818064941051,
+          1.0016753756504428
+        ],
+        "mu_large_k": [
+          1.3103978569506485,
+          1.2507055640486058,
+          1.1956683777369699,
+          1.0905129889161167,
+          1.040365690276576,
+          1.0192301015718994
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9851221600486633,
+          0.9797603290699864,
+          0.9738753041168042,
+          0.9719226921707569,
+          0.9711442707582331
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 5.783843596534438,
+        "minimum_kinetic_q_z0_80": 0.009490788407482964,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0006418480772990565,
+        "min_F_z0_80": 0.9415437551452535,
+        "max_F_z0_80": 0.9999999959599459,
+        "max_QS_force_mu_over_Sigma": 1.2400075463194993,
+        "max_compton_wavenumber_Mpc_z0_2": 0.0011893573281773024,
+        "refined_RSD": [
+          0.49698522788654714,
+          0.4898740448541136,
+          0.47195626176242106,
+          0.37633994415291455
+        ],
+        "refined_lensing": [
+          1.411686343175313e-07,
+          1.2653127343821262e-07,
+          9.708500093032784e-08,
+          7.387083709762843e-08,
+          5.775897121177855e-08,
+          4.648043839814991e-08,
+          3.8285948810440515e-08,
+          3.2132205479295766e-08,
+          2.7320839191265365e-08
+        ],
+        "refined_ln10As": 3.0513925235791826
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.512257400892622,
+        "AIC": 1.4877425991073778,
+        "BIC": 17.658286883786786
+      }
+    },
+    "Unscreened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.13882132707969164,
+        "h": 0.6022609575464437,
+        "omega_b_h2": 0.022696974996302466,
+        "sigma8": 0.7272436705105052,
+        "c": -0.12290751938843686,
+        "d": -0.9187765853732969,
+        "q": 1.323800809807396
+      },
+      "M_B": -19.599604299065206,
+      "chi2": 1618.9645441679463,
+      "chi2_blocks": {
+        "BAO": 73.7138794076241,
+        "CMB_geometry": 15.034541835329657,
+        "SN": 1504.461239578713,
+        "RSD": 15.140197253908836,
+        "CMB_lensing": 10.614686092370745
+      },
+      "n": 1620,
+      "k": 8,
+      "AIC": 1634.9645441679463,
+      "BIC": 1678.0859955937578,
+      "success": true,
+      "evaluations": 495,
+      "minimum_mass_ratio": 0.02000116962375328,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1618.9645845329715,
+        1618.9645441679463,
+        1618.96458489199
+      ],
+      "S8": 0.8214151494346882,
+      "sigma8": 0.7272436705105052,
+      "ln_1e10_As": 3.0739376514122614,
+      "predicted_BAO": [
+        8.347771769355651,
+        13.875512336296177,
+        22.25821388410174,
+        17.960767126802672,
+        19.52515121086905,
+        22.110027134047332,
+        16.965895398627303,
+        28.00161364183267,
+        13.662383326132755,
+        30.13646165810077,
+        12.555592822756488,
+        8.527994856856957,
+        38.886576703982946
+      ],
+      "predicted_growth": [
+        0.41636963044426,
+        0.4091586677039278,
+        0.39604419732541163,
+        0.3301070705446784
+      ],
+      "predicted_lensing_bands": [
+        1.3426321859385955e-07,
+        1.221871817737765e-07,
+        9.410513672686807e-08,
+        7.155891839059742e-08,
+        5.58769495953416e-08,
+        4.4893397205285967e-08,
+        3.691080123333077e-08,
+        3.0915402656042686e-08,
+        2.625674113338241e-08
+      ],
+      "predicted_geometry": [
+        1.7343942698221129,
+        301.5854365164379,
+        0.022696974996302466
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0000000000000004,
+          1.0062843574079026,
+          1.009508856124304,
+          1.0091819125627643,
+          1.0062520277307287,
+          1.0040516043671424
+        ],
+        "mu_large_k": [
+          1.0000000000000002,
+          1.0072480253112355,
+          1.0098611785287452,
+          1.0099739181887304,
+          1.0092559987580585,
+          1.0083645052686878
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0031372575072668,
+          1.004743179189159,
+          1.0045804659467792,
+          1.0031211430979874,
+          1.0020237543926616
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 0.019783830177397477,
+        "minimum_kinetic_q_z0_80": 0.00020255623635680742,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.001856795242175302,
+        "min_F_z0_80": 0.9898227239239556,
+        "max_F_z0_80": 0.9999999999999997,
+        "max_QS_force_mu_over_Sigma": 1.0047076317720542,
+        "max_compton_wavenumber_Mpc_z0_2": 0.0004910649104551352,
+        "refined_RSD": [
+          0.4163783311028903,
+          0.40916501392443433,
+          0.39604983350101697,
+          0.33010773736436555
+        ],
+        "refined_lensing": [
+          1.3426210455165908e-07,
+          1.221862067119863e-07,
+          9.410445083245318e-08,
+          7.155843397823157e-08,
+          5.587658336391156e-08,
+          4.489310342674637e-08,
+          3.6910554841446476e-08,
+          3.091518955971694e-08,
+          2.6256561690274188e-08
+        ],
+        "refined_ln10As": 3.073930284324335
+      },
+      "difference_from_LCDM": {
+        "chi2": 184.20857589575417,
+        "AIC": 190.20857589575417,
+        "BIC": 206.37912018043357
+      }
+    },
+    "Screened mixed kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.1408170201347398,
+        "h": 0.6743616682509662,
+        "omega_b_h2": 0.022537404187347693,
+        "sigma8": 0.8265693068562409,
+        "c": -0.05496576626542663,
+        "d": -0.10698895241273701,
+        "eta": 0.9999999997823716,
+        "q": 0.03319377754203523
+      },
+      "M_B": -19.423784831722543,
+      "chi2": 1429.7577357143966,
+      "chi2_blocks": {
+        "BAO": 10.982313136440471,
+        "CMB_geometry": 3.49138680123634,
+        "SN": 1402.7634477052138,
+        "RSD": 4.243124280043347,
+        "CMB_lensing": 8.277463791462603
+      },
+      "n": 1620,
+      "k": 9,
+      "AIC": 1447.7577357143966,
+      "BIC": 1496.2693685684344,
+      "success": true,
+      "evaluations": 788,
+      "minimum_mass_ratio": 6.468377342866563,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1429.7577695875702,
+        1429.7577541072276,
+        1429.7577357143966,
+        1429.7577569301616,
+        1429.7577695667317
+      ],
+      "S8": 0.8397564451126858,
+      "sigma8": 0.8265693068562409,
+      "ln_1e10_As": 3.0494987199025565,
+      "predicted_BAO": [
+        7.941356207265533,
+        13.317368404591594,
+        22.49894312141875,
+        17.48143801500223,
+        20.034039246823554,
+        21.754124915791422,
+        17.50934072275085,
+        27.831504301723072,
+        14.064967787457558,
+        30.026479129215684,
+        12.89168795901917,
+        8.64379900923533,
+        38.953207827565926
+      ],
+      "predicted_growth": [
+        0.4959810772271381,
+        0.4912892654658462,
+        0.4757649732868656,
+        0.38091157859346464
+      ],
+      "predicted_lensing_bands": [
+        1.4188120158160306e-07,
+        1.271515084671315e-07,
+        9.748945993104843e-08,
+        7.414573385383017e-08,
+        5.79586206924244e-08,
+        4.663245170544219e-08,
+        3.8407077829087776e-08,
+        3.2231847880773136e-08,
+        2.740233035855074e-08
+      ],
+      "predicted_geometry": [
+        1.7420332500074505,
+        301.6789650857556,
+        0.022537404187347693
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0581627250139007,
+          1.0286897597519635,
+          1.0182282979393993,
+          1.0068250304061284,
+          1.0030598077702404,
+          1.0015615919804461
+        ],
+        "mu_large_k": [
+          1.191696436437995,
+          1.176491707566029,
+          1.1464467533507097,
+          1.0898784324305055,
+          1.0574106498610412,
+          1.0384481912827785
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9859751715289845,
+          0.9809488260445671,
+          0.9754404754356834,
+          0.9736148400815601,
+          0.9728874506412852
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 6.485781617259553,
+        "minimum_kinetic_q_z0_80": 5.079024095709068e-06,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0005893673837158442,
+        "min_F_z0_80": 0.9450342337345734,
+        "max_F_z0_80": 0.9999999962392359,
+        "max_QS_force_mu_over_Sigma": 1.1492410781717906,
+        "max_compton_wavenumber_Mpc_z0_2": 0.0016440661584625983,
+        "refined_RSD": [
+          0.4959990099468221,
+          0.49130387170201495,
+          0.47577737447166374,
+          0.3809111787532715
+        ],
+        "refined_lensing": [
+          1.418793217352219e-07,
+          1.2714985943257455e-07,
+          9.748824663923075e-08,
+          7.414483709288318e-08,
+          5.7957925985174916e-08,
+          4.663188541120992e-08,
+          3.840659475678195e-08,
+          3.223142706052322e-08,
+          2.7401969029456245e-08
+        ],
+        "refined_ln10As": 3.049489694730151
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.998232557795518,
+        "AIC": 3.001767442204482,
+        "BIC": 24.562493155110133
+      }
+    },
+    "Unscreened mixed kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.14104233831242444,
+        "h": 0.6747859845625177,
+        "omega_b_h2": 0.02252863061492682,
+        "sigma8": 0.8022167122593279,
+        "c": -0.017208381755508543,
+        "d": 0.6311057156533855,
+        "eta": 0.0,
+        "q": 0.06398712249639571
+      },
+      "M_B": -19.427759814482354,
+      "chi2": 1430.6788670373796,
+      "chi2_blocks": {
+        "BAO": 10.597716496026724,
+        "CMB_geometry": 3.4158139021281326,
+        "SN": 1402.994592239821,
+        "RSD": 4.89501542710597,
+        "CMB_lensing": 8.775728972297852
+      },
+      "n": 1620,
+      "k": 9,
+      "AIC": 1448.6788670373796,
+      "BIC": 1497.1904998914174,
+      "success": true,
+      "evaluations": 20,
+      "minimum_mass_ratio": 0.02000127379884548,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1430.6788672679195,
+        1430.6788678339665,
+        1430.6788670707506,
+        1430.6788670373796,
+        1430.6788670768308
+      ],
+      "S8": 0.8151542063821927,
+      "sigma8": 0.8022167122593279,
+      "ln_1e10_As": 3.0587115067043005,
+      "predicted_BAO": [
+        7.953092724819875,
+        13.33001694314063,
+        22.458105292502246,
+        17.488337227137475,
+        20.01714772714826,
+        21.759867665958282,
+        17.513680397477614,
+        27.84149955761958,
+        14.078629832791595,
+        30.038646340432948,
+        12.904451016263552,
+        8.647230811880291,
+        38.97204523548326
+      ],
+      "predicted_growth": [
+        0.461085800082958,
+        0.4614555427381251,
+        0.45306084007292613,
+        0.3746016995473603
+      ],
+      "predicted_lensing_bands": [
+        1.362499045178076e-07,
+        1.2402661105419772e-07,
+        9.583806242794701e-08,
+        7.316587918619168e-08,
+        5.732603487329863e-08,
+        4.619898660924396e-08,
+        3.8089640709107346e-08,
+        3.198535894034868e-08,
+        2.7212381550563264e-08
+      ],
+      "predicted_geometry": [
+        1.7427756227220563,
+        301.6794975190333,
+        0.02252863061492682
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          0.9999999999999998,
+          0.9976110074162677,
+          0.9957784417098353,
+          0.9953599975322555,
+          0.9966798901117627,
+          0.9977907420389966
+        ],
+        "mu_large_k": [
+          0.9999999999999998,
+          1.0002038411835734,
+          0.9969491091886746,
+          0.995836297643037,
+          0.9985185733530687,
+          0.9999000105328029
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9988047894421516,
+          0.9978869884461976,
+          0.9976773013014545,
+          0.9983385648724552,
+          0.9988947602420367
+        ]
+      },
+      "resolution_check": {
+        "nodes": 1441,
+        "minimum_mass_ratio_z0_80": 0.019828528820850462,
+        "minimum_kinetic_q_z0_80": 0.06398712249639571,
+        "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0019808037463634465,
+        "min_F_z0_80": 0.9999982434186143,
+        "max_F_z0_80": 1.0049618523847526,
+        "max_QS_force_mu_over_Sigma": 1.0025990586237414,
+        "max_compton_wavenumber_Mpc_z0_2": 0.00036988307010413755,
+        "refined_RSD": [
+          0.4610921288212462,
+          0.46146294326532955,
+          0.45307068770233055,
+          0.3746040487873259
+        ],
+        "refined_lensing": [
+          1.3625036400781432e-07,
+          1.2402703545474816e-07,
+          9.583834972700851e-08,
+          7.316606541679278e-08,
+          5.7326166542865533e-08,
+          4.619909281206456e-08,
+          3.808972708681413e-08,
+          3.198543005283577e-08,
+          2.721244083168359e-08
+        ],
+        "refined_ln10As": 3.058728670594667
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.077101234812517,
+        "AIC": 3.922898765187483,
+        "BIC": 25.483624478093134
+      }
+    }
+  },
+  "alternative_DESI_DR1_growth": {
+    "LCDM": {
+      "parameters": {
+        "omega_m_h2": 0.14106507125654477,
+        "h": 0.6828845918551708,
+        "omega_b_h2": 0.022521479062119546,
+        "sigma8": 0.8082416793013427
+      },
+      "M_B": -19.41452861501547,
+      "chi2_blocks": {
+        "BAO": 12.839294282950652,
+        "CMB_geometry": 3.1172232314526984,
+        "SN": 1405.5563501061827,
+        "RSD": 4.022130902317295,
+        "CMB_lensing": 8.692640717556024
+      },
+      "chi2": 1434.2276392404594,
+      "n": 1622,
+      "k": 5,
+      "AIC": 1444.2276392404594,
+      "BIC": 1471.1847154138363,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1434.2276392404594
+      ],
+      "S8": 0.811601885952033,
+      "sigma8": 0.8082416793013427,
+      "ln_1e10_As": 3.0558734458933015,
+      "predicted_BAO": [
+        7.955002051075795,
+        13.340364864236516,
+        22.569226397651246,
+        17.51431371167639,
+        20.067330601715017,
+        21.79153637233358,
+        17.51870120435184,
+        27.86902836727498,
+        14.059626391770175,
+        30.062961489265355,
+        12.884485301305462,
+        8.636765024203795,
+        38.983134299223074
+      ],
+      "predicted_growth": [
+        0.9853201227865749,
+        1.0017163269644374,
+        0.9907061887392747,
+        0.9945661135306928,
+        0.9977593481544018,
+        1.0028699459831771
+      ],
+      "predicted_lensing_bands": [
+        1.3659087402608817e-07,
+        1.2425036087449484e-07,
+        9.596009325854697e-08,
+        7.324285780828479e-08,
+        5.7379818028742465e-08,
+        4.623780845216306e-08,
+        3.81185906404512e-08,
+        3.2007814985580384e-08,
+        2.722954685319309e-08
+      ],
+      "predicted_geometry": [
+        1.7428945662741182,
+        301.6805628195711,
+        0.022521479062119546
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": 0.0,
+        "AIC": 0.0,
+        "BIC": 0.0
+      }
+    },
+    "CPL": {
+      "parameters": {
+        "omega_m_h2": 0.14198133992798098,
+        "h": 0.675935434943499,
+        "omega_b_h2": 0.022448032205980524,
+        "sigma8": 0.8097164984670978,
+        "w0": -0.8523068131618412,
+        "wa": -0.5299221865286027
+      },
+      "M_B": -19.417668329485117,
+      "chi2_blocks": {
+        "BAO": 9.73894120299525,
+        "CMB_geometry": 0.8603447518799062,
+        "SN": 1402.9761230802783,
+        "RSD": 4.112410506545069,
+        "CMB_lensing": 8.246291696004874
+      },
+      "chi2": 1425.9341112377033,
+      "n": 1622,
+      "k": 7,
+      "AIC": 1439.9341112377033,
+      "BIC": 1477.6740178804307,
+      "success": true,
+      "evaluations": 7,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1425.9341112544878,
+        1425.9341112377033
+      ],
+      "S8": 0.8241054418428606,
+      "sigma8": 0.8097164984670978,
+      "ln_1e10_As": 3.048115945218984,
+      "predicted_BAO": [
+        7.919404681290364,
+        13.27796017376167,
+        22.408121425229538,
+        17.430333825148097,
+        20.00631373703568,
+        21.70400696573876,
+        17.541048889715075,
+        27.80339748767633,
+        14.136066784576512,
+        30.0101529369934,
+        12.964182444788062,
+        8.686964069402547,
+        38.98725991739537
+      ],
+      "predicted_growth": [
+        0.9836681801869781,
+        1.015272618113538,
+        0.9920165415705995,
+        1.0005938652911248,
+        1.0079219303698423,
+        1.0165775924434244
+      ],
+      "predicted_lensing_bands": [
+        1.3817630876078428e-07,
+        1.2577192465093226e-07,
+        9.723866774808486e-08,
+        7.432104425585853e-08,
+        5.8302050121065834e-08,
+        4.703934201423825e-08,
+        3.882832823295277e-08,
+        3.264032267540595e-08,
+        2.77864356252462e-08
+      ],
+      "predicted_geometry": [
+        1.7463303718349257,
+        301.7171249536917,
+        0.022448032205980524
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -8.293528002756148,
+        "AIC": -4.2935280027561475,
+        "BIC": 6.489302466594381
+      }
+    },
+    "DESI template": {
+      "parameters": {
+        "omega_m_h2": 0.1409303283839931,
+        "h": 0.6833889951426937,
+        "omega_b_h2": 0.022524001966281928,
+        "sigma8": 0.823142660540453,
+        "mu0": 0.1825235089472791,
+        "Sigma0": 0.04548163542627753
+      },
+      "M_B": -19.413166717455642,
+      "chi2_blocks": {
+        "BAO": 12.333034459870714,
+        "CMB_geometry": 3.1366402207887125,
+        "SN": 1405.6948553163752,
+        "RSD": 3.6993168496790387,
+        "CMB_lensing": 8.25302094891324
+      },
+      "chi2": 1433.1168677956268,
+      "n": 1622,
+      "k": 7,
+      "AIC": 1447.1168677956268,
+      "BIC": 1484.8567744383543,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1433.1168677956268
+      ],
+      "S8": 0.8255601739174816,
+      "sigma8": 0.823142660540453,
+      "ln_1e10_As": 3.047901466454694,
+      "predicted_BAO": [
+        7.94898444568694,
+        13.330908566918813,
+        22.559046002447932,
+        17.503285540506628,
+        20.06121531323227,
+        21.779493211279473,
+        17.515665547745712,
+        27.856410031852626,
+        14.059298297145721,
+        30.05034064293202,
+        12.884744722946882,
+        8.638022733163565,
+        38.971309369438536
+      ],
+      "predicted_growth": [
+        1.0364026291173576,
+        1.0126654539448607,
+        1.027969048715311,
+        1.0223402252636211,
+        1.0179080239517424,
+        1.0111851684469297
+      ],
+      "predicted_lensing_bands": [
+        1.4171266053945276e-07,
+        1.271481484171685e-07,
+        9.753133093844783e-08,
+        7.420282797955345e-08,
+        5.801849462768182e-08,
+        4.6689474620950696e-08,
+        3.845986867332661e-08,
+        3.227995725863109e-08,
+        2.744537534818309e-08
+      ],
+      "predicted_geometry": [
+        1.7424733472485137,
+        301.6812627557428,
+        0.022524001966281928
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0454816354262775,
+          1.0334090659845852,
+          1.0264889231286316,
+          1.0146078087690027,
+          1.0083972407437591,
+          1.0051379561585712
+        ],
+        "mu_large_k": [
+          1.1825235089472792,
+          1.1340747731915224,
+          1.1063033717314212,
+          1.0586229692393325,
+          1.0336991805958773,
+          1.0206192626560189
+        ],
+        "homogeneous_siren_ratio": null
+      },
+      "difference_from_LCDM": {
+        "chi2": -1.1107714448326078,
+        "AIC": 2.889228555167392,
+        "BIC": 13.672059024517921
+      }
+    },
+    "Screened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.14085587312352277,
+        "h": 0.6741967508857626,
+        "omega_b_h2": 0.022533166442508436,
+        "sigma8": 0.8193033433664343,
+        "c": -0.06897546091847968,
+        "d": -0.11970721876301924,
+        "q": 0.07290733077666889
+      },
+      "M_B": -19.423694895980624,
+      "chi2": 1429.3322082948227,
+      "chi2_blocks": {
+        "BAO": 11.09078137064455,
+        "CMB_geometry": 3.361169317345986,
+        "SN": 1402.7960016754114,
+        "RSD": 3.7612238223605567,
+        "CMB_lensing": 8.32303210906036
+      },
+      "n": 1622,
+      "k": 8,
+      "AIC": 1445.3322082948227,
+      "BIC": 1488.4635301722255,
+      "success": true,
+      "evaluations": 182,
+      "minimum_mass_ratio": 2.7689190751731285,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1429.3322082948227,
+        1429.3322218227227,
+        1429.3322225000968
+      ],
+      "S8": 0.8326930206065047,
+      "sigma8": 0.8193033433664343,
+      "ln_1e10_As": 3.0488141430085665,
+      "predicted_BAO": [
+        7.940754750723066,
+        13.317029058484673,
+        22.503300580324048,
+        17.48200958361685,
+        20.03864099114362,
+        21.755638085368535,
+        17.51292116684775,
+        27.834052085087947,
+        14.066848403757357,
+        30.02929134398197,
+        12.89307273278549,
+        8.643958268895387,
+        38.95655735624197
+      ],
+      "predicted_growth": [
+        1.042235646286817,
+        1.0184702419576026,
+        1.033739980845223,
+        1.0285602693447002,
+        1.0242491560368543,
+        1.0166192743624671
+      ],
+      "predicted_lensing_bands": [
+        1.415744562592899e-07,
+        1.268175460869179e-07,
+        9.724904329485603e-08,
+        7.397353001724531e-08,
+        5.78294916245355e-08,
+        4.653104133869418e-08,
+        3.832358645915687e-08,
+        3.216112730298138e-08,
+        2.7342876576732656e-08
+      ],
+      "predicted_geometry": [
+        1.7421849069133177,
+        301.68025526481347,
+        0.022533166442508436
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0740855455716836,
+          1.035006418265942,
+          1.0219794453899844,
+          1.0081171748627624,
+          1.0036175138929635,
+          1.001840173513557
+        ],
+        "mu_large_k": [
+          1.199496148424079,
+          1.1557747291407834,
+          1.1217329258507565,
+          1.0675850836002585,
+          1.0407360035603699,
+          1.0263322710272191
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9816396352758977,
+          0.9754424340313136,
+          0.9688043290943721,
+          0.9666398156954223,
+          0.9657835087528259
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.89543094563669,
+        "AIC": 1.10456905436331,
+        "BIC": 17.278814758389217
+      }
+    },
+    "Unscreened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.14103064634411097,
+        "h": 0.6745080713393248,
+        "omega_b_h2": 0.022528689198165877,
+        "sigma8": 0.8013093651108029,
+        "c": -0.020957263645600327,
+        "d": 0.6579927196350133,
+        "q": 0.06633311180432999
+      },
+      "M_B": -19.428337435184666,
+      "chi2": 1429.9082735105187,
+      "chi2_blocks": {
+        "BAO": 10.505372890826369,
+        "CMB_geometry": 3.3039604409232375,
+        "SN": 1403.044442563056,
+        "RSD": 4.162548174450413,
+        "CMB_lensing": 8.891949441262677
+      },
+      "n": 1622,
+      "k": 8,
+      "AIC": 1445.9082735105187,
+      "BIC": 1489.0395953879215,
+      "success": true,
+      "evaluations": 153,
+      "minimum_mass_ratio": 0.020001163243707668,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1429.9082735347188,
+        1429.9082735340794,
+        1429.9082735105187
+      ],
+      "S8": 0.8145339458939496,
+      "sigma8": 0.8013093651108029,
+      "ln_1e10_As": 3.0572149553871855,
+      "predicted_BAO": [
+        7.953295547083439,
+        13.329909652960442,
+        22.453031025636726,
+        17.48744867461268,
+        20.014271894149598,
+        21.758565487764724,
+        17.512751661503895,
+        27.840153817500582,
+        14.079023836826034,
+        30.037379148538054,
+        12.904997702501968,
+        8.647667472687761,
+        38.9712368242044
+      ],
+      "predicted_growth": [
+        0.9780263410248652,
+        1.004546192925725,
+        0.9845018674956157,
+        0.9918304284834334,
+        0.9980382715597191,
+        1.005993115715122
+      ],
+      "predicted_lensing_bands": [
+        1.3600956472319662e-07,
+        1.2380793720241427e-07,
+        9.566818072440135e-08,
+        7.303458568780525e-08,
+        5.7221314278375374e-08,
+        4.611188931178121e-08,
+        3.801414669597182e-08,
+        3.191871212707771e-08,
+        2.7154276859065598e-08
+      ],
+      "predicted_geometry": [
+        1.7427491349839528,
+        301.6811286324581,
+        0.022528689198165877
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          0.9975654373182647,
+          0.9956649944936329,
+          0.9952099441766844,
+          0.9965665348780254,
+          0.9977133092518778
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0002360170991402,
+          0.9968935564618056,
+          0.9956892960855684,
+          0.9984535607699594,
+          0.999887529273899
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9987819768669643,
+          0.9978301431075475,
+          0.9976020971191775,
+          0.9982817913183849,
+          0.9988560002582338
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.319365729940728,
+        "AIC": 1.6806342700592722,
+        "BIC": 17.85487997408518
+      }
+    }
+  },
+  "alternative_published_distance_prior": {
+    "LCDM": {
+      "parameters": {
+        "omega_m_h2": 0.1415406811002835,
+        "h": 0.684341761407057,
+        "omega_b_h2": 0.02250892386400348,
+        "sigma8": 0.8186852522179164
+      },
+      "M_B": -19.40998922488694,
+      "chi2_blocks": {
+        "BAO": 11.75535663709613,
+        "CMB_geometry": 2.6291626466427576,
+        "SN": 1405.607137353891,
+        "RSD": 4.073224505340189,
+        "CMB_lensing": 8.224115143319036
+      },
+      "chi2": 1432.2889962862891,
+      "n": 1619,
+      "k": 5,
+      "AIC": 1442.2889962862891,
+      "BIC": 1469.2368160546773,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1432.2889962862891
+      ],
+      "S8": 0.8217201504781712,
+      "sigma8": 0.8186852522179164,
+      "ln_1e10_As": 3.0750752410563407,
+      "predicted_BAO": [
+        7.9449347944929745,
+        13.323716958241528,
+        22.543211209571922,
+        17.492969452903047,
+        20.04528459650122,
+        21.76559978442533,
+        17.500306590847348,
+        27.83688725936412,
+        14.045644036783806,
+        30.0286565488418,
+        12.871879229517214,
+        8.628718185975966,
+        38.94033096539991
+      ],
+      "predicted_growth": [
+        0.47400101468332134,
+        0.4736985701227743,
+        0.463601602088171,
+        0.3811965453589702
+      ],
+      "predicted_lensing_bands": [
+        1.3947574922081184e-07,
+        1.2698472085166133e-07,
+        9.816288588241976e-08,
+        7.499047067878369e-08,
+        5.8801237868176303e-08,
+        4.743751731617919e-08,
+        3.91682584461918e-08,
+        3.29394784498265e-08,
+        2.8045457971566157e-08
+      ],
+      "predicted_geometry": [
+        1.742769158114941,
+        301.39603039850743,
+        0.02250892386400348
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": 0.0,
+        "AIC": 0.0,
+        "BIC": 0.0
+      }
+    },
+    "CPL": {
+      "parameters": {
+        "omega_m_h2": 0.1425915267617253,
+        "h": 0.6774656661609085,
+        "omega_b_h2": 0.022430882273148017,
+        "sigma8": 0.815012299732593,
+        "w0": -0.8582783370094474,
+        "wa": -0.5150701123728899
+      },
+      "M_B": -19.413541556295296,
+      "chi2_blocks": {
+        "BAO": 9.403426146067218,
+        "CMB_geometry": 0.6142500501128526,
+        "SN": 1402.8940874384484,
+        "RSD": 4.021893723901906,
+        "CMB_lensing": 8.325837872789489
+      },
+      "chi2": 1425.25949523132,
+      "n": 1619,
+      "k": 7,
+      "AIC": 1439.25949523132,
+      "BIC": 1476.9864429070635,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1425.25949523132,
+        1425.2594952496154
+      ],
+      "S8": 0.8293982315091667,
+      "sigma8": 0.815012299732593,
+      "ln_1e10_As": 3.0523321515271764,
+      "predicted_BAO": [
+        7.914692326587483,
+        13.27039049060138,
+        22.399470026563755,
+        17.420889624303637,
+        19.99572720948161,
+        21.691901374615806,
+        17.528454734281862,
+        27.786142040857637,
+        14.122514799264433,
+        29.99070667579297,
+        12.950897552914297,
+        8.67680741354038,
+        38.95782874182795
+      ],
+      "predicted_growth": [
+        0.46942029147951786,
+        0.4702125105234718,
+        0.4621375081000063,
+        0.3826107159766745
+      ],
+      "predicted_lensing_bands": [
+        1.390812756781403e-07,
+        1.2673095399631987e-07,
+        9.809218763387443e-08,
+        7.505021508403698e-08,
+        5.8927117828822556e-08,
+        4.7585244381249e-08,
+        3.93160519148112e-08,
+        3.3078510105321325e-08,
+        2.8174000757258282e-08
+      ],
+      "predicted_geometry": [
+        1.7466316495538807,
+        301.4339220771603,
+        0.022430882273148017
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -7.02950105496916,
+        "AIC": -3.0295010549691597,
+        "BIC": 7.7496268523862
+      }
+    },
+    "DESI template": {
+      "parameters": {
+        "omega_m_h2": 0.1415243989396185,
+        "h": 0.684419721399319,
+        "omega_b_h2": 0.02251067406905905,
+        "sigma8": 0.8326956207342215,
+        "mu0": 0.07773909330479786,
+        "Sigma0": -0.051128831386754434
+      },
+      "M_B": -19.40977590337528,
+      "chi2_blocks": {
+        "BAO": 11.700696141520577,
+        "CMB_geometry": 2.668314997490981,
+        "SN": 1405.626633321945,
+        "RSD": 3.753898622829951,
+        "CMB_lensing": 8.284555099366576
+      },
+      "chi2": 1432.0340981831532,
+      "n": 1619,
+      "k": 7,
+      "AIC": 1446.0340981831532,
+      "BIC": 1483.7610458588968,
+      "success": true,
+      "evaluations": 5,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1432.0340981831532
+      ],
+      "S8": 0.8356391866487836,
+      "sigma8": 0.8326956207342215,
+      "ln_1e10_As": 3.0896711756514943,
+      "predicted_BAO": [
+        7.944112528928674,
+        13.322427487064648,
+        22.541849096140506,
+        17.49147185692919,
+        20.044487052173423,
+        21.76397281884458,
+        17.49993466418291,
+        27.835198573205542,
+        14.045642430931574,
+        30.026974468327676,
+        12.871956632347636,
+        8.628922701854064,
+        38.93878926534461
+      ],
+      "predicted_growth": [
+        0.4877706774584809,
+        0.4857872737140194,
+        0.4735491097358265,
+        0.38607695998372676
+      ],
+      "predicted_lensing_bands": [
+        1.3728463952761906e-07,
+        1.2609490916320036e-07,
+        9.789728868383613e-08,
+        7.49365624637062e-08,
+        5.8831646357168575e-08,
+        4.7510019187845004e-08,
+        3.9261965309039795e-08,
+        3.3040506785993377e-08,
+        2.814696922846036e-08
+      ],
+      "predicted_geometry": [
+        1.7427098980469005,
+        301.3961498203081,
+        0.02251067406905905
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          0.9488711686132456,
+          0.9624545926947807,
+          0.9702369020907425,
+          0.9835916844919322,
+          0.9905692733553295,
+          0.9942301816399678
+        ],
+        "mu_large_k": [
+          1.077739093304798,
+          1.0570861066545563,
+          1.0452534545119094,
+          1.0249481072744935,
+          1.014338996583286,
+          1.0087727498492853
+        ],
+        "homogeneous_siren_ratio": null
+      },
+      "difference_from_LCDM": {
+        "chi2": -0.254898103135929,
+        "AIC": 3.745101896864071,
+        "BIC": 14.52422980421943
+      }
+    },
+    "Screened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.14136545262725764,
+        "h": 0.6753285629979879,
+        "omega_b_h2": 0.022525578189691472,
+        "sigma8": 0.8254969908065024,
+        "c": -0.040555988598175594,
+        "d": -0.08644802667864405,
+        "q": 0.02652640140525564
+      },
+      "M_B": -19.42177585798392,
+      "chi2": 1428.6308643523519,
+      "chi2_blocks": {
+        "BAO": 10.508058928713863,
+        "CMB_geometry": 3.098639517192657,
+        "SN": 1402.6744436384683,
+        "RSD": 4.1290396645844325,
+        "CMB_lensing": 8.2206826033925
+      },
+      "n": 1619,
+      "k": 8,
+      "AIC": 1444.6308643523519,
+      "BIC": 1487.7473759817728,
+      "success": true,
+      "evaluations": 228,
+      "minimum_mass_ratio": 7.487388306522233,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1428.6308643523519,
+        1428.630882923917,
+        1428.6308837186555
+      ],
+      "S8": 0.8390955010456581,
+      "sigma8": 0.8254969908065024,
+      "ln_1e10_As": 3.05662221285291,
+      "predicted_BAO": [
+        7.9424731049622395,
+        13.316885403913503,
+        22.47984252507261,
+        17.476559423684364,
+        20.009529522197667,
+        21.7435803371682,
+        17.484827254482365,
+        27.81225850264438,
+        14.044805279016316,
+        30.00410850138504,
+        12.873486636327254,
+        8.632841371305954,
+        38.918848800844074
+      ],
+      "predicted_growth": [
+        0.4914714735484515,
+        0.4875996091804592,
+        0.47317840301948183,
+        0.38112064911077514
+      ],
+      "predicted_lensing_bands": [
+        1.415777319399975e-07,
+        1.274524440780105e-07,
+        9.797849461513585e-08,
+        7.464068380196031e-08,
+        5.841845041918217e-08,
+        4.7054719980745906e-08,
+        3.879615506273159e-08,
+        3.2587847146377995e-08,
+        2.77218051116716e-08
+      ],
+      "predicted_geometry": [
+        1.7421144517128482,
+        301.392136691105,
+        0.022525578189691472
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0422703025045934,
+          1.021643172629705,
+          1.013893494726705,
+          1.005263812743385,
+          1.0023716865722616,
+          1.0012136688134696
+        ],
+        "mu_large_k": [
+          1.1301164164264486,
+          1.1379914635216097,
+          1.1157698724918692,
+          1.0706493392723555,
+          1.044708101605262,
+          1.0297532154426543
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9900552629896514,
+          0.9862930810458503,
+          0.9820867298857309,
+          0.9806729892686266,
+          0.9801063506970967
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -3.658131933937284,
+        "AIC": 2.341868066062716,
+        "BIC": 18.510559927095528
+      }
+    },
+    "Unscreened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.14146267428043421,
+        "h": 0.6761072855381136,
+        "omega_b_h2": 0.022518575167989347,
+        "sigma8": 0.8132778039137578,
+        "c": -0.04291724011663028,
+        "d": 0.6880469365785329,
+        "q": 0.06628833693072722
+      },
+      "M_B": -19.424269283624625,
+      "chi2": 1427.975191376934,
+      "chi2_blocks": {
+        "BAO": 9.549208211723613,
+        "CMB_geometry": 2.8302710522814376,
+        "SN": 1403.0648159568336,
+        "RSD": 4.281523510614928,
+        "CMB_lensing": 8.249372645480307
+      },
+      "n": 1619,
+      "k": 8,
+      "AIC": 1443.975191376934,
+      "BIC": 1487.091703006355,
+      "success": true,
+      "evaluations": 151,
+      "minimum_mass_ratio": 0.02000113789419124,
+      "mass_range_z": [
+        0,
+        80
+      ],
+      "solver_message": "Optimization terminated successfully",
+      "converged_seed_chi2": [
+        1427.975191465485,
+        1427.9751914467186,
+        1427.975191376934
+      ],
+      "S8": 0.8260067730774074,
+      "sigma8": 0.8132778039137578,
+      "ln_1e10_As": 3.080960415786426,
+      "predicted_BAO": [
+        7.944916472844809,
+        13.314716515122809,
+        22.418769875276503,
+        17.46589061812422,
+        19.98407702019823,
+        21.730816063169872,
+        17.48857070030749,
+        27.80466522137087,
+        14.062583436873243,
+        29.99939984564245,
+        12.890792616052023,
+        8.639756711835334,
+        38.92435536330119
+      ],
+      "predicted_growth": [
+        0.46703141843727475,
+        0.4673745534583798,
+        0.45895355308548597,
+        0.3798087521499998
+      ],
+      "predicted_lensing_bands": [
+        1.3948832358227887e-07,
+        1.2707233387698634e-07,
+        9.827281862252936e-08,
+        7.508460502709122e-08,
+        5.8879007689932787e-08,
+        4.7505147252102944e-08,
+        3.923009076585268e-08,
+        3.29965530085199e-08,
+        2.8097097626661915e-08
+      ],
+      "predicted_geometry": [
+        1.7424729979701024,
+        301.39583026415676,
+        0.022518575167989347
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0,
+          0.9978442954667112,
+          0.9959248942477338,
+          0.9953172465187488,
+          0.9966024833957043,
+          0.9977238171456517
+        ],
+        "mu_large_k": [
+          1.0,
+          1.0004119486481324,
+          0.9972690602159626,
+          0.9957051833627054,
+          0.9983755603962192,
+          0.9998311501953121
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9989215662215694,
+          0.9979603670727586,
+          0.9976558758002132,
+          0.9982997963515373,
+          0.9988612602086681
+        ]
+      },
+      "difference_from_LCDM": {
+        "chi2": -4.313804909355213,
+        "AIC": 1.6861950906447873,
+        "BIC": 17.8548869516776
+      }
+    }
+  },
+  "high_k_background_only": {
+    "Screened power": {
+      "parameters": {
+        "omega_m_h2": 0.14056681121954742,
+        "h": 0.6745902755223536,
+        "omega_b_h2": 0.022562100157806752,
+        "sigma8": 0.8317650180093067,
+        "c": 0.01912072260086877,
+        "q": 0.000812989488332369
+      },
+      "M_B": -19.42917476184711,
+      "chi2_blocks": {
+        "BAO": 11.190004793946901,
+        "CMB_geometry": 4.517286603749421,
+        "SN": 1402.5997437457945,
+        "RSD": 4.518562844717032,
+        "CMB_lensing": 8.533886353937113
+      },
+      "chi2": 1431.359484342145,
+      "n": 1620,
+      "k": 7,
+      "AIC": 1445.359484342145,
+      "BIC": 1483.09075433973,
+      "success": true,
+      "evaluations": 23,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1431.359484563797,
+        1431.359484342145,
+        1431.3594844712147
+      ],
+      "mass_diagnostic": {
+        "min_mass_squared_over_H0_squared": -3115.1854220031123,
+        "min_mE2_over_HE2": -344.3477955318254,
+        "max_abs_compton_wavenumber_Mpc_inverse": 0.004195045699832709,
+        "max_QS_force_enhancement": 0.3014766589834208,
+        "min_F": 1.0,
+        "max_F": 1.0191207226008687,
+        "min_kinetic_over_Fref_H0sq_z0_2": 9.068435464984138e-05
+      },
+      "S8": 0.8439978567358891,
+      "sigma8": 0.8317650180093067,
+      "ln_1e10_As": 3.054826211720938,
+      "predicted_BAO": [
+        7.96743341936696,
+        13.351819347745096,
+        22.488633372393984,
+        17.510561610044256,
+        19.995486670028583,
+        21.77356170738055,
+        17.46596540967271,
+        27.836108898886614,
+        14.033032926831508,
+        30.026333760726633,
+        12.865258180554363,
+        8.635253537404454,
+        38.9394887125181
+      ],
+      "predicted_growth": [
+        0.5049118575484558,
+        0.4971246380260894,
+        0.478326343189784,
+        0.3797041814009977
+      ],
+      "predicted_lensing_bands": [
+        1.38489058473136e-07,
+        1.2515930758791137e-07,
+        9.628756516850923e-08,
+        7.332433032987442e-08,
+        5.735179033563534e-08,
+        4.6157631662124127e-08,
+        3.8015437150596526e-08,
+        3.189761202349974e-08,
+        2.7119057754530383e-08
+      ],
+      "predicted_geometry": [
+        1.741056816677859,
+        301.66809262780896,
+        0.022562100157806752
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          0.9812380200138887,
+          0.993349824506358,
+          0.9962372787110666,
+          0.9988063812792382,
+          0.9995107489910826,
+          0.9997639974075164
+        ],
+        "mu_large_k": [
+          1.2800973277785928,
+          1.2438652232540985,
+          1.2040431920029016,
+          1.1156357267989427,
+          1.06531434323393,
+          1.0392798787522906
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          1.0061527672048283,
+          1.0076140408724823,
+          1.0089124248555406,
+          1.0092681094531668,
+          1.0093959616861383
+        ]
+      }
+    },
+    "Screened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.14082089332230957,
+        "h": 0.6743827263162044,
+        "omega_b_h2": 0.022537091371612607,
+        "sigma8": 0.8260244898398732,
+        "c": -0.055695187401760736,
+        "d": -0.10761989047133483,
+        "q": 0.03498441792952001
+      },
+      "M_B": -19.423726423074537,
+      "chi2_blocks": {
+        "BAO": 10.992625973124895,
+        "CMB_geometry": 3.481718847189192,
+        "SN": 1402.76464461569,
+        "RSD": 4.240089611700274,
+        "CMB_lensing": 8.296859916449561
+      },
+      "chi2": 1429.775938964154,
+      "n": 1620,
+      "k": 8,
+      "AIC": 1445.775938964154,
+      "BIC": 1488.8973903899655,
+      "success": true,
+      "evaluations": 18,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1429.775938964154,
+        1429.775938966484,
+        1429.775939056508
+      ],
+      "mass_diagnostic": {
+        "min_mass_squared_over_H0_squared": 7.593073466818845,
+        "min_mE2_over_HE2": 6.181101416272081,
+        "max_abs_compton_wavenumber_Mpc_inverse": 0.001612552167585516,
+        "max_QS_force_enhancement": 0.1473150293567489,
+        "min_F": 0.9443048125982392,
+        "max_F": 0.9999999999999996,
+        "min_kinetic_over_Fref_H0sq_z0_2": 0.0039023128936715784
+      },
+      "S8": 0.839188272106453,
+      "sigma8": 0.8260244898398732,
+      "ln_1e10_As": 3.049555441706253,
+      "predicted_BAO": [
+        7.941273181166432,
+        13.317295462712286,
+        22.499413620554503,
+        17.481459252360917,
+        20.034502834485693,
+        21.7542399808134,
+        17.50969483493359,
+        27.831721143712258,
+        14.06515152528532,
+        30.02672171560278,
+        12.89182217885388,
+        8.643811520932566,
+        38.95350079011268
+      ],
+      "predicted_growth": [
+        0.49531373958864855,
+        0.49067878721126895,
+        0.47524779759021857,
+        0.3806926646751183
+      ],
+      "predicted_lensing_bands": [
+        1.4205510972033e-07,
+        1.2718378591273163e-07,
+        9.749031867790167e-08,
+        7.414074623435266e-08,
+        5.795301243556772e-08,
+        4.662739616215598e-08,
+        3.840279608983471e-08,
+        3.222831370338126e-08,
+        2.73994053386881e-08
+      ],
+      "predicted_geometry": [
+        1.7420468337702877,
+        301.67894359546074,
+        0.022537091371612607
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0589800948366626,
+          1.0290140630759954,
+          1.0184207897417668,
+          1.0068912348618928,
+          1.0030883468163443,
+          1.001575834665904
+        ],
+        "mu_large_k": [
+          1.1916504804793138,
+          1.1746011746841634,
+          1.144306544026127,
+          1.0879447472109562,
+          1.0559371557792112,
+          1.037362906512595
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9857499338110806,
+          0.9806628640933176,
+          0.975096015193733,
+          0.973252872259234,
+          0.9725188331632411
+        ]
+      }
+    },
+    "Unscreened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.14168833047638246,
+        "h": 0.6805033068982979,
+        "omega_b_h2": 0.022466624580914814,
+        "sigma8": 0.8373745437619984,
+        "c": -0.27422262408079734,
+        "d": 1.5870724693634306,
+        "q": 0.004690249877577551
+      },
+      "M_B": -19.41975964792376,
+      "chi2_blocks": {
+        "BAO": 9.147826512205288,
+        "CMB_geometry": 1.328705046114458,
+        "SN": 1404.3346803165973,
+        "RSD": 2.9039121744251206,
+        "CMB_lensing": 8.233954118752584
+      },
+      "chi2": 1425.9490781680947,
+      "n": 1620,
+      "k": 8,
+      "AIC": 1441.9490781680947,
+      "BIC": 1485.0705295939063,
+      "success": true,
+      "evaluations": 16,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1425.9490781680947,
+        1425.9490781894212,
+        1425.9490786562355
+      ],
+      "mass_diagnostic": {
+        "min_mass_squared_over_H0_squared": -491.19272649169915,
+        "min_mE2_over_HE2": -55.54721716132598,
+        "max_abs_compton_wavenumber_Mpc_inverse": 0.0016838187469448039,
+        "max_QS_force_enhancement": 0.09436691066613645,
+        "min_F": 0.9992425659522886,
+        "max_F": 1.0082221083532008,
+        "min_kinetic_over_Fref_H0sq_z0_2": 0.004690249877577551
+      },
+      "S8": 0.8456602716776359,
+      "sigma8": 0.8373745437619984,
+      "ln_1e10_As": 3.044547333320322,
+      "predicted_BAO": [
+        7.925211225299842,
+        13.279928003136959,
+        22.342591072589904,
+        17.424915052812935,
+        19.99392139163678,
+        21.699789789502887,
+        17.557791342482794,
+        27.806291175920126,
+        14.150679932153658,
+        30.014964266646263,
+        12.973087402088401,
+        8.679873736377578,
+        38.99097566067734
+      ],
+      "predicted_growth": [
+        0.48850259835693244,
+        0.48686498305879417,
+        0.4781563219887429,
+        0.3991942784696665
+      ],
+      "predicted_lensing_bands": [
+        1.413080799560444e-07,
+        1.2763718158795507e-07,
+        9.824099528178958e-08,
+        7.491085560891293e-08,
+        5.867989109112115e-08,
+        4.729433129223568e-08,
+        3.9010291170414446e-08,
+        3.277724647702712e-08,
+        2.7888502394505154e-08
+      ],
+      "predicted_geometry": [
+        1.7452896207389736,
+        301.7099271649202,
+        0.022466624580914814
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          0.9999999999999998,
+          0.9982870567920046,
+          0.9944387487933978,
+          0.9919510363305993,
+          0.9937901627791116,
+          0.9957175910680013
+        ],
+        "mu_large_k": [
+          0.9999999999999998,
+          1.0818948082229916,
+          1.0716297671144226,
+          0.9966883212493084,
+          1.0491432463672907,
+          1.0686281150475747
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9991431613015961,
+          0.9972154976693808,
+          0.9959673871825118,
+          0.9968902461045853,
+          0.9978564982340722
+        ]
+      }
+    },
+    "Screened constant kinetic": {
+      "parameters": {
+        "omega_m_h2": 0.1408691924044437,
+        "h": 0.6744540164899615,
+        "omega_b_h2": 0.022534907858950827,
+        "sigma8": 0.8247016579379717,
+        "c": -0.05844998961499617,
+        "d": -0.11547746555892655,
+        "q": 0.009529810814929368
+      },
+      "M_B": -19.423352311711152,
+      "chi2_blocks": {
+        "BAO": 11.190967302040384,
+        "CMB_geometry": 3.399952707290142,
+        "SN": 1402.7958159462526,
+        "RSD": 4.509259288492698,
+        "CMB_lensing": 8.351370612494852
+      },
+      "chi2": 1430.2473658565707,
+      "n": 1620,
+      "k": 8,
+      "AIC": 1446.2473658565707,
+      "BIC": 1489.3688172823822,
+      "success": true,
+      "evaluations": 14,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1430.2473658565707,
+        1430.2473663354647,
+        1430.247366721952
+      ],
+      "mass_diagnostic": {
+        "min_mass_squared_over_H0_squared": 13.833862595708863,
+        "min_mE2_over_HE2": 10.836640661932387,
+        "max_abs_compton_wavenumber_Mpc_inverse": 0.0011654552578087547,
+        "max_QS_force_enhancement": 0.23974046395635362,
+        "min_F": 0.9415500103850039,
+        "max_F": 0.9999999999999996,
+        "min_kinetic_over_Fref_H0sq_z0_2": 0.009529810814929368
+      },
+      "S8": 0.8378994539324431,
+      "sigma8": 0.8247016579379717,
+      "ln_1e10_As": 3.051427667811068,
+      "predicted_BAO": [
+        7.940911259543447,
+        13.31756700342135,
+        22.507066255868914,
+        17.483254057801652,
+        20.04193269569944,
+        21.757504193922756,
+        17.51505158637523,
+        27.83639576977495,
+        14.067332357245444,
+        30.031677371459033,
+        12.893133162623085,
+        8.643341105979028,
+        38.95858623716903
+      ],
+      "predicted_growth": [
+        0.4969058239479983,
+        0.4898065244694265,
+        0.47190577322168936,
+        0.37633472263585055
+      ],
+      "predicted_lensing_bands": [
+        1.4118027191278616e-07,
+        1.2652953694755127e-07,
+        9.708291730606955e-08,
+        7.386927080604301e-08,
+        5.775780830172269e-08,
+        4.64795436831851e-08,
+        3.828522367292904e-08,
+        3.213159953680348e-08,
+        2.7320331358464464e-08
+      ],
+      "predicted_geometry": [
+        1.7422075953777678,
+        301.6790022478727,
+        0.022534907858950827
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0620784758858381,
+          1.030710427321895,
+          1.0195229795983742,
+          1.0073149145321418,
+          1.0032807819175267,
+          1.0016748370104296
+        ],
+        "mu_large_k": [
+          1.3101228596128742,
+          1.2503472158988143,
+          1.1952765754697154,
+          1.0902186834234544,
+          1.0402092800710099,
+          1.01915075909832
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9851220297830022,
+          0.9797611300913199,
+          0.9738774913934239,
+          0.9719254244203104,
+          0.9711472355877131
+        ]
+      }
+    },
+    "Unscreened polynomial": {
+      "parameters": {
+        "omega_m_h2": 0.1413193104141889,
+        "h": 0.6778095588136448,
+        "omega_b_h2": 0.022494565358282058,
+        "sigma8": 0.8290458996006683,
+        "c": -0.1891166321444139,
+        "d": 1.2094798536616411,
+        "q": 0.05919690535100173
+      },
+      "M_B": -19.42347988131825,
+      "chi2_blocks": {
+        "BAO": 9.008824933054136,
+        "CMB_geometry": 2.1198552798052104,
+        "SN": 1403.7969659564037,
+        "RSD": 3.1859383314970433,
+        "CMB_lensing": 8.296777477798148
+      },
+      "chi2": 1426.4083619785583,
+      "n": 1620,
+      "k": 8,
+      "AIC": 1442.4083619785583,
+      "BIC": 1485.5298134043699,
+      "success": true,
+      "evaluations": 16,
+      "bound_parameters": [],
+      "multistart_chi2": [
+        1426.4083629150145,
+        1426.4083619785583,
+        1426.4083622863213
+      ],
+      "mass_diagnostic": {
+        "min_mass_squared_over_H0_squared": -330.6126836395637,
+        "min_mE2_over_HE2": -37.05888021430815,
+        "max_abs_compton_wavenumber_Mpc_inverse": 0.0013753332838152537,
+        "max_QS_force_enhancement": 0.03772407545127132,
+        "min_F": 0.999552440209335,
+        "max_F": 1.0066129335833656,
+        "min_kinetic_over_Fref_H0sq_z0_2": 0.006603078189897427
+      },
+      "S8": 0.8394812758568976,
+      "sigma8": 0.8290458996006683,
+      "ln_1e10_As": 3.0436926032851535,
+      "predicted_BAO": [
+        7.932977623165664,
+        13.292890809358456,
+        22.36331731266499,
+        17.43885228657175,
+        19.98471869839482,
+        21.70918855978119,
+        17.53025396025044,
+        27.80386925069324,
+        14.120861646127938,
+        30.00793454631992,
+        12.946525935889442,
+        8.670130778573682,
+        38.96921226029883
+      ],
+      "predicted_growth": [
+        0.4776779188492698,
+        0.4786379539102955,
+        0.47154368103686767,
+        0.3937752488480263
+      ],
+      "predicted_lensing_bands": [
+        1.4188716818122564e-07,
+        1.2833970745419666e-07,
+        9.876127360614515e-08,
+        7.525900204598921e-08,
+        5.892813139871545e-08,
+        4.748840961856062e-08,
+        3.9170856397584005e-08,
+        3.2911332090744184e-08,
+        2.7997259534810573e-08
+      ],
+      "predicted_geometry": [
+        1.7439397176401068,
+        301.6993565978959,
+        0.022494565358282058
+      ],
+      "observables": {
+        "z": [
+          0.0,
+          0.3,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "Sigma": [
+          1.0000000000000002,
+          0.9983247939191144,
+          0.9953241704865995,
+          0.9935477874146805,
+          0.9950792921558639,
+          0.9966248553039876
+        ],
+        "mu_large_k": [
+          1.0000000000000002,
+          1.0076202228555393,
+          1.0054908093659554,
+          0.9948614060491658,
+          1.0154804229028254,
+          1.034371052949409
+        ],
+        "homogeneous_siren_ratio": [
+          1.0,
+          0.9991620458709648,
+          0.9976593459122161,
+          0.9967686729702846,
+          0.9975366119373543,
+          0.9983110012936686
+        ]
+      }
+    }
+  },
+  "screened_profile": [
+    {
+      "c": -0.2,
+      "chi2": 1506.6416496045445,
+      "delta_chi2": 76.88389828340314,
+      "minimum_mass_ratio": 0.020001296887664558
+    },
+    {
+      "c": -0.15,
+      "chi2": 1436.4313567838915,
+      "delta_chi2": 6.673605462750174,
+      "minimum_mass_ratio": 0.02000078252412366
+    },
+    {
+      "c": -0.12,
+      "chi2": 1430.7262321959952,
+      "delta_chi2": 0.9684808748538671,
+      "minimum_mass_ratio": 0.020001342059598356
+    },
+    {
+      "c": -0.08,
+      "chi2": 1429.8336598212063,
+      "delta_chi2": 0.0759085000649975,
+      "minimum_mass_ratio": 2.3324135978134737
+    },
+    {
+      "c": -0.055286822249007106,
+      "chi2": 1429.7577473877461,
+      "delta_chi2": -3.933395191779709e-06,
+      "minimum_mass_ratio": 6.3901201680496165
+    },
+    {
+      "c": -0.04,
+      "chi2": 1429.7874248172477,
+      "delta_chi2": 0.02967349610639758,
+      "minimum_mass_ratio": 10.374524562238001
+    },
+    {
+      "c": -0.025,
+      "chi2": 1429.8738794420358,
+      "delta_chi2": 0.11612812089447289,
+      "minimum_mass_ratio": 9.650546072648021
+    },
+    {
+      "c": -0.015,
+      "chi2": 1430.1567078675096,
+      "delta_chi2": 0.39895654636825384,
+      "minimum_mass_ratio": 0.02000873887720697
+    },
+    {
+      "c": -0.01,
+      "chi2": 1430.824504964658,
+      "delta_chi2": 1.0667536435166767,
+      "minimum_mass_ratio": 0.020228709988080726
+    },
+    {
+      "c": 0.0,
+      "chi2": 2630.2023187656787,
+      "delta_chi2": 1200.4445674445374,
+      "minimum_mass_ratio": 0.020001401736296755
+    },
+    {
+      "c": 0.025,
+      "chi2": null,
+      "reason": "No converged admissible optimizer result"
+    },
+    {
+      "c": 0.1,
+      "chi2": null,
+      "reason": "No converged admissible optimizer result"
+    }
+  ],
+  "CPL_w0_profile": [
+    {
+      "w0": -1.1,
+      "chi2": 1448.9006627805786,
+      "delta_chi2": 22.869694429706215
+    },
+    {
+      "w0": -1.0,
+      "chi2": 1433.9231946678806,
+      "delta_chi2": 7.892226317008181
+    },
+    {
+      "w0": -0.95,
+      "chi2": 1429.4583162969097,
+      "delta_chi2": 3.4273479460373437
+    },
+    {
+      "w0": -0.9,
+      "chi2": 1426.8623285692431,
+      "delta_chi2": 0.8313602183707189
+    },
+    {
+      "w0": -0.850529667869399,
+      "chi2": 1426.0309683508594,
+      "delta_chi2": -1.2960299500264227e-11
+    },
+    {
+      "w0": -0.8,
+      "chi2": 1426.8654706178838,
+      "delta_chi2": 0.8345022670114304
+    },
+    {
+      "w0": -0.75,
+      "chi2": 1429.271644079112,
+      "delta_chi2": 3.240675728239694
+    },
+    {
+      "w0": -0.7,
+      "chi2": 1433.161543293668,
+      "delta_chi2": 7.130574942795647
+    }
+  ],
+  "conditional_WD_luminosity_high_k": {
+    "parameters": {
+      "omega_m_h2": 0.14150306612576696,
+      "h": 0.6763274631699484,
+      "omega_b_h2": 0.022477463924651973,
+      "sigma8": 0.8334754502562225,
+      "c": -0.11183870720751171,
+      "d": 1.2889132786291129,
+      "q": 0.07074832842094893
+    },
+    "M_B": -19.426880780749464,
+    "chi2_blocks": {
+      "BAO": 9.413695948969895,
+      "CMB_geometry": 1.7971416619376248,
+      "SN": 1400.4470804836856,
+      "RSD": 3.0113784265882093,
+      "CMB_lensing": 8.544615593740904
+    },
+    "chi2": 1423.213912114922,
+    "n": 1620,
+    "k": 8,
+    "AIC": 1439.213912114922,
+    "BIC": 1482.3353635407336,
+    "success": true,
+    "evaluations": 13,
+    "bound_parameters": [],
+    "multistart_chi2": [
+      1423.213912114922,
+      1423.2139121937366,
+      1423.213912187535
+    ],
+    "mass_diagnostic": {
+      "min_mass_squared_over_H0_squared": -336.047609989141,
+      "min_mE2_over_HE2": -37.5162833133584,
+      "max_abs_compton_wavenumber_Mpc_inverse": 0.0013840550657342012,
+      "max_QS_force_enhancement": 0.04787090684935458,
+      "min_F": 0.9999013373001778,
+      "max_F": 1.0086759338397187,
+      "min_kinetic_over_Fref_H0sq_z0_2": 0.007891573750318738
+    }
+  },
+  "conditional_WD_luminosity_finite_mass": {
+    "parameters": {
+      "omega_m_h2": 0.1409844499209717,
+      "h": 0.6753709623800562,
+      "omega_b_h2": 0.02253383600988684,
+      "sigma8": 0.8023043196928134,
+      "c": -0.03644925140542321,
+      "d": 0.6332097087238592,
+      "q": 0.061364538954800985
+    },
+    "M_B": -19.42686242333565,
+    "chi2": 1429.9669162204295,
+    "chi2_blocks": {
+      "BAO": 10.43896632578939,
+      "CMB_geometry": 3.5931016670270255,
+      "SN": 1402.2456136030914,
+      "RSD": 4.896330720877169,
+      "CMB_lensing": 8.792903903644408
+    },
+    "n": 1620,
+    "k": 8,
+    "AIC": 1445.9669162204295,
+    "BIC": 1489.088367646241,
+    "success": true,
+    "evaluations": 104,
+    "minimum_mass_ratio": 0.020001257824347723,
+    "mass_range_z": [
+      0,
+      80
+    ],
+    "solver_message": "Optimization terminated successfully",
+    "converged_seed_chi2": [
+      1429.9669162204295,
+      1429.9669162437585,
+      1429.9669162867806
+    ],
+    "resolution_check": {
+      "nodes": 1441,
+      "minimum_mass_ratio_z0_80": 0.01982698581572811,
+      "minimum_kinetic_q_z0_80": 0.061364538954800985,
+      "maximum_abs_acceleration_residual_over_E2_z0_2": 0.0021205483601122177,
+      "min_F_z0_80": 0.99998488908399,
+      "max_F_z0_80": 1.0046105748068217,
+      "max_QS_force_mu_over_Sigma": 1.0024079559950207,
+      "max_compton_wavenumber_Mpc_z0_2": 0.00036996095418673116,
+      "refined_RSD": [
+        0.4610821267953529,
+        0.46137278204996995,
+        0.4529360959903604,
+        0.3745939121529188
+      ],
+      "refined_lensing": [
+        1.3625732928875134e-07,
+        1.2401253740208972e-07,
+        9.581026989373331e-08,
+        7.313412614944309e-08,
+        5.7294625622519255e-08,
+        4.616926365985654e-08,
+        3.8061827233116267e-08,
+        3.195966239150061e-08,
+        2.7189102382472866e-08
+      ],
+      "refined_ln10As": 3.058970628438814
+    }
+  },
+  "direct_CAMB_GR_validation": {
+    "LCDM": {
+      "exact_ln_1e10_As": 3.057142382160975,
+      "compressed_ln_1e10_As": 3.057099633221157,
+      "exact_CAMB_bands": [
+        1.367775926688525e-07,
+        1.2441540177374998e-07,
+        9.608019955418656e-08,
+        7.331792619932483e-08,
+        5.742709382762404e-08,
+        4.626347124625392e-08,
+        3.8133271124811805e-08,
+        3.201546781528779e-08,
+        2.7230985040500665e-08
+      ],
+      "projection_bands": [
+        1.367595696159176e-07,
+        1.2440398067635183e-07,
+        9.607900859205873e-08,
+        7.333408343163791e-08,
+        5.7452097631976495e-08,
+        4.629767960014067e-08,
+        3.8170386905394623e-08,
+        3.205349844414629e-08,
+        2.726934399625213e-08
+      ],
+      "max_band_fractional_error": 0.0014086510529975893,
+      "chi2_exact_lens": 8.63294757836447,
+      "chi2_projection_lens": 8.622129207809783,
+      "exact_R": 1.742884151233762,
+      "exact_lA": 301.6789915432583
+    },
+    "CPL": {
+      "exact_ln_1e10_As": 3.0488521684228975,
+      "compressed_ln_1e10_As": 3.04878972620687,
+      "exact_CAMB_bands": [
+        1.3857295031721215e-07,
+        1.261471905385767e-07,
+        9.75470163679239e-08,
+        7.456745136127843e-08,
+        5.8505683859957515e-08,
+        4.720936337150608e-08,
+        3.8979276002831555e-08,
+        3.2776511386528056e-08,
+        2.7906264393196195e-08
+      ],
+      "projection_bands": [
+        1.385630042633847e-07,
+        1.2613223271218406e-07,
+        9.753445996216829e-08,
+        7.456317608812483e-08,
+        5.8504059112879457e-08,
+        4.72123087606891e-08,
+        3.898080051727646e-08,
+        3.277616017924803e-08,
+        2.7905956043381416e-08
+      ],
+      "max_band_fractional_error": 0.00012872157676513396,
+      "chi2_exact_lens": 8.228669831573473,
+      "chi2_projection_lens": 8.233265463386612,
+      "exact_R": 1.7467946158174192,
+      "exact_lA": 301.71989950372125
+    }
+  }
+}

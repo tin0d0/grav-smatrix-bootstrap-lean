@@ -1,0 +1,3149 @@
+{
+  "expansion": {
+    "DR1_pantheonplus": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "6d1bac9cd70c7cf136f060b155e2d546971df5b64152d25c9174babf51590e81",
+          "source_rows": 13069,
+          "burn_rows": 0,
+          "used_rows": 13069,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "c72ea3032e6418988daee5adc1e13cced56a699cbf8b20d20ceb40b760f8dc0a",
+          "source_rows": 13085,
+          "burn_rows": 0,
+          "used_rows": 13085,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "0bb10c0df76632e05acc12ead69a953dbe228460ffed65411fcd31731f695911",
+          "source_rows": 12913,
+          "burn_rows": 0,
+          "used_rows": 12913,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "9a7b9d2b3e0a682e2e21af12882e703dfd6120ac76f4e67730becbacb3b296ff",
+          "source_rows": 12955,
+          "burn_rows": 0,
+          "used_rows": 12955,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 52022,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 52022,
+        "kept_rows": 216,
+        "total_weight": "417536521210526176087/12500000000000000",
+        "kept_weight": "1015182190667957/25000000000000",
+        "fraction": "507591095333978500/417536521210526176087",
+        "percent": 0.12156807118629172
+      },
+      "GW_excursion_lower_q05_50_95": [
+        1.4721683017158186e-05,
+        3.698869292405864e-05,
+        5.755567421293249e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        2.9443149306365515e-05,
+        7.397601768471304e-05,
+        0.00011510803577023089
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 52022,
+          "kept_rows": 21926,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "13323402427786686497/1000000000000000",
+          "fraction": "333085060694667162425/835073042421052352174",
+          "percent": 39.88693728263381
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 52022,
+          "kept_rows": 29051,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "18471782987176505197/1000000000000000",
+          "fraction": "461794574679412629925/835073042421052352174",
+          "percent": 55.299902070910235
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 52022,
+          "kept_rows": 25221,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "15693648295353956497/1000000000000000",
+          "fraction": "392341207383848912425/835073042421052352174",
+          "percent": 46.98286107360971
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.02158929399698012,
+          0.062014904889968324,
+          0.113492184234781
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 52022,
+          "kept_rows": 52022,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "417536521210526176087/12500000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.0020000000120947506,
+        "eligible_rows_phantom_today": 137,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.017777483881268166,
+          0.04817314080964519,
+          0.08694165972218955
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.8418920255357805
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0007975371186514758,
+          0.0024421832090952655,
+          0.004228971490108486
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0007969015600774028,
+          0.0024362334805955194,
+          0.004211162603517997
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0003985301931961459,
+          0.0012188595495985837,
+          0.0021078027179078085
+        ],
+        "stable_U_q05_50_95": [
+          0.00037831362310697755,
+          0.0011476218732640517,
+          0.001983621003005189
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0007564841250165267,
+          0.0022939267105641092,
+          0.003963307253726815
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0011494514752192321,
+        0.0037597640565561912,
+        0.006942859369118361
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0005739335583369551,
+        0.0018709131190725592,
+        0.003440600732335555
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 52022,
+        "kept_rows": 15,
+        "total_weight": "417536521210526176087/12500000000000000",
+        "kept_weight": "685824489689/100000000000",
+        "fraction": "85728061211125000/417536521210526176087",
+        "percent": 0.020531871310940975
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        3.4868481623537918e-12,
+        8.31442574368687e-12,
+        1.3312477234590183e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 52022,
+          "kept_rows": 52022,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "417536521210526176087/12500000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9381116467554529,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 4.5892611932885075e-09,
+        "F_z2_q05_50_95": [
+          0.9808620242932777,
+          1.0032352082350555,
+          1.0248230825388158
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9885227616250044,
+        0.9992334933003991,
+        1.0104560004406307
+      ]
+    },
+    "DR1_union3": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "30fcb9485ff9bbd695b9c5153b6862d050c6e4989279175ef542fba4ba16baee",
+          "source_rows": 13375,
+          "burn_rows": 0,
+          "used_rows": 13375,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "8187787cf01296f2e0af47b29629ddc388ece96646f7f848ded8607a99a2855f",
+          "source_rows": 13392,
+          "burn_rows": 0,
+          "used_rows": 13392,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "c4a3f3aa2cbaeb772c1be8ca2843aaa3fb69b948d3c08985cd9a5e4a2fdc22a0",
+          "source_rows": 13527,
+          "burn_rows": 0,
+          "used_rows": 13527,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "a5cbe83d68614834a6b3b22c45718467cd4053636268b9d673c7db26568a1751",
+          "source_rows": 13465,
+          "burn_rows": 0,
+          "used_rows": 13465,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 53759,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 53759,
+        "kept_rows": 18,
+        "total_weight": "340932179321335200971393/10000000000000000000",
+        "kept_weight": "3792486959/5000000000",
+        "fraction": "7584973918000000000/340932179321335200971393",
+        "percent": 0.0022247750074805978
+      },
+      "GW_excursion_lower_q05_50_95": [
+        2.2863204462307763e-05,
+        4.382431822895759e-05,
+        6.421543683008969e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        4.572588619849724e-05,
+        8.764671588704694e-05,
+        0.0001284267500378521
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 53759,
+          "kept_rows": 9811,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "621326043896477319/100000000000000",
+          "fraction": "62132604389647731900000/340932179321335200971393",
+          "percent": 18.224329693175296
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 53759,
+          "kept_rows": 15737,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "527284756653457501/50000000000000",
+          "fraction": "105456951330691500200000/340932179321335200971393",
+          "percent": 30.93194415986655
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 53759,
+          "kept_rows": 12366,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "25216179043040771/3125000000000",
+          "fraction": "80691772937730467200000/340932179321335200971393",
+          "percent": 23.667983790311826
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.036293667030480356,
+          0.0811281494078016,
+          0.13967655369459286
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 53759,
+          "kept_rows": 53759,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "340932179321335200971393/10000000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.005144933769071986,
+        "eligible_rows_phantom_today": 2,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.029722094618845687,
+          0.06441469671387508,
+          0.10990618360062131
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.7978890468113897
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0012353703273823987,
+          0.002919031151151021,
+          0.004876197764997735
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0012338460705582737,
+          0.002910535208211729,
+          0.00485253584057734
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0006171134497840891,
+          0.0014563280498001818,
+          0.0024292184714797592
+        ],
+        "stable_U_q05_50_95": [
+          0.0005879243628122635,
+          0.001374976658000169,
+          0.002285814949701588
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0011755030705681388,
+          0.0027480627551902926,
+          0.004566404949418896
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0017719127636168287,
+        0.004427098054032158,
+        0.00776061980702461
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0008841354128896979,
+        0.0022012147954038608,
+        0.003838957771330768
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 53759,
+        "kept_rows": 0,
+        "total_weight": "340932179321335200971393/10000000000000000000",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        9.024047156733234e-12,
+        1.6130340156351265e-11,
+        2.328720046958178e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 53759,
+          "kept_rows": 53759,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "340932179321335200971393/10000000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9593613922188412,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 8.2889828334487e-09,
+        "F_z2_q05_50_95": [
+          1.0036137337638755,
+          1.034390069660742,
+          1.0646133433933176
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9696686582675796,
+        0.9843026486270094,
+        0.9993614843850194
+      ]
+    },
+    "DR1_desy5sn": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "86983df708d3c3ddcc10df937b83ef9f2ade8bf756e8ba533aec065ebf65d2ee",
+          "source_rows": 14373,
+          "burn_rows": 0,
+          "used_rows": 14373,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "f7ec422dcfcad0231e0d8b1237756876a78ff47c1e1992de628c4775591fbf4d",
+          "source_rows": 14464,
+          "burn_rows": 0,
+          "used_rows": 14464,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "829c9e3eb6ada2691c374e1e459aa4f4cb783bf18e97257fba453adc5da8cb89",
+          "source_rows": 14465,
+          "burn_rows": 0,
+          "used_rows": 14465,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "0a3a7e1240035233483ca421d2d57f2b99d51c7bbac5a035a09826a7d279f35b",
+          "source_rows": 14458,
+          "burn_rows": 0,
+          "used_rows": 14458,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 57760,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 57760,
+        "kept_rows": 26,
+        "total_weight": "36944298118474309937/1000000000000000",
+        "kept_weight": "53079296533879/10000000000000",
+        "fraction": "482539059398900/3358572556224937267",
+        "percent": 0.014367385290055422
+      },
+      "GW_excursion_lower_q05_50_95": [
+        2.0368744684734767e-05,
+        4.133714879572298e-05,
+        6.0581027520224735e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        4.0737074483709503e-05,
+        8.267258883157539e-05,
+        0.00012115838497955406
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 57760,
+          "kept_rows": 14588,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "912367021942717603/100000000000000",
+          "fraction": "9123670219427176030/36944298118474309937",
+          "percent": 24.69574652675512
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 57760,
+          "kept_rows": 22157,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "1449956355203679357/100000000000000",
+          "fraction": "14499563552036793570/36944298118474309937",
+          "percent": 39.247094383926495
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 57760,
+          "kept_rows": 17990,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "1154186756632068177/100000000000000",
+          "fraction": "11541867566320681770/36944298118474309937",
+          "percent": 31.24126902968302
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.031368804982146115,
+          0.07356749099128171,
+          0.12554122634735865
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 57760,
+          "kept_rows": 57760,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "36944298118474309937/1000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.006692113723869009,
+        "eligible_rows_phantom_today": 2,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.025727803808323426,
+          0.057889069131407817,
+          0.09786833182900985
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.8076532532671495
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0011122173250531625,
+          0.0027624586617014013,
+          0.004561303457244375
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.001110981671989759,
+          0.0027548485065827166,
+          0.004540592437262353
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0005556452067927955,
+          0.0013783742110241666,
+          0.002272879208579573
+        ],
+        "stable_U_q05_50_95": [
+          0.0005275720922643722,
+          0.0012984960618227148,
+          0.002138751560857514
+        ],
+        "stable_lensing_q05_50_95": [
+          0.001054865852216208,
+          0.0025953060316228605,
+          0.004272928863475958
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0015936069089093083,
+        0.004163232738691806,
+        0.007312128746961111
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0007953085778694988,
+        0.002070934165711225,
+        0.0036208491131062464
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 57760,
+        "kept_rows": 0,
+        "total_weight": "36944298118474309937/1000000000000000",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        7.71451604558358e-12,
+        1.2773721464147308e-11,
+        1.8015086641147117e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 57760,
+          "kept_rows": 57760,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "36944298118474309937/1000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9627964385159553,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 6.4355538675897606e-09,
+        "F_z2_q05_50_95": [
+          0.9991303174658798,
+          1.0198962237172364,
+          1.0403671082291586
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.981151640457745,
+        0.9912849539911528,
+        1.0016561378529538
+      ]
+    },
+    "DR1_noSN": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "282dd80a3b10a446330f81584867c3d76cdc948646910b5ada1c63f0f01a763e",
+          "source_rows": 13516,
+          "burn_rows": 0,
+          "used_rows": 13516,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "2b3382b36a8c175decf1a5a4bfbf28a1934607411525ae954972fdf2b205c50e",
+          "source_rows": 13499,
+          "burn_rows": 0,
+          "used_rows": 13499,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "425a61019f3395879455288d33c4ad3693d3a8f9b63c8c55b5641c97c48f525d",
+          "source_rows": 13658,
+          "burn_rows": 0,
+          "used_rows": 13658,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "f3c23db17350b19f90a5cdceec8252be640809e35594839eb0dd4761b2f78abb",
+          "source_rows": 13583,
+          "burn_rows": 0,
+          "used_rows": 13583,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 54256,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 54256,
+        "kept_rows": 18,
+        "total_weight": "67631854653810995383/2000000000000000",
+        "kept_weight": "78475856917/12500000000",
+        "fraction": "12556137106720000/67631854653810995383",
+        "percent": 0.01856541887102082
+      },
+      "GW_excursion_lower_q05_50_95": [
+        2.7809218111885203e-05,
+        5.073318831666134e-05,
+        7.074487865260506e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        5.5617662871158415e-05,
+        0.00010146380277692591,
+        0.00014148475246735456
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 54256,
+          "kept_rows": 4371,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "268818319549799553/100000000000000",
+          "fraction": "282966652157683740/3559571297568999757",
+          "percent": 7.949458755073542
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 54256,
+          "kept_rows": 7670,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "496157831578798643/100000000000000",
+          "fraction": "9923156631575972860/67631854653810995383",
+          "percent": 14.672311860098919
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 54256,
+          "kept_rows": 5734,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "360675662068557033/100000000000000",
+          "fraction": "655773931033740060/6148350423073726853",
+          "percent": 10.665851584723125
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.046808366561989966,
+          0.10527110774735438,
+          0.16818123619794811
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 54256,
+          "kept_rows": 54256,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "67631854653810995383/2000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019896011312689733,
+        "min_2X_over_Fref_H2_today": 0.002000000012082551,
+        "eligible_rows_phantom_today": 1644,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.03797766253056497,
+          0.08430952232933756,
+          0.13320332979349087
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.27874185419813247
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.001523325652258824,
+          0.0033371382289025656,
+          0.0050929380257749325
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0015210086607485979,
+          0.0033260387777465355,
+          0.005067131439385686
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0007607937339270903,
+          0.0016644045100598214,
+          0.0025367833545868975
+        ],
+        "stable_U_q05_50_95": [
+          0.0007244659561393637,
+          0.001577046565665695,
+          0.0023970631573240284
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0014484070613571226,
+          0.0031516060554611118,
+          0.004788380402867856
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.002240949657897737,
+        0.0051571050739124555,
+        0.008310987628100288
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0011176046192281639,
+        0.0025616704002096955,
+        0.004109353542975413
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 54256,
+        "kept_rows": 16,
+        "total_weight": "67631854653810995383/2000000000000000",
+        "kept_weight": "17808599883/2500000000",
+        "fraction": "14246879906400000/67631854653810995383",
+        "percent": 0.021065339667714112
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        3.305766532053723e-12,
+        2.4952540236110458e-11,
+        3.6372356266393926e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 54256,
+          "kept_rows": 54256,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "67631854653810995383/2000000000000000",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.8055984757057648,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 8.278249419291228e-09,
+        "F_z2_q05_50_95": [
+          0.9695501553097021,
+          1.077448481747768,
+          1.154950563934575
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9269675624746804,
+        0.9637074651588684,
+        1.0158975314786296
+      ]
+    },
+    "DR2_pantheonplus": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "db81d299d59051ae5e1e8f67952320e08a1644a4a1f8d19267705aee32798877",
+          "source_rows": 25208,
+          "burn_rows": 7562,
+          "used_rows": 17646,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "442390266f6a3bfe88e9c7cd8e29d1e7cff47fc8582f3a3af80a6b40b9f83939",
+          "source_rows": 25280,
+          "burn_rows": 7584,
+          "used_rows": 17696,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "1c92edf523df34784633f6852f7564f3d953203ae939d5d2e8cd4c3fd6f580ae",
+          "source_rows": 24847,
+          "burn_rows": 7454,
+          "used_rows": 17393,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "b17dc02689c3a30dd34a96d91ac35180006f17d10b82331396ef55ce999594af",
+          "source_rows": 25583,
+          "burn_rows": 7675,
+          "used_rows": 17908,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 70643,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 70643,
+        "kept_rows": 95,
+        "total_weight": "199336",
+        "kept_weight": "250",
+        "fraction": "125/99668",
+        "percent": 0.12541638238953326
+      },
+      "GW_excursion_lower_q05_50_95": [
+        1.0813931424210319e-05,
+        2.741223195856513e-05,
+        4.3324407159154476e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        2.162774590730779e-05,
+        5.4823712486669307e-05,
+        8.664693731405326e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 70643,
+          "kept_rows": 50943,
+          "total_weight": "199336",
+          "kept_weight": "144960",
+          "fraction": "18120/24917",
+          "percent": 72.72143516474696
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 70643,
+          "kept_rows": 61110,
+          "total_weight": "199336",
+          "kept_weight": "173541",
+          "fraction": "173541/199336",
+          "percent": 87.05953766504796
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 70643,
+          "kept_rows": 56297,
+          "total_weight": "199336",
+          "kept_weight": "160111",
+          "fraction": "160111/199336",
+          "percent": 80.32216960308223
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.015543836142470012,
+          0.043379216607200274,
+          0.07692425381088358
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 70643,
+          "kept_rows": 70643,
+          "total_weight": "199336",
+          "kept_weight": "199336",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.002000000012085748,
+        "eligible_rows_phantom_today": 87,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.013371634338935953,
+          0.03433667906082345,
+          0.05970915490842159
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.8894990162475362
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0005281111479861928,
+          0.0016907165126915998,
+          0.0029816274747268335
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.000527832393814751,
+          0.0016878628151588526,
+          0.0029727638005033795
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.00026395103198101745,
+          0.0008442878185396935,
+          0.0014874882108403841
+        ],
+        "stable_U_q05_50_95": [
+          0.0002512219386491737,
+          0.0007962877832164339,
+          0.001399890967178958
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0005023807648358888,
+          0.001591941492199168,
+          0.002797822239637927
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0007411868320497248,
+        0.0025124193470449185,
+        0.004655710735606773
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0003702551969777326,
+        0.0012524344668214408,
+        0.002313744996517078
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 70643,
+        "kept_rows": 13,
+        "total_weight": "199336",
+        "kept_weight": "33",
+        "fraction": "33/199336",
+        "percent": 0.016554962475418388
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        3.5085120534757256e-12,
+        7.67017310598641e-12,
+        1.189406980911234e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 70643,
+          "kept_rows": 70643,
+          "total_weight": "199336",
+          "kept_weight": "199336",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.96336563279312,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 2.888635775022408e-09,
+        "F_z2_q05_50_95": [
+          0.9918440953357657,
+          1.0120627922739511,
+          1.0320971927251086
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9848592822901381,
+        0.9946881596009524,
+        1.0046690300464298
+      ]
+    },
+    "DR2_union3": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "f95d091203f615e1654ea9f4fea332db08fa66c59a5fe188b4915e67e1d73b11",
+          "source_rows": 27142,
+          "burn_rows": 8143,
+          "used_rows": 18999,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "23aac58326257d207b8ee3699d21ed908e46238e42041d8c2ccf12fd85c8b839",
+          "source_rows": 27576,
+          "burn_rows": 8273,
+          "used_rows": 19303,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "9e0998c5685e7552b94fd45e985dd137604f34692bebbc6fb922a1588669ab6a",
+          "source_rows": 26560,
+          "burn_rows": 7968,
+          "used_rows": 18592,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "7710ababc2ab0c7fb5f3f67c8b790409703bce18707a2f99a1cd3fea531b4c20",
+          "source_rows": 27446,
+          "burn_rows": 8234,
+          "used_rows": 19212,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 76106,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 76106,
+        "kept_rows": 6,
+        "total_weight": "214142",
+        "kept_weight": "15",
+        "fraction": "15/214142",
+        "percent": 0.00700469781733616
+      },
+      "GW_excursion_lower_q05_50_95": [
+        1.8572525794787264e-05,
+        3.3996631221881796e-05,
+        4.933640093011984e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        3.714470665086013e-05,
+        6.799210667282915e-05,
+        9.867036777978295e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 76106,
+          "kept_rows": 30636,
+          "total_weight": "214142",
+          "kept_weight": "87192",
+          "fraction": "43596/107071",
+          "percent": 40.71690747261163
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 76106,
+          "kept_rows": 47462,
+          "total_weight": "214142",
+          "kept_weight": "135252",
+          "fraction": "67626/107071",
+          "percent": 63.15995927935669
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 76106,
+          "kept_rows": 38477,
+          "total_weight": "214142",
+          "kept_weight": "109814",
+          "fraction": "54907/107071",
+          "percent": 51.28092574086354
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.028928540275421275,
+          0.059347022593542645,
+          0.09629271424276237
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 76106,
+          "kept_rows": 76106,
+          "total_weight": "214142",
+          "kept_weight": "214142",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.0032080074864115626,
+        "eligible_rows_phantom_today": 8,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.02409867455495819,
+          0.04780968048197643,
+          0.0767664534371797
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.8672677404292477
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0009314774357652463,
+          0.0020816779688104196,
+          0.0033909662369873907
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.000930610592996386,
+          0.002077353587613655,
+          0.003379506444735611
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.00046541360140838097,
+          0.0010392167795642915,
+          0.0016911832727989028
+        ],
+        "stable_U_q05_50_95": [
+          0.000443675770681664,
+          0.0009849533174812756,
+          0.0015961162507249162
+        ],
+        "stable_lensing_q05_50_95": [
+          0.000887154693173838,
+          0.001968936501924934,
+          0.003189684914364004
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0013185476624027607,
+        0.0030730419550143487,
+        0.0052065410504662955
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0006582488637596233,
+        0.0015307051198874184,
+        0.0025861055492337414
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 76106,
+        "kept_rows": 0,
+        "total_weight": "214142",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        8.826858715226648e-12,
+        1.5075623661535147e-11,
+        2.106172330589223e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 76106,
+          "kept_rows": 76106,
+          "total_weight": "214142",
+          "kept_weight": "214142",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9706044001310216,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 6.716260214645331e-09,
+        "F_z2_q05_50_95": [
+          1.015678122296299,
+          1.0443043811479165,
+          1.0720388888896548
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9659965514690968,
+        0.9793464734816335,
+        0.9931605672208114
+      ]
+    },
+    "DR2_desy5sn": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "8c783ebf283a205b7f569ce36a6694a32646ced5e28fd3b4683742733f6165e0",
+          "source_rows": 15249,
+          "burn_rows": 4575,
+          "used_rows": 10674,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "cd4f2ff3a66aa92aceecd47c8452520c2de09d887f231fc0df033cd68597a886",
+          "source_rows": 15360,
+          "burn_rows": 4608,
+          "used_rows": 10752,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "f7f8dbf28ff23d371e0b987b938d321adb920f1a09e97f746b3c0bb2d6247a01",
+          "source_rows": 15341,
+          "burn_rows": 4602,
+          "used_rows": 10739,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "4a3607867d34890832f431c4d61947e5572a72ff1a407141f4b8cb8d3d7ec769",
+          "source_rows": 15218,
+          "burn_rows": 4565,
+          "used_rows": 10653,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 42818,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 42818,
+        "kept_rows": 2,
+        "total_weight": "118795",
+        "kept_weight": "8",
+        "fraction": "8/118795",
+        "percent": 0.00673429016372743
+      },
+      "GW_excursion_lower_q05_50_95": [
+        1.5937710367527154e-05,
+        3.128812658072524e-05,
+        4.655961931539163e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        3.187516672444255e-05,
+        6.257527421458554e-05,
+        9.311707083263248e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 42818,
+          "kept_rows": 23562,
+          "total_weight": "118795",
+          "kept_weight": "65828",
+          "fraction": "65828/118795",
+          "percent": 55.413106612231154
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 42818,
+          "kept_rows": 32123,
+          "total_weight": "118795",
+          "kept_weight": "89795",
+          "fraction": "17959/23759",
+          "percent": 75.58819815648806
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 42818,
+          "kept_rows": 27849,
+          "total_weight": "118795",
+          "kept_weight": "77848",
+          "fraction": "77848/118795",
+          "percent": 65.53137758323162
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.024072777993669813,
+          0.05224135423522289,
+          0.08697088028568936
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 42818,
+          "kept_rows": 42818,
+          "total_weight": "118795",
+          "kept_weight": "118795",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.07268460853272728,
+        "eligible_rows_phantom_today": 0,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.020142183508776387,
+          0.041779378452312214,
+          0.06846258056580087
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.8892798265379982
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0007964731882780042,
+          0.001925531563172681,
+          0.003243590594105811
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0007958393235945839,
+          0.001921831016890574,
+          0.003233103729259816
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.00039799886334490386,
+          0.0009613776319208659,
+          0.001617860601092191
+        ],
+        "stable_U_q05_50_95": [
+          0.0003798238795320286,
+          0.0009092808020038948,
+          0.0015228408635767244
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0007595034928845944,
+          0.0018177348124308967,
+          0.0030433626828576697
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0011258491380530741,
+        0.0028539981217236316,
+        0.004939294733944271
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0005621499740904039,
+        0.0014219556471701228,
+        0.002453372848322035
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 42818,
+        "kept_rows": 0,
+        "total_weight": "118795",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        7.357895810088121e-12,
+        1.146252516503291e-11,
+        1.5705887975991488e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 42818,
+          "kept_rows": 42818,
+          "total_weight": "118795",
+          "kept_weight": "118795",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9722357145028647,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 3.1159299584970768e-09,
+        "F_z2_q05_50_95": [
+          1.008265988146919,
+          1.0273853083594893,
+          1.0465986387660708
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9779758264010472,
+        0.9874190231644854,
+        0.9968195703886411
+      ]
+    },
+    "DR2_noSN": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "c228de7bbaec19ddb22eec25c3dd7c40ef218976c020a7b55dd1c78dc3a638c5",
+          "source_rows": 21120,
+          "burn_rows": 6336,
+          "used_rows": 14784,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "01bb30f43b3207d8575cc16354159fceff2ad4deffacc87964b0aef7f8e8ee44",
+          "source_rows": 21536,
+          "burn_rows": 6461,
+          "used_rows": 15075,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "db12623c8c69c03ad219b28bbc517416fc941cbb1e717054344f30b4e43a4adc",
+          "source_rows": 21841,
+          "burn_rows": 6552,
+          "used_rows": 15289,
+          "has_free_w_wa": true
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "339312d9b7d3027147c38433fb4335cb9a12585776c4dfffc592c7c43af9a5ff",
+          "source_rows": 21271,
+          "burn_rows": 6381,
+          "used_rows": 14890,
+          "has_free_w_wa": true
+        }
+      ],
+      "rows": 60038,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 60038,
+        "kept_rows": 3,
+        "total_weight": "168847",
+        "kept_weight": "9",
+        "fraction": "9/168847",
+        "percent": 0.005330269415506346
+      },
+      "GW_excursion_lower_q05_50_95": [
+        2.46725804303666e-05,
+        4.263208980797e-05,
+        5.721755507578753e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        4.934455212450811e-05,
+        8.52623621208586e-05,
+        0.00011443183630296621
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 60038,
+          "kept_rows": 8568,
+          "total_weight": "168847",
+          "kept_weight": "23799",
+          "fraction": "23799/168847",
+          "percent": 14.095009091070613
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 60038,
+          "kept_rows": 16426,
+          "total_weight": "168847",
+          "kept_weight": "45813",
+          "fraction": "45813/168847",
+          "percent": 27.132848081399136
+        },
+        "sharp_CPL_fraction": {
+          "total_rows": 60038,
+          "kept_rows": 11842,
+          "total_weight": "168847",
+          "kept_weight": "32864",
+          "fraction": "32864/168847",
+          "percent": 19.46377489680006
+        },
+        "minimum_lensing_deficit_q05_50_95": [
+          0.04082442944818622,
+          0.08468734617512222,
+          0.13229015534783728
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 60038,
+          "kept_rows": 60038,
+          "total_weight": "168847",
+          "kept_weight": "168847",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.002000000012261763,
+        "eligible_rows_phantom_today": 149,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.033437154585469045,
+          0.06895024522605572,
+          0.10851127794527128
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.6665203476372072
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0012863864417892745,
+          0.0026758405408918743,
+          0.004017507633079595
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0012847337776763627,
+          0.002668699526507387,
+          0.0040014318500786565
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0006425733390862337,
+          0.0013352411977818203,
+          0.00200272137148523
+        ],
+        "stable_U_q05_50_95": [
+          0.0006125994884415149,
+          0.0012695550512654605,
+          0.0018980372847636773
+        ],
+        "stable_lensing_q05_50_95": [
+          0.001224823698749791,
+          0.0025374983325027276,
+          0.0037924720239930015
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0018548135453612367,
+        0.00400280481331945,
+        0.006277526250070415
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0009254519668749864,
+        0.001991402706293424,
+        0.003112712775479051
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 60038,
+        "kept_rows": 1,
+        "total_weight": "168847",
+        "kept_weight": "1",
+        "fraction": "1/168847",
+        "percent": 0.0005922521572784829
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        1.1071435467831555e-11,
+        2.4610972729204583e-11,
+        3.499083050507463e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 60038,
+          "kept_rows": 60038,
+          "total_weight": "168847",
+          "kept_weight": "168847",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9174578402996008,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 7.864412454594571e-09,
+        "F_z2_q05_50_95": [
+          1.0252016789611667,
+          1.0915804368597832,
+          1.1465470306279526
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9310686672321162,
+        0.9569319599079669,
+        0.9885093718471835
+      ]
+    }
+  },
+  "binned": {
+    "desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "bb3c7900123f3ad3299bec72182c75aed0941e5d0ceeb0396183e6fee96ce76b",
+          "source_rows": 36257,
+          "burn_rows": 10877,
+          "used_rows": 25380,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "1fab675341c55c5bbc6ea3ff9865a39bc07efe0f35c29732ea81139be7de4b46",
+          "source_rows": 36140,
+          "burn_rows": 10842,
+          "used_rows": 25298,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "8550168e95f760312263bfaf6b175fd5c376968c6d77c3c6a29830555a94460e",
+          "source_rows": 35200,
+          "burn_rows": 10560,
+          "used_rows": 24640,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "15256714d05ccce1b9474c3daa5a9fb5d3a9e9ccaf526b7fcd06221aff864f1f",
+          "source_rows": 35393,
+          "burn_rows": 10618,
+          "used_rows": 24775,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 100093,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 100093,
+        "kept_rows": 18,
+        "total_weight": "289111",
+        "kept_weight": "61",
+        "fraction": "61/289111",
+        "percent": 0.021099162605366106
+      },
+      "unresolved_interval_test": {
+        "total_rows": 100093,
+        "kept_rows": 0,
+        "total_weight": "289111",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "GW_excursion_lower_q05_50_95": [
+        4.671778857600257e-07,
+        3.469605222906148e-06,
+        3.2483753332959504e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        9.343555532648745e-07,
+        6.939198407651894e-06,
+        6.49664514716884e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 100093,
+          "kept_rows": 1472,
+          "total_weight": "289111",
+          "kept_weight": "4330",
+          "fraction": "4330/289111",
+          "percent": 1.49769465706943
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 100093,
+          "kept_rows": 2492,
+          "total_weight": "289111",
+          "kept_weight": "7232",
+          "fraction": "7232/289111",
+          "percent": 2.5014613764263554
+        },
+        "binned_certified_pass": {
+          "total_rows": 100093,
+          "kept_rows": 1722,
+          "total_weight": "289111",
+          "kept_weight": "5003",
+          "fraction": "5003/289111",
+          "percent": 1.730477221551584
+        },
+        "binned_undecided": {
+          "total_rows": 100093,
+          "kept_rows": 0,
+          "total_weight": "289111",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        },
+        "refinement": [
+          {
+            "cells": 192,
+            "tested": 1020,
+            "undecided": 262
+          },
+          {
+            "cells": 768,
+            "tested": 262,
+            "undecided": 71
+          },
+          {
+            "cells": 3072,
+            "tested": 71,
+            "undecided": 27
+          },
+          {
+            "cells": 12288,
+            "tested": 27,
+            "undecided": 16
+          },
+          {
+            "cells": 49152,
+            "tested": 16,
+            "undecided": 1
+          },
+          {
+            "cells": 196608,
+            "tested": 1,
+            "undecided": 0
+          }
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 100093,
+          "kept_rows": 100093,
+          "total_weight": "289111",
+          "kept_weight": "289111",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.0656365779174588,
+        "eligible_rows_phantom_today": 2,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.06487850677594405,
+          0.14223867477746813,
+          0.23923507330926005
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.5659692469469151
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0010294973631894207,
+          0.002459197259435044,
+          0.003971045079096312
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.001028438588374487,
+          0.0024531644441570296,
+          0.003955338252592195
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0005143515729575454,
+          0.0012273353981683132,
+          0.001979628590975201
+        ],
+        "stable_U_q05_50_95": [
+          0.0004974940790781077,
+          0.0011710404536057393,
+          0.0018788781700882573
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0009947406577974977,
+          0.0023407095714674973,
+          0.0037542261569984805
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.001561932175034594,
+        0.0039087640212744044,
+        0.006464255259396648
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0007790549613652659,
+        0.00194380609014011,
+        0.003203058058700656
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 100093,
+        "kept_rows": 0,
+        "total_weight": "289111",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        2.8146424031012382e-12,
+        4.975789930941719e-12,
+        7.027214607589665e-12
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 100093,
+          "kept_rows": 100093,
+          "total_weight": "289111",
+          "kept_weight": "289111",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9720385691334433,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 4.749682938287592e-06,
+        "F_z2_q05_50_95": [
+          1.0010243662242688,
+          1.0208179012712935,
+          1.040148602495529
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9808144721970862,
+        0.9904787845039748,
+        1.000384140911382
+      ]
+    },
+    "desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "e5f132de090dd2022eccb2d8866f4b2a3a0a316cf5230ab9a5dc20cffbf3aff8",
+          "source_rows": 32837,
+          "burn_rows": 9851,
+          "used_rows": 22986,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "f63c19e6b4c0a67c34a0db8f3c83ec5d728665cad048eb7efa04a0e9597d1d6c",
+          "source_rows": 32676,
+          "burn_rows": 9803,
+          "used_rows": 22873,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "8c316237e2b3b945e07ce5974eb8b390a397b597db7275a3b8a8b2f092255962",
+          "source_rows": 32486,
+          "burn_rows": 9746,
+          "used_rows": 22740,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "e0b19f86f381e14caf728b05a102c03ab45c618c43681d3648028d390323c2b2",
+          "source_rows": 32400,
+          "burn_rows": 9720,
+          "used_rows": 22680,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 91279,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 91279,
+        "kept_rows": 18,
+        "total_weight": "265100",
+        "kept_weight": "53",
+        "fraction": "53/265100",
+        "percent": 0.01999245567710298
+      },
+      "unresolved_interval_test": {
+        "total_rows": 91279,
+        "kept_rows": 0,
+        "total_weight": "265100",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "GW_excursion_lower_q05_50_95": [
+        4.916675028588396e-07,
+        4.026008333148016e-06,
+        3.3575246846188865e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        9.833347639807458e-07,
+        8.052000457552934e-06,
+        6.714936639517695e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 91279,
+          "kept_rows": 1294,
+          "total_weight": "265100",
+          "kept_weight": "3778",
+          "fraction": "1889/132550",
+          "percent": 1.4251225952470765
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 91279,
+          "kept_rows": 2172,
+          "total_weight": "265100",
+          "kept_weight": "6410",
+          "fraction": "641/26510",
+          "percent": 2.4179554884949077
+        },
+        "binned_certified_pass": {
+          "total_rows": 91279,
+          "kept_rows": 1562,
+          "total_weight": "265100",
+          "kept_weight": "4555",
+          "fraction": "911/53020",
+          "percent": 1.7182195397963034
+        },
+        "binned_undecided": {
+          "total_rows": 91279,
+          "kept_rows": 0,
+          "total_weight": "265100",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        },
+        "refinement": [
+          {
+            "cells": 192,
+            "tested": 878,
+            "undecided": 233
+          },
+          {
+            "cells": 768,
+            "tested": 233,
+            "undecided": 66
+          },
+          {
+            "cells": 3072,
+            "tested": 66,
+            "undecided": 12
+          },
+          {
+            "cells": 12288,
+            "tested": 12,
+            "undecided": 0
+          }
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 91279,
+          "kept_rows": 91279,
+          "total_weight": "265100",
+          "kept_weight": "265100",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.0020000000122069525,
+        "eligible_rows_phantom_today": 332,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.06595718946396253,
+          0.1436864335081482,
+          0.2457109394235183
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.5567377499465267
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0010929029944860868,
+          0.002603321159038672,
+          0.00417903347406374
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0010917098615093332,
+          0.002596561475608476,
+          0.004161641833534336
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0005460039909337245,
+          0.0012991246001676183,
+          0.0020829903411478255
+        ],
+        "stable_U_q05_50_95": [
+          0.000525517138206627,
+          0.0012347102947645999,
+          0.0019696455247678276
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0010507581081507051,
+          0.0024678960800172023,
+          0.003935411546042418
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0016683977670875118,
+        0.004134425569452971,
+        0.006852280375290424
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0008325667734980411,
+        0.0020553427371751013,
+        0.003391339142534855
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 91279,
+        "kept_rows": 50,
+        "total_weight": "265100",
+        "kept_weight": "135",
+        "fraction": "27/53020",
+        "percent": 0.05092417955488495
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        1.5008079585369383e-12,
+        3.848982435696065e-12,
+        6.1297646590017185e-12
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 91279,
+          "kept_rows": 91279,
+          "total_weight": "265100",
+          "kept_weight": "265100",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.958655903950415,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 4.639273074369399e-06,
+        "F_z2_q05_50_95": [
+          0.9889897179338574,
+          1.0095742818044748,
+          1.030633332050966
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9855474109280502,
+        0.9960209650840348,
+        1.0063064836713946
+      ]
+    },
+    "desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "bbf304ecd832b2438257906bd59ed1578834fa73caf432bf5e9c30df0c0f0abe",
+          "source_rows": 30000,
+          "burn_rows": 9000,
+          "used_rows": 21000,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "eed0b9e7890a0fad0cbfbdc95dbb3be3116594b34379c49072b8d228fc68187d",
+          "source_rows": 30583,
+          "burn_rows": 9175,
+          "used_rows": 21408,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "5379ca247c7cad3fe87363617b9f7ed24fc8a82f229b26495291151ef7793a0d",
+          "source_rows": 30177,
+          "burn_rows": 9053,
+          "used_rows": 21124,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "4366283c66f2d80acf03fb264bb419cf7dcb1af9671429cc89a9ed866c0e8e00",
+          "source_rows": 29691,
+          "burn_rows": 8907,
+          "used_rows": 20784,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 84316,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 84316,
+        "kept_rows": 2,
+        "total_weight": "246473",
+        "kept_weight": "8",
+        "fraction": "8/246473",
+        "percent": 0.003245791628291943
+      },
+      "unresolved_interval_test": {
+        "total_rows": 84316,
+        "kept_rows": 0,
+        "total_weight": "246473",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "GW_excursion_lower_q05_50_95": [
+        6.035012272672266e-07,
+        4.60858337383161e-06,
+        3.042639342235825e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        1.207002090320722e-06,
+        9.217145508622507e-06,
+        6.0851861079299807e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 84316,
+          "kept_rows": 544,
+          "total_weight": "246473",
+          "kept_weight": "1622",
+          "fraction": "1622/246473",
+          "percent": 0.6580842526361914
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 84316,
+          "kept_rows": 892,
+          "total_weight": "246473",
+          "kept_weight": "2613",
+          "fraction": "2613/246473",
+          "percent": 1.0601566905908557
+        },
+        "binned_certified_pass": {
+          "total_rows": 84316,
+          "kept_rows": 659,
+          "total_weight": "246473",
+          "kept_weight": "1937",
+          "fraction": "1937/246473",
+          "percent": 0.7858872980001866
+        },
+        "binned_undecided": {
+          "total_rows": 84316,
+          "kept_rows": 0,
+          "total_weight": "246473",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        },
+        "refinement": [
+          {
+            "cells": 192,
+            "tested": 348,
+            "undecided": 80
+          },
+          {
+            "cells": 768,
+            "tested": 80,
+            "undecided": 21
+          },
+          {
+            "cells": 3072,
+            "tested": 21,
+            "undecided": 2
+          },
+          {
+            "cells": 12288,
+            "tested": 2,
+            "undecided": 0
+          }
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 84316,
+          "kept_rows": 84316,
+          "total_weight": "246473",
+          "kept_weight": "246473",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.0020000000122175517,
+        "eligible_rows_phantom_today": 1290,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.08161078894000857,
+          0.18026887968724992,
+          0.32222555692459065
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.38725129048447327
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0013808745659309623,
+          0.0029546452595102467,
+          0.004485598503684312
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0013789703808049366,
+          0.0029459410487557443,
+          0.004465567759623644
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.0006897230493448671,
+          0.0014740569463183668,
+          0.002235282122896291
+        ],
+        "stable_U_q05_50_95": [
+          0.0006655320529705436,
+          0.0014081771178864498,
+          0.002127435208615592
+        ],
+        "stable_lensing_q05_50_95": [
+          0.001330621173027556,
+          0.0028143712729775607,
+          0.004250344436664327
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.002156249112661712,
+        0.004914234981879359,
+        0.007779719741096357
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0010747617936681167,
+        0.002438914433657278,
+        0.0038408152439092904
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 84316,
+        "kept_rows": 104,
+        "total_weight": "246473",
+        "kept_weight": "264",
+        "fraction": "264/246473",
+        "percent": 0.10711112373363411
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        1.871185021213126e-12,
+        7.32645786957486e-12,
+        1.204372665972485e-11
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 84316,
+          "kept_rows": 84316,
+          "total_weight": "246473",
+          "kept_weight": "246473",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9364793345933662,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 6.2550369788194615e-06,
+        "F_z2_q05_50_95": [
+          0.9943688780703785,
+          1.0371604721075012,
+          1.0767113443853673
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9635262056301134,
+        0.9826728987605227,
+        1.0035545004713127
+      ]
+    },
+    "desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "03d6f9ae0c3cd3dfb3e1d8d8dcd6540f24ec18d57744f56edbf034be50f507ce",
+          "source_rows": 32414,
+          "burn_rows": 9724,
+          "used_rows": 22690,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "6660e6fe624a66ede86c27ce6d790fc5a5f38a151c9319eea17f5d40f87b4747",
+          "source_rows": 32111,
+          "burn_rows": 9633,
+          "used_rows": 22478,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "df4e266925b15f5a61538f4a1bf0d777fac50ab8add47b242af7325bf5e1d398",
+          "source_rows": 32156,
+          "burn_rows": 9647,
+          "used_rows": 22509,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "573da5094c083cb3bf9398a858423ace17fee14180a7f6b0c919a2379dee1b0c",
+          "source_rows": 32800,
+          "burn_rows": 9840,
+          "used_rows": 22960,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 90637,
+      "constant_F_no_phantom_z2": {
+        "total_rows": 90637,
+        "kept_rows": 3,
+        "total_weight": "262161",
+        "kept_weight": "12",
+        "fraction": "4/87387",
+        "percent": 0.00457733987892936
+      },
+      "unresolved_interval_test": {
+        "total_rows": 90637,
+        "kept_rows": 0,
+        "total_weight": "262161",
+        "kept_weight": "0",
+        "fraction": "0",
+        "percent": 0.0
+      },
+      "GW_excursion_lower_q05_50_95": [
+        5.777238552053345e-07,
+        4.535593466963148e-06,
+        3.158877556074895e-05
+      ],
+      "lensing_excursion_lower_q05_50_95": [
+        1.1554473766458161e-06,
+        9.071166362318198e-06,
+        6.317655327075647e-05
+      ],
+      "BBN_screened_constant_cosmological_offset": {
+        "sufficient_fraction_at_G_ratio_0_94": {
+          "total_rows": 90637,
+          "kept_rows": 448,
+          "total_weight": "262161",
+          "kept_weight": "1264",
+          "fraction": "1264/262161",
+          "percent": 0.48214646724722593
+        },
+        "possible_fraction_for_G_ratio_in_0_94_to_1_05": {
+          "total_rows": 90637,
+          "kept_rows": 870,
+          "total_weight": "262161",
+          "kept_weight": "2460",
+          "fraction": "820/87387",
+          "percent": 0.9383546751805188
+        },
+        "binned_certified_pass": {
+          "total_rows": 90637,
+          "kept_rows": 571,
+          "total_weight": "262161",
+          "kept_weight": "1610",
+          "fraction": "1610/262161",
+          "percent": 0.6141264337563558
+        },
+        "binned_undecided": {
+          "total_rows": 90637,
+          "kept_rows": 0,
+          "total_weight": "262161",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        },
+        "refinement": [
+          {
+            "cells": 192,
+            "tested": 422,
+            "undecided": 84
+          },
+          {
+            "cells": 768,
+            "tested": 84,
+            "undecided": 16
+          },
+          {
+            "cells": 3072,
+            "tested": 16,
+            "undecided": 5
+          },
+          {
+            "cells": 12288,
+            "tested": 5,
+            "undecided": 1
+          },
+          {
+            "cells": 49152,
+            "tested": 1,
+            "undecided": 1
+          },
+          {
+            "cells": 196608,
+            "tested": 1,
+            "undecided": 0
+          }
+        ]
+      },
+      "quadratic_canonical_witness": {
+        "eligible": {
+          "total_rows": 90637,
+          "kept_rows": 90637,
+          "total_weight": "262161",
+          "kept_weight": "262161",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "min_2X_over_Fref_H2_on_interval_conservative": 0.0019999999999900002,
+        "min_2X_over_Fref_H2_today": 0.04147620888890807,
+        "eligible_rows_phantom_today": 40,
+        "max_F_excursion_of_explicit_witness_q05_50_95_on_eligible": [
+          0.08048476272574975,
+          0.1686343172890657,
+          0.2848915743569591
+        ],
+        "worst_F_ratio_at_z2_among_eligible": 0.5172280511774621
+      },
+      "cell_enclosure": {
+        "jordan_F_q05_50_95": [
+          0.0013496889287870938,
+          0.002802207137380976,
+          0.004325405002938738
+        ],
+        "jordan_lensing_q05_50_95": [
+          0.0013478697239432402,
+          0.002794376715005656,
+          0.004306776450533064
+        ],
+        "jordan_siren_if_anchored_q05_50_95": [
+          0.000674162109246392,
+          0.0013981657912927987,
+          0.0021557117718882606
+        ],
+        "stable_U_q05_50_95": [
+          0.0006494713644010574,
+          0.0013340660775056428,
+          0.002047127499526615
+        ],
+        "stable_lensing_q05_50_95": [
+          0.0012985209157489379,
+          0.0026663524227121343,
+          0.004090064268053912
+        ]
+      },
+      "jordan_F_sine_quadrature_q05_50_95": [
+        0.0021053396109065336,
+        0.004625489522422228,
+        0.007303419417699226
+      ],
+      "einstein_U_sine_quadrature_q05_50_95": [
+        0.0010496002202878719,
+        0.0022966875912966375,
+        0.003610300699003819
+      ],
+      "SN_only_LCDM_mimic_local_MESSENGER": {
+        "total_rows": 90637,
+        "kept_rows": 4,
+        "total_weight": "262161",
+        "kept_weight": "13",
+        "fraction": "13/262161",
+        "percent": 0.00495878486884014
+      },
+      "SN_only_required_dlnG_per_year_q05_50_95": [
+        3.264200434566496e-12,
+        6.383970926417108e-12,
+        9.25234733992426e-12
+      ],
+      "canonical_reconstruction": {
+        "positive_at_nodes_both_meshes": {
+          "total_rows": 90637,
+          "kept_rows": 90637,
+          "total_weight": "262161",
+          "kept_weight": "262161",
+          "fraction": "1",
+          "percent": 100.0
+        },
+        "minimum_F_ratio_over_all_fine_nodes_and_rows": 0.9541436879934782,
+        "max_abs_change_F_at_z2_on_mesh_doubling": 5.3199543250670445e-06,
+        "F_z2_q05_50_95": [
+          1.0043621576455883,
+          1.0297114123397975,
+          1.0549965315316139
+        ]
+      },
+      "SN_only_required_GWD_z2_over_today_q05_50_95": [
+        0.9738300918166457,
+        0.9862331474092902,
+        0.9987366163195986
+      ]
+    }
+  },
+  "modified_gravity": {
+    "desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.1.txt",
+          "sha256": "3c111de41a30d5c18736efe48018f6632768518b614841ac66de666860aeb230",
+          "source_rows": 111374,
+          "burn_rows": 33412,
+          "used_rows": 77962,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.2.txt",
+          "sha256": "c4aeb1b33a4800534b58b8915d0b4700125e337f007d380c4dbe442d09a1bc34",
+          "source_rows": 113552,
+          "burn_rows": 34066,
+          "used_rows": 79486,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.3.txt",
+          "sha256": "20ffc9033dfd213a44a87481d6e8cadd1d484e2a693afd4fe9341ac1fa14458a",
+          "source_rows": 113232,
+          "burn_rows": 33970,
+          "used_rows": 79262,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.4.txt",
+          "sha256": "23f11725a4556d0c0aa8e49a6b2c14feb778b7140d0f27388cf0d7d61b18014c",
+          "source_rows": 113453,
+          "burn_rows": 34036,
+          "used_rows": 79417,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 316127,
+      "mu0_q05_50_95": [
+        -0.33020683,
+        0.037809173,
+        0.4051552
+      ],
+      "Sigma0_q05_50_95": [
+        -0.031009027,
+        0.043747097,
+        0.12262446
+      ],
+      "means": [
+        0.03810484004545502,
+        0.04441304222397274
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 316127,
+          "kept_rows": 53818,
+          "total_weight": "936412",
+          "kept_weight": "158747",
+          "fraction": "158747/936412",
+          "percent": 16.95268749225768
+        },
+        "jordan_KX_background": {
+          "total_rows": 316127,
+          "kept_rows": 53818,
+          "total_weight": "936412",
+          "kept_weight": "158747",
+          "fraction": "158747/936412",
+          "percent": 16.95268749225768
+        },
+        "stable_with_force": {
+          "total_rows": 316127,
+          "kept_rows": 120,
+          "total_weight": "936412",
+          "kept_weight": "298",
+          "fraction": "149/468206",
+          "percent": 0.03182359901410917
+        },
+        "jordan_with_force": {
+          "total_rows": 316127,
+          "kept_rows": 120,
+          "total_weight": "936412",
+          "kept_weight": "298",
+          "fraction": "149/468206",
+          "percent": 0.03182359901410917
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 316127,
+        "kept_rows": 153502,
+        "total_weight": "936412",
+        "kept_weight": "457027",
+        "fraction": "457027/936412",
+        "percent": 48.80618787456803
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 316127,
+        "kept_rows": 125234,
+        "total_weight": "936412",
+        "kept_weight": "373048",
+        "fraction": "93262/234103",
+        "percent": 39.8380200168302
+      }
+    },
+    "desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "151191fa8601a69c3a76ae92b1b3bb1ba2c55e638dbb0a03684a5c1cd29341ac",
+          "source_rows": 58730,
+          "burn_rows": 17619,
+          "used_rows": 41111,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "57d45ad4b3685b31bf4de2cac852a3b476c2882df47c1ce0bca0b48007ab336e",
+          "source_rows": 58808,
+          "burn_rows": 17642,
+          "used_rows": 41166,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "fcbb1cbaab7b65d9a5111cb4717b3ae4b3acdd224c671894519f6d0854b96ddb",
+          "source_rows": 58438,
+          "burn_rows": 17531,
+          "used_rows": 40907,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "94662115ed4678b731e95450b1b940da668bf2e20e348e542a35c76d104cb546",
+          "source_rows": 58560,
+          "burn_rows": 17568,
+          "used_rows": 40992,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 164176,
+      "mu0_q05_50_95": [
+        -0.18622822,
+        0.20512069,
+        0.60479223
+      ],
+      "Sigma0_q05_50_95": [
+        0.030019335,
+        0.14296983,
+        0.26396703
+      ],
+      "means": [
+        0.20636739126750114,
+        0.14448931177860433
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 164176,
+          "kept_rows": 2842,
+          "total_weight": "478092",
+          "kept_weight": "8092",
+          "fraction": "2023/119523",
+          "percent": 1.692561264359161
+        },
+        "jordan_KX_background": {
+          "total_rows": 164176,
+          "kept_rows": 2842,
+          "total_weight": "478092",
+          "kept_weight": "8092",
+          "fraction": "2023/119523",
+          "percent": 1.692561264359161
+        },
+        "stable_with_force": {
+          "total_rows": 164176,
+          "kept_rows": 4,
+          "total_weight": "478092",
+          "kept_weight": "4",
+          "fraction": "1/119523",
+          "percent": 0.0008366590530692838
+        },
+        "jordan_with_force": {
+          "total_rows": 164176,
+          "kept_rows": 4,
+          "total_weight": "478092",
+          "kept_weight": "4",
+          "fraction": "1/119523",
+          "percent": 0.0008366590530692838
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 164176,
+        "kept_rows": 96667,
+        "total_weight": "478092",
+        "kept_weight": "282192",
+        "fraction": "23516/39841",
+        "percent": 59.024622875931826
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 164176,
+        "kept_rows": 75729,
+        "total_weight": "478092",
+        "kept_weight": "222295",
+        "fraction": "222295/478092",
+        "percent": 46.496281050509104
+      }
+    },
+    "desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.1.txt",
+          "sha256": "bf03522868f377982227833ff5e53b168947ed220e33563672ccd7f7cd009664",
+          "source_rows": 197765,
+          "burn_rows": 59330,
+          "used_rows": 138435,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.2.txt",
+          "sha256": "2ed7ca24e6a1fd84a353c78202ec87ad78e638fce7121e79923208c5df946f63",
+          "source_rows": 198419,
+          "burn_rows": 59526,
+          "used_rows": 138893,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.3.txt",
+          "sha256": "bd8dddc72ef19f76015822bde0f2b10e60eb12feec0f460040f4f5d758b6d5f5",
+          "source_rows": 198035,
+          "burn_rows": 59410,
+          "used_rows": 138625,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.4.txt",
+          "sha256": "8704bdf0febb8649a020a74437753d8696fe691d509b1e5f8cb62ec48f45d11b",
+          "source_rows": 199301,
+          "burn_rows": 59790,
+          "used_rows": 139511,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 555464,
+      "mu0_q05_50_95": [
+        -0.16027126,
+        0.22441813,
+        0.61368745
+      ],
+      "Sigma0_q05_50_95": [
+        0.21109358,
+        0.3947776,
+        0.54247815
+      ],
+      "means": [
+        0.22547703712285347,
+        0.38844698341798567
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 555464,
+          "kept_rows": 201,
+          "total_weight": "2149925",
+          "kept_weight": "701",
+          "fraction": "701/2149925",
+          "percent": 0.03260578857402002
+        },
+        "jordan_KX_background": {
+          "total_rows": 555464,
+          "kept_rows": 201,
+          "total_weight": "2149925",
+          "kept_weight": "701",
+          "fraction": "701/2149925",
+          "percent": 0.03260578857402002
+        },
+        "stable_with_force": {
+          "total_rows": 555464,
+          "kept_rows": 0,
+          "total_weight": "2149925",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        },
+        "jordan_with_force": {
+          "total_rows": 555464,
+          "kept_rows": 0,
+          "total_weight": "2149925",
+          "kept_weight": "0",
+          "fraction": "0",
+          "percent": 0.0
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 555464,
+        "kept_rows": 153371,
+        "total_weight": "2149925",
+        "kept_weight": "601711",
+        "fraction": "601711/2149925",
+        "percent": 27.987534448876122
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 555464,
+        "kept_rows": 142470,
+        "total_weight": "2149925",
+        "kept_weight": "558800",
+        "fraction": "22352/85997",
+        "percent": 25.991604358291568
+      }
+    },
+    "desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "8de5f64fd28d1a5642056d6288a6d9500af0b9b194952fec47ba16b662dd3cd3",
+          "source_rows": 96817,
+          "burn_rows": 29045,
+          "used_rows": 67772,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "e4442e6d239a76da753cb7c6f3933cbe3975d961d3c93415e33e9f34cef86426",
+          "source_rows": 97031,
+          "burn_rows": 29109,
+          "used_rows": 67922,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "115a87665c320a3b25848da1c21c93475e236a5af86aae3967947316a6472cdc",
+          "source_rows": 97008,
+          "burn_rows": 29102,
+          "used_rows": 67906,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "ca44018997c12a4ef8ff664605d86bf97694ac370892fd86540315b7f30a769b",
+          "source_rows": 97237,
+          "burn_rows": 29171,
+          "used_rows": 68066,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 271666,
+      "mu0_q05_50_95": [
+        -0.18321128,
+        0.20703338,
+        0.60429506
+      ],
+      "Sigma0_q05_50_95": [
+        0.047184513,
+        0.1642829,
+        0.28924272
+      ],
+      "means": [
+        0.20832778684655706,
+        0.16574043317363207
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 271666,
+          "kept_rows": 2728,
+          "total_weight": "791111",
+          "kept_weight": "7332",
+          "fraction": "7332/791111",
+          "percent": 0.9267978829772308
+        },
+        "jordan_KX_background": {
+          "total_rows": 271666,
+          "kept_rows": 2728,
+          "total_weight": "791111",
+          "kept_weight": "7332",
+          "fraction": "7332/791111",
+          "percent": 0.9267978829772308
+        },
+        "stable_with_force": {
+          "total_rows": 271666,
+          "kept_rows": 2,
+          "total_weight": "791111",
+          "kept_weight": "5",
+          "fraction": "5/791111",
+          "percent": 0.000632022560677326
+        },
+        "jordan_with_force": {
+          "total_rows": 271666,
+          "kept_rows": 2,
+          "total_weight": "791111",
+          "kept_weight": "5",
+          "fraction": "5/791111",
+          "percent": 0.000632022560677326
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 271666,
+        "kept_rows": 152208,
+        "total_weight": "791111",
+        "kept_weight": "444845",
+        "fraction": "444845/791111",
+        "percent": 56.230415200901014
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 271666,
+        "kept_rows": 122390,
+        "total_weight": "791111",
+        "kept_weight": "359687",
+        "fraction": "359687/791111",
+        "percent": 45.466059756469065
+      }
+    },
+    "desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "2573be50140fbc96a8b2b1a3f1f2798957e7cb0bb97a911f0950ce3aef1058a8",
+          "source_rows": 69364,
+          "burn_rows": 20809,
+          "used_rows": 48555,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "e8e5d80740edbc7f784490abcabaae124cfe715a5487044cdaa904aa6148720c",
+          "source_rows": 68767,
+          "burn_rows": 20630,
+          "used_rows": 48137,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "d93362782fee4f8b5a3597b12f0e8ccd0076c9cd73e88c6a6331079bdaba3dab",
+          "source_rows": 69068,
+          "burn_rows": 20720,
+          "used_rows": 48348,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "fe0e41721446c02dbc67832487487cd5508e0e0832e7c704e123b900376a3159",
+          "source_rows": 68739,
+          "burn_rows": 20622,
+          "used_rows": 48117,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 193157,
+      "mu0_q05_50_95": [
+        -0.20898717,
+        0.17721603,
+        0.56894229
+      ],
+      "Sigma0_q05_50_95": [
+        0.0026265535,
+        0.11709383,
+        0.24275135
+      ],
+      "means": [
+        0.17835576703398884,
+        0.11939754628403504
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 193157,
+          "kept_rows": 9077,
+          "total_weight": "566380",
+          "kept_weight": "25942",
+          "fraction": "12971/283190",
+          "percent": 4.580317101592571
+        },
+        "jordan_KX_background": {
+          "total_rows": 193157,
+          "kept_rows": 9077,
+          "total_weight": "566380",
+          "kept_weight": "25942",
+          "fraction": "12971/283190",
+          "percent": 4.580317101592571
+        },
+        "stable_with_force": {
+          "total_rows": 193157,
+          "kept_rows": 16,
+          "total_weight": "566380",
+          "kept_weight": "29",
+          "fraction": "29/566380",
+          "percent": 0.0051202372965147075
+        },
+        "jordan_with_force": {
+          "total_rows": 193157,
+          "kept_rows": 16,
+          "total_weight": "566380",
+          "kept_weight": "29",
+          "fraction": "29/566380",
+          "percent": 0.0051202372965147075
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 193157,
+        "kept_rows": 113058,
+        "total_weight": "566380",
+        "kept_weight": "332466",
+        "fraction": "166233/283190",
+        "percent": 58.70016596631237
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 193157,
+        "kept_rows": 87841,
+        "total_weight": "566380",
+        "kept_weight": "259674",
+        "fraction": "129837/283190",
+        "percent": 45.8480172322469
+      }
+    },
+    "desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10": {
+      "segments": [
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.1.txt",
+          "sha256": "4c8dd823924e6f0dbee5ff1d897d79c5b5dc0913f290d3f8f9691adbdb97e678",
+          "source_rows": 303000,
+          "burn_rows": 90900,
+          "used_rows": 212100,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.2.txt",
+          "sha256": "339dcbf5e98fc2fff3081366ff91ab8c8316cfbeaef75b9eee9a2ea6c42d0bb2",
+          "source_rows": 301484,
+          "burn_rows": 90445,
+          "used_rows": 211039,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.3.txt",
+          "sha256": "445d1147fa5b5dcd80d5ec98047492e3e3053222ab48ddb553884f7e5de98811",
+          "source_rows": 301205,
+          "burn_rows": 90362,
+          "used_rows": 210843,
+          "has_free_w_wa": false
+        },
+        {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.4.txt",
+          "sha256": "ec8392fed80d57ed5927faebf152e400f3fd0baec447d227ffde6eb5254573b6",
+          "source_rows": 302056,
+          "burn_rows": 90617,
+          "used_rows": 211439,
+          "has_free_w_wa": false
+        }
+      ],
+      "rows": 845421,
+      "mu0_q05_50_95": [
+        -0.66784077,
+        0.085974369,
+        0.97847821
+      ],
+      "Sigma0_q05_50_95": [
+        -0.30334938,
+        1.3348545,
+        2.8361208
+      ],
+      "means": [
+        0.1116050656632218,
+        1.308004113380569
+      ],
+      "template_closure": {
+        "stable_background": {
+          "total_rows": 845421,
+          "kept_rows": 98151,
+          "total_weight": "3505145",
+          "kept_weight": "423445",
+          "fraction": "84689/701029",
+          "percent": 12.080669986548346
+        },
+        "jordan_KX_background": {
+          "total_rows": 845421,
+          "kept_rows": 91997,
+          "total_weight": "3505145",
+          "kept_weight": "396281",
+          "fraction": "396281/3505145",
+          "percent": 11.305694914190425
+        },
+        "stable_with_force": {
+          "total_rows": 845421,
+          "kept_rows": 5674,
+          "total_weight": "3505145",
+          "kept_weight": "24515",
+          "fraction": "4903/701029",
+          "percent": 0.6994004527630098
+        },
+        "jordan_with_force": {
+          "total_rows": 845421,
+          "kept_rows": 3543,
+          "total_weight": "3505145",
+          "kept_weight": "15165",
+          "fraction": "3033/701029",
+          "percent": 0.4326497191984925
+        }
+      },
+      "conformal_force_ordering": {
+        "total_rows": 845421,
+        "kept_rows": 130335,
+        "total_weight": "3505145",
+        "kept_weight": "560065",
+        "fraction": "6589/41237",
+        "percent": 15.978368940514587
+      },
+      "jordan_positive_scalar_response": {
+        "total_rows": 845421,
+        "kept_rows": 67126,
+        "total_weight": "3505145",
+        "kept_weight": "282596",
+        "fraction": "6572/81515",
+        "percent": 8.062319818438324
+      }
+    }
+  },
+  "auxiliary_sources": [
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_desy3joint_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.updated.yaml",
+      "sha256": "91c7062f081f77ad83c1335aa223312f67943548362ddb9d7844dad4f10ab17d"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "sha256": "a81c562cda4f304a7ca45105b5003af8b2cab4f74d954f0f3f328fed3134c1d4"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "ae2043d2cedfcb4683c4fd4794efdf4fe62c5038fe037431852d9346047d57d9"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE/chain.updated.yaml",
+      "sha256": "c81b287c518b96e7978cec10a1f45928946291a9bbed99b9a2ae42b801c4d5ab"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "3cec127e3deaa7dd0072a89f4d7fd68d31c15b5b26d9f94efebfcf8b5416e58a"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_planck2018-lowl-TT-clik_planck2020-lollipop-lowlE_planck2020-hillipop-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "611666823a02fa8c4f734531863cc0be8e455ff51779228484b50aa2a13e331d"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.margestats",
+      "sha256": "bfc2a07c367570f918987c0582d06ec869d8b76e29c67d17e8f928443a22a909"
+    },
+    {
+      "group": "MG",
+      "path": "cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/cobaya/base_mu_sigma/desi-reptvelocileptors-fs-bao-all_schoneberg2024-bbn_planck2018-ns10/chain.updated.yaml",
+      "sha256": "7e248819937137bca351f973e04a6b505cd271e141190a7d6931f0473ae84786"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "sha256": "037d25963e60eae1e464d10fd8a1de7d6812918649ee7db4b6ee6edca0d4c6a1"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "248231de5258831302222eccebe0ac0c21ca5ef20a44b283a1a81524f06a33d2"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "sha256": "8ed34a4ba070f45ec1c782f28cb50192432eb62161f51405df6062d5971b8e42"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "db4a74494f08b97238e7431ccd4987b0816d82084ebf5c8bf5b2aeb5959de874"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "sha256": "1b9eecd99dc3852e408a48eb2a7075b36b1a1548335648cc6fca0ac36c2d47de"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "c609aa48ef85c33a2c18793ca38ba283f2c462d8b91b0c33a5440a3037565ee3"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+      "sha256": "92ef053ac39bb7aea831e48825cfa342be73268970e2ba4b7006b4e019474986"
+    },
+    {
+      "group": "DR2",
+      "path": "cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w-binned-3uniform/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+      "sha256": "03f331e183eefb98ab589293f78b3d066f491c21e49c26990f28e49405b6711b"
+    }
+  ],
+  "manifest_sha256": {
+    "DR1": "38b996f6f7062b84b9db6946022105cac3186d91b5c00bc552b7fed573ce6e2d",
+    "DR2": "ec6614202355892f0d8b4c70934e73e215527d100faebc0ca0e5995d0b444910",
+    "MG": "ddba7c506bfdddb3694932796736587a5409fc720c35d00d94c4132c4ced0485"
+  },
+  "schema": "phase11.1",
+  "probes": {
+    "LLR": {
+      "measurement": "dlnG/dt=(7.1 +/- 7.6)e-14 /year",
+      "source": "https://doi.org/10.1088/1361-6382/aa8f7a",
+      "interpretation": "Hofmann & M\u00fcller, lunar ephemeris fit; local secular time derivative."
+    },
+    "MESSENGER": {
+      "measurement": "dln(G M_sun)/dt=(-6.13 +/- 1.47)e-14 /year; |dlnG/dt|<4e-14 /year",
+      "source": "https://doi.org/10.1038/s41467-017-02558-1",
+      "interpretation": "Mercury ranging constrains GM; the G inference uses solar mass-loss physics."
+    },
+    "Cassini": {
+      "measurement": "gamma_PPN-1=(2.1 +/- 2.3)e-5",
+      "source": "https://doi.org/10.1038/nature01997",
+      "interpretation": "Solar-conjunction time delay. Mapping to cosmological F requires a scalar charge, range and local environment."
+    },
+    "Double_Pulsar": {
+      "measurement": "Pdot_b,int=-1.247752(79)e-12; radiative decay / GR=0.999963(63)",
+      "source": "https://doi.org/10.1103/PhysRevX.11.041050",
+      "interpretation": "J0737-3039A/B tests damping with component sensitivities, masses, dipole radiation and spin-down mass loss. Conditional drift estimate below."
+    },
+    "pulsar_translation": {
+      "source": "https://arxiv.org/abs/2612.03375",
+      "comparison": "Joint J1713+0747 and J1946+2052 analysis: (-1.1 +/- 5.1)e-13 /year (68.3%).",
+      "J0737_assumptions": "Set dipole and all non-GR damping corrections to zero, use approximately equal sensitivities s=0.16 m_A/1.33, retain the GR mass calibration and linearize Pdot_b^G=-(2-5s)P_b Gdot/G. This is an illustrative single-system translation.",
+      "J0737_center_per_year": -1.3799470595093164e-13,
+      "J0737_sigma_per_year": 2.3496395878160984e-13
+    },
+    "BBN": {
+      "measurement": "G_BBN/G0=0.98 +/- 0.06 (BBN only); 0.99 +0.06/-0.05 (with baryon-density prior), 95.4%",
+      "source": "https://arxiv.org/abs/1910.10730",
+      "interpretation": "Effective expansion strength at nucleosynthesis. Extrapolating a late-time function from z<=2 requires an early-history model."
+    },
+    "helioseismology": {
+      "measurement": "dlnG/dt=(1.25 +/- 0.30)e-13 /year",
+      "source": "https://arxiv.org/abs/1707.01866",
+      "interpretation": "BiSON solar frequency ratios and calibrated solar evolution under a power-law G(t). A universal luminosity exponent of 7.3 is not an input."
+    },
+    "Planck_PR4": {
+      "measurement": "sigma8 Omega_m^0.25=0.599 +/- 0.016 (68%)",
+      "source": "https://arxiv.org/abs/2206.07773",
+      "interpretation": "NPIPE lensing with weak priors and abundance data, base LCDM."
+    },
+    "ACT_DR6": {
+      "measurement": "S8=0.840 +/- 0.028 (ACT+BAO); 0.831 +/- 0.023 (ACT+Planck lensing+BAO)",
+      "source": "https://arxiv.org/abs/2304.05203",
+      "interpretation": "LCDM clustering amplitude; this is not a direct measurement of Sigma(z)."
+    },
+    "DESY3_KiDS1000": {
+      "measurement": "S8=0.790 +0.018/-0.014",
+      "source": "https://arxiv.org/abs/2305.17173",
+      "interpretation": "Joint cosmic-shear reanalysis; one-dimensional marginal under the survey cosmology."
+    },
+    "DESI_joint_paper": {
+      "measurement": "w0waCDM: mu0=-0.24 +0.32/-0.28, Sigma0=0.006 +/- 0.043; LCDM: mu0=0.05 +/- 0.22, Sigma0=0.008 +/- 0.045",
+      "source": "https://arxiv.org/abs/2411.12026",
+      "interpretation": "Phenomenological fit in the paper. The six downloaded base_mu_sigma products have fixed LCDM backgrounds."
+    },
+    "GW170817": {
+      "measurement": "GW luminosity distance 40 +8/-14 Mpc (90%); NGC 4993 SBF 40.7 +/- 2.4 Mpc",
+      "source": "https://doi.org/10.1103/PhysRevLett.119.161101",
+      "interpretation": "Host distance as used in https://arxiv.org/abs/1811.00364. The ratio of central values is 0.983; individual marginal intervals do not give a ratio likelihood."
+    },
+    "O3": {
+      "measurement": "Xi0=1.2 +0.7/-0.7 (flat Xi0); 1.0 +0.4/-0.8 (flat log Xi0), MAP and 68% HDI",
+      "source": "https://arxiv.org/abs/2203.09238",
+      "interpretation": "GWTC-3 dark-siren spectral fit; Xi0 is the high-redshift limit in a propagation ansatz."
+    },
+    "O4a": {
+      "measurement": "Xi0=1.4 +1.0/-0.4 (68.3%); 1.4 +2.8/-0.6 (90%)",
+      "source": "https://doi.org/10.3847/2041-8213/ae69dd",
+      "interpretation": "Version of record, GWTC-4.0, 142 selected events. Fixed background for propagation."
+    },
+    "screening": {
+      "measurement": "Screening can restore the GR propagation distance when source and observer are screened.",
+      "source": "https://arxiv.org/abs/1906.12333",
+      "interpretation": "Environmental endpoints must be specified before inferring a homogeneous friction integral."
+    }
+  },
+  "sources": {
+    "DR1": "https://arxiv.org/abs/2404.03002",
+    "DR2": "https://arxiv.org/abs/2503.14738",
+    "nonparametric": "https://arxiv.org/abs/2503.14743",
+    "full_shape": "https://arxiv.org/abs/2411.12026",
+    "public_index": "https://data.desi.lbl.gov/doc/releases/dr1/vac/full-shape-cosmo-params/",
+    "DR2_search": "https://data.desi.lbl.gov/doc/papers/dr2/",
+    "DR1_MG_manifest": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/dr1_vac_dr1_full-shape-cosmo-params_v1.0.sha256sum",
+    "DR2_products": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/"
+  },
+  "selection": "Eight CPL fits with the Phase 9 release-specific burn (DR1 importance products: none; DR2: first 30% per segment). Six DESI-containing DR1 base_mu_sigma fits and four DR2 uniform-bin fits, analyst burn first round(0.30*n) stored rows per segment. Counts separate by fit. No independent-experiment product of posteriors.",
+  "release_search": "DR1 BAO and full-shape and DR2 BAO indexed manifests; official directories and Zenodo searched. Released DR2 3uniform bins found. No official DR1 binned or DR2 full-shape mu0,Sigma0 MCMC located in this search; no absence claim for other archives. Each downloaded chain carries the SHA-256 of the original text bytes.",
+  "MG_conventions": "DESI mu(a)=1+mu0 Omega_DE(a)/Omega_DE(0) and Sigma(a)=1+Sigma0 Omega_DE(a)/Omega_DE(0). GR has mu0=Sigma0=0. The mu0>=Sigma0 ordering is a conditional quasi-static no-negative-scalar-force check with common normalization and negligible matter anisotropic stress. It does not test the background pinch.",
+  "binned_convention": "Eq. 13 arXiv:2503.14743, four sampled plateaus and a fixed -1 high-z plateau with switches at 0.7,1.4,2.1,10 and smoothing 0.02. Interval lower estimates and point upper witnesses on 0<=z<=2; explicit numerical guard 1e-12.",
+  "weak_theorem": {
+    "assumptions": "Flat homogeneous matter frame, minimally coupled conserved dust, positive F, scalar Einstein-frame NEC. Effective dust+CPL or binned background on [0,2], neglect radiation/neutrino pressure. Same F0 normalizes the GR reference matter density. This last calibration needs a separate local-force check in a theory with unscreened scalar charges.",
+    "variables": "t=ln(1+z), U=sqrt(F0/F)>0, p=exp(t)H/H0, h=dlnH/dt, Om=rho_m/(3 F0 H^2).",
+    "equation": "(p U')'+p h U >= (3/2) p Om U^3. Follows by substituting U in -2F Hdot-rho_m-Fddot+H Fdot+3 Fdot^2/(2F)>=0.",
+    "adjoint": "U^3>=1+3(U-1). For v=U-1, (p v')'+p(h-9 Om/2)v>=-(3/2)p(1+w)Omega_DE. Multiply by q=y^2(1-y)^2 with y=(t-L)/(R-L), integrate twice; q=q'=0 at both endpoints.",
+    "bound": "B=[(3/2)(-1-w_max) Omega_DE,min (p_min/p_max) d/30]/[1/d+(1+|h|_max)/8+(|h|_max+9/2)d/30], d=R-L. Use only strictly phantom intervals. Integral q=d/30, integral |q'|=1/8, integral |q''|=4sqrt(3)/(9d)<1/d.",
+    "test": "Take maximum of conservative bounds over 78 intervals from the listed z grid. Quantiles are weighted float evaluations of the formula; decimal weights in cut tables are summed exactly. The integrated bound is a sufficient certificate for a necessary excursion; its value need not be sharp.",
+    "grid": [
+      0,
+      0.15,
+      0.3,
+      0.5,
+      0.65,
+      0.75,
+      0.9,
+      1.15,
+      1.35,
+      1.45,
+      1.65,
+      1.8,
+      2.0
+    ],
+    "predictions": "sup |U-1| >= B and sup |U^2-1| >= 2B-B^2 on [0,2] for 0<=B<1. U is GW/EM distance only in the homogeneous transfer law; U^2 is lensing strength relative to today only in the conformal quasi-static regime with matching normalization."
+  },
+  "joint_survival": {
+    "unscreened": null,
+    "solar_system_screened": null,
+    "standardized_SN_with_evolving_G": null,
+    "explanation": "These chains do not sample F(z), its present slope, local scalar charges, high-z extension, or progenitor luminosities. Separate CPL and base_mu_sigma posteriors share data and have different priors. A marginal cut, product of marginals, or arbitrary row pairing cannot identify these joint posteriors.",
+    "SNIa": "Conditional on L_std proportional to M_Ch and M_Ch proportional to G_WD^(-3/2), Delta M_B=(15/4)log10(G_WD/G_WD,0), d_app/d_EM=(G_WD/G_WD,0)^(3/4). A distance residual of either sign can be exactly matched with (d_app/d_EM)^(4/3) before gravity/stellar constraints. Refit redshift-resolved SN likelihoods with the stellar response, calibration and covariance to quantify the degeneracy.",
+    "S8": "A background H alone specifies neither the perturbation transfer function nor S8; no shared explanation of the two data sets is established."
+  },
+  "forecast": {
+    "unconditional_minimum_abs_Sigma_phys_minus_1": 0,
+    "unconditional_minimum_abs_dGW_over_dEM_minus_1": 0,
+    "reason": "Constant F and a cosmological constant are members of the theory class. Even on a phantom history only an interval supremum follows; translating to Euclid, Rubin, Simons Observatory or LISA needs redshift/scale kernels, calibration, screening and a likelihood. No instrument-specific detection floor follows.",
+    "observational_test": "Measure a redshift-resolved envelope on the same [0,2] interval as an independent expansion reconstruction. If its uniform upper limit is below the history-specific necessary excursion it rejects that subclass."
+  },
+  "functional_replay": {
+    "binned_constant_test": "For the BBN constant-offset subclass the binned test encloses P on progressively finer redshift cells. Tabulated pass weights are exact sums for the conservative mask; undecided rows are carried explicitly.",
+    "exact_stability_defect": "(p U_t)_t+p h U-(3/2)p Omega_m U^3 = p U^3[2X K_X+3 Fdot^2/(2F)]/(2 F_ref H^2), Omega_m=rho_m/(3 F_ref H^2), t=ln(1+z) and dot denotes cosmic time. U/F=U^3/F_ref. For K_X>=0 the defect is at least 3p U_t^2/U. Checked against I9/I10/M5 in the theory verifier.",
+    "witness_strictness": "2X/(F_ref H^2)=3(1+w)Omega_DE+A[2+2t+2h t(1-t)] >= 0.001 min_i B_i>0. At z=0 the kinetic term equals 2A+3(1+w(0))Omega_DE(0), including rows already phantom today. This particular A yields a feasible upper bound on the minimum excursion. The lower bounds use adjoint functionals. The released bin interpolation uses tanh with width 0.02; smooth F(phi) follows on the finite interval.",
+    "fable_operator": "theory/verify/verify_cosmic_cage.py I3,I5,I7. With t=ln(1+z), D=F/F_ref-1, L[D]=(p D_t)_t-2phD <= 3p(1+w)Omega_DE if K_X>=0. F_ref can be the Planck mass inferred by a local GR observer even if F_cos(0) differs.",
+    "sine_replay": "Numerical sin-squared adjoint integral on eleven fixed redshift windows for the Jordan and stable Einstein inequalities. Values are quadrature estimates. For bounded analytic estimates use cell_enclosure.",
+    "cell_enclosure": "Split t=ln(1+z) into 48 equal cells. Enclose w on each cell, enclose ln rho_DE with 3(1+w)dt, and bound matter and p by monotonic endpoint factors. Integrate sin^2, |q_t|, |q_tt| exactly by their trigonometric primitives on each cell. Triangle-bound the p-weighted adjoint norm and lower-bound the signed source. Maximize over 12 unions of cells. Analytic inequalities evaluated in floating point with small numerical cushions; no interval-arithmetic library or Lean verification of the row values.",
+    "quadratic": "Explicit unscreened canonical witness f=F/F_ref=1-A t^2. Then L[D]/p=-A[2+2t+2h t(1-t)]. On 48 continuous cells bound the bracket below by B_i and the phantom forcing above by D_i=max(0,-3(1+w_min))*Omega_DE,max. Choose A=0.001+max_i D_i/B_i, require every B_i>0 and A ln(3)^2<1. This ensures F>0 and positive reconstructed canonical kinetic energy on [0,2]. With monotone reconstructed scalar F_phi(0)=0; present linear PPN coupling and first time derivative of G vanish. No claim about early times, laboratory finite-time drifts, strong-field scalarization, cosmological perturbation likelihoods, or WD physics.",
+    "canonical_ODE": "Independent constructive test: evolve f_tt=2hf-(1+h)f_t-3 Omega_m-0.001 with f(0)=1,f_t(0)=0. Canonical kinetic energy 2X/(F_ref H^2)=0.001>0; reconstruct phi and V from the Friedmann equations. Test positivity on both 64 and 128 RK4 meshes. These are numerical existence diagnostics.",
+    "observable_cage": "With N=ln(a), eps=-dlnH/dN, L[f]=f_NN-(1+eps)f_N-2eps f, D=1/Sigma_phys-1 and r=2eps-3Omega_m, the Jordan test is r-L[D] >= 0, equivalently -L[1/Sigma_phys]-3Omega_m >= 0. Converting its residue to kappa divides by 3(1+D).",
+    "MG_massless_identity": {
+      "assumptions": "Flat dust plus a cosmological constant, 0<b=1-Omega_m0<1, regular scalar with nonzero lensing amplitude s, strictly zero effective mass, subhorizon quasi-static response, both DESI time functions reproduced exactly across an open interval. This identity tests the intersection of the phenomenological parameterization with this specific scalar model.",
+      "polynomial": "P=(m-s) Es(x)+3s(x-b)(x+s), d=m-s. Exact equality requires P identically zero.",
+      "coefficients_after_leading": "The x\u00b2 coefficient gives d=-3s. The x coefficient then equals -15s(2b+s); the constant equals -3s\u00b2(7b+2s). With s nonzero, both vanishing requires 3b=(7b+2s)-2(2b+s)=0, contradicting b>0.",
+      "consequence": "No exact match with s nonzero. The GR point m=s=0 satisfies the original equations. A positive posterior fraction passing the finite-mass inequality measures a necessary condition at one scale. Exact scale independence at two wavenumbers would also need a separate check on the scalar propagator.",
+      "counterexample_to_universal_sign": "With 0<c<1 and D=-c a^4 on 0<a<=1, F>0 and L[D]=-c a^4(12-6eps)<0 in flat dust+Lambda. Canonical reconstruction yields Sigma_phys>1 with a time dependence outside the DESI template.",
+      "normalization": "Solar-System calibration can include a fifth force. F_ref=F(0) fixes s=0 only if the tensor Planck mass itself sets the present reference. If the same light-scalar force operates in the lab and on the modeled scales with the same normalization, the corresponding constraint is physical mu(0)=1, or m=0. Screening, range and endpoint environment matter."
+    },
+    "MG_closure": "In the late-time flat dust+Lambda projection of each DR1 base_mu_sigma row, x=E^2 in [1,1+26 Omega_m0], b=1-Omega_m0, s=DESI Sigma0, m=DESI mu0, Sigma=1+s/x and f=F/F_ref=x/(x+s). The dimensionless Jordan kinetic energy is -3s(x-b)Ej/[2x(x+s)^3], Ej=x^2+(9b+15s)x+2s^2-3bs. Adding the mixing term replaces Ej by Es=x^2+(9b+6s)x+2s^2+6bs. Therefore s>0 fails both background conditions. For -1<s<0 test min Ej>=0 or min Es>0 respectively. At one subhorizon scale with nonnegative scalar mass squared the scalar force satisfies 0<=m-s<=-3s(x-b)(x+s)/Es. The final inequality is quadratic after multiplying through by positive Es. Test endpoints and every interior minimum. Requiring an exact match to the phenomenological time template is restrictive. Radiation, neutrino pressure, a scale-dependent mass fit and the survey likelihood in a dynamical scalar theory are outside this check. The normalization here allows s to vary. An exactly unscreened observer with F_ref=F(0) fixes s=0 and requires a restricted fit. Fractions describe the released template posterior only.",
+    "MG_upper": "For K_X>=0 and nonnegative effective mass squared, Sigma<=mu<=4 Sigma/3 on quasi-static scales. Apply to DESI physical mu=1+mu0 and Sigma=1+Sigma0, with Sigma>0, in the released LCDM-background MG template. The same inequalities then hold at earlier z under this monotone template. This tests response amplitudes, not joint survival with expansion.",
+    "BBN_screened_constant": "Restricted constant F_cos/F_ref with local-to-cosmological offset and G_BBN/G_local=F_ref/F_cos assumed from late times back to BBN. Use the published 95.4% population interval [0.94,1.05] as a stipulated hard cut. At its largest permitted F offset D=1/0.94-1, r+2hD>=0 on every cell is sufficient. Strict negativity throughout any cell with h>0 rules out all allowed offsets. Exact posterior weights of the two conservative masks bracket the fraction; For CPL the threshold is sharp: P=max(0,max[-(1+w)rho_DE/rho_m]); a constant \u03a3_phys is allowed iff 1-\u03a3_phys>=P. Its extrema are endpoints and real interior roots of 3w^2+2w+w0+wa=0. The BBN cut is P<=0.06. This restricted constant-offset test cannot be imposed on varying F in general.",
+    "SN_test": "Counterfactual confined to candles. Hold the true EM background to flat LCDM at the same H0, Omega_m. To mimic the row distance D_app with L_std proportional to G_WD^(-3/2), require G_WD/G0=(D_app/D_LCDM)^(4/3). At z=0, the exact required dlnG/dt=H0 (1-Omega_m)(1+w_eff(0)). Test |dlnG/dt|<4e-14/year only if white dwarf and local G have the same derivative. Other luminosity models can change the sign, including the stretch-dependent Wright-Li analysis (https://arxiv.org/abs/1710.07018). Distances to z=2 evaluated with the fine RK4 mesh; weights summed exactly for the floating-point cut. This does not alter BAO distances or establish a fit to the SN likelihood.",
+    "calibration": "The absolute lensing variable here is Sigma_phys=F_ref/F; DESI Sigma0 denotes its template deviation at z=0. The stable test measures U=sqrt(F_ref/F). The homogeneous GW factor is U(z)/U(0). If F_cos(0) differs from F_ref, a constant offset can cause lensing changes without any GW distance change. Endpoint screening is a further independent caveat."
+  }
+}

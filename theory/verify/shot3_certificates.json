@@ -1,0 +1,63 @@
+{
+ "units": "8 pi G = M = 1",
+ "theorem_A": "for every integer D >= 6 and every real D0 in (5, D]:  0 <= g0 <= B(D0) = (2/3)(2 + e_beta) * 2(D0-4)/(D0-5), beta = (D0-3)/2",
+ "weights": "psi0(p) = 2 p^(D0-4) (1-p^2)^((D0-5)/2) / Beta(beta,beta),  psi = C psi0,  C = (2/3)(2 + e_beta)",
+ "rational_corollary": "g0 <= (28/9)(D-4)/(D-5) for all D >= 6   (C = 14/9, slope s = 1/(1+z/2))",
+ "family": {
+  "6": {
+   "e_beta": "-11 + 8*sqrt(2)",
+   "C_floor": "1.54247233265650692694234",
+   "B_floor": "6.169889330626027707769359",
+   "B_rational": "56/9",
+   "LP_ceiling_degree6_numerical": 5.89918
+  },
+  "7": {
+   "e_beta": "-8 + 12*log(2)",
+   "C_floor": "1.545177444479562475337857",
+   "B_floor": "4.635532333438687426013571",
+   "B_rational": "14/3",
+   "LP_ceiling_degree6_numerical": 4.3206
+  },
+  "8": {
+   "e_beta": "121 + -256/3*sqrt(2)",
+   "C_floor": "1.546961784997259445948375",
+   "B_floor": "4.125231426659358522528999",
+   "B_rational": "112/27",
+   "LP_ceiling_degree6_numerical": 3.60429
+  },
+  "9": {
+   "e_beta": "167/2 + -120*log(2)",
+   "C_floor": "1.54822555520437524662143",
+   "B_floor": "3.870563888010938116553576",
+   "B_rational": "35/9",
+   "LP_ceiling_degree6_numerical": 3.23059
+  },
+  "10": {
+   "e_beta": "-5791/5 + 4096/5*sqrt(2)",
+   "C_floor": "1.549166864026309318895602",
+   "B_floor": "3.718000473663142365349445",
+   "B_rational": "56/15",
+   "LP_ceiling_degree6_numerical": 3.00013
+  },
+  "11": {
+   "e_beta": "-776 + 1120*log(2)",
+   "C_floor": "1.549894818092497698199984",
+   "B_floor": "3.616421242215827962466629",
+   "B_rational": "98/27",
+   "LP_ceiling_degree6_numerical": 2.86534
+  },
+  "12": {
+   "e_beta": "370739/35 + -262144/35*sqrt(2)",
+   "C_floor": "1.550474386045171941525925",
+   "B_floor": "3.543941453817535866344972",
+   "B_rational": "32/9",
+   "LP_ceiling_degree6_numerical": 2.77887
+  }
+ },
+ "limit": "B(D0) -> 28/9 as D0 -> infinity",
+ "one_loop": {
+  "amplitude": "f1/f0 = 8 pi G c_Gamma [ (2/eps) sum_x x ln(-x) + 2(u L_s L_t + t L_s L_u + s L_t L_u) ],  x in {s,t,u}, D = 4 - 2 eps",
+  "absorptive": "Im f1 = (8 pi G)^2/(8 pi) * [ s Lambda - u ln(-t/s) - t ln(-u/s) ]/(stu),  Lambda = ln(2/delta) (angular cutoff) <-> -1/eps",
+  "running": "d F_fin / d ln mu^2 = 2 sum_x x ln(-x)"
+ }
+}

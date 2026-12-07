@@ -1,0 +1,2567 @@
+{
+  "sources": {
+    "sn_data": {
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat"
+    },
+    "sn_cov": {
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov"
+    },
+    "bao_mean": {
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt"
+    },
+    "bao_cov": {
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt"
+    },
+    "primary_chains": {
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip",
+      "sha256": "52cf6793f14e250ffc1436ce7f6fe6d92f6a066c433ec9efc66e4178f3d45a1f"
+    },
+    "lens_data": {
+      "sha256": "712ffa482d98436dd46ab2f76782a11490c177a738d3ac89670a7700394d52ed",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_bandpowers.dat"
+    },
+    "lens_cov": {
+      "sha256": "f4db1c9fddda9d1c59f133ba03bc78ccdd6163b7dce5ecf5d095e2a221f73df0",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_cov.dat"
+    },
+    "lens_fid": {
+      "sha256": "df4fe3c9fcb34ecb681810810312a1672a2b298935b704e527f1fe8629a5f8ce",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lensing_fiducial_correction.dat"
+    },
+    "window1": {
+      "sha256": "5e27206e7d336b2ff2a38501d12260c62d9d705f8ff403cef9237ea4d6c7fb3b",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window1.dat"
+    },
+    "response1": {
+      "sha256": "b4a7bb7a0deca2d441a1d9c60a8c8974c0ec286347c163352bc74fe33ec101b9",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window1.dat"
+    },
+    "window2": {
+      "sha256": "e22cb4e63d63088b2a984da6ab6bd1df973fe4ed9bb138a63450279cfa9e719e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window2.dat"
+    },
+    "response2": {
+      "sha256": "6eddca78a6470de1f2f0499f9dcb234da7c6b4ca2c96c0e9ff92c4d3d2b23284",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window2.dat"
+    },
+    "window3": {
+      "sha256": "b7b55672fa67cf36df47e62852a655cf587bfb75ee64bd9df201c88b71f410e1",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window3.dat"
+    },
+    "response3": {
+      "sha256": "da37c23165cd94448f809ecd467e398ca22c4f020e1c58ba10e61f20deaf98cf",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window3.dat"
+    },
+    "window4": {
+      "sha256": "9b86d2b3d46ab96da338608b3a48f5b09e88b1a9bd56f92105bfe99cdccd001e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window4.dat"
+    },
+    "response4": {
+      "sha256": "c5a2df3330eb666e9e3cdab5d00b9b6a5cd63cc517a148819ad2f5b00be2f463",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window4.dat"
+    },
+    "window5": {
+      "sha256": "2ce9fc4011f96e7b4705f2d9ce043cbb57ece9c654c5021b12b386c6887fec0e",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window5.dat"
+    },
+    "response5": {
+      "sha256": "cd438d7a4cb08fc0aca6cb0ddb4583223dc798be3c0f69b72368d85fb53693ea",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window5.dat"
+    },
+    "window6": {
+      "sha256": "f604cb6ec5c4bc56236c5f4a6dea15de96ebfa8ce5af4a5c58e6b19b88708f18",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window6.dat"
+    },
+    "response6": {
+      "sha256": "e956dd380a450f371df8e7c373cd7721586c23b4988235539b1329974fea5b28",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window6.dat"
+    },
+    "window7": {
+      "sha256": "2c3ce56a1d3e1609dfad1ed9d4588792407312064d007b68d11cd30bf1ff281d",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window7.dat"
+    },
+    "response7": {
+      "sha256": "467a79e135af77e027b8997db2eb575c5f157bf8a2979b9e2d292fcaaeca18fe",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window7.dat"
+    },
+    "window8": {
+      "sha256": "9a133818ae57cee9bbe3072cd212ac892ea373cf8f72968868da7c3a1795c79d",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window8.dat"
+    },
+    "response8": {
+      "sha256": "3d82e39fb7a304b5e5b514c2ff21ffd7fc2511c75604d5cb0444f909e3c7c4e2",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window8.dat"
+    },
+    "window9": {
+      "sha256": "0e75c66ed1cfa4b8a5e1cf760751836a546c4bfdf51896a35588c6af43885224",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_window/window9.dat"
+    },
+    "response9": {
+      "sha256": "533b4bec2bd1ea8b94a6276bc0420a714c90ffa9302988746f5d0ef0e0c07f07",
+      "url": "https://raw.githubusercontent.com/carronj/planck_PR4_lensing/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4/pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1_CMBmarged_lens_delta_window/window9.dat"
+    },
+    "growth_LRG": {
+      "sha256": "a098ea4df320ac1c18a9404237a75ae26953e16403a20294beb1d9573be33c56",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_LRG_FSBAO_DMDHfs8.dat"
+    },
+    "growth_LRG_covtot": {
+      "sha256": "409cabbf4ccf6993053427f5a34d52e6557f2429c17777267459471180e72f96",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_LRG_FSBAO_DMDHfs8_covtot.txt"
+    },
+    "growth_QSO": {
+      "sha256": "cddd6cbbca7dadc910a5e8742f1f2144c066cb347b8ba03ae0bd4876fa06d8ed",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_QSO_FSBAO_DMDHfs8.dat"
+    },
+    "growth_QSO_covtot": {
+      "sha256": "88f844447fb546792769cdf09b4df7b7a7f77a948f02ef371f54a6f7dddb3d41",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/sdss_DR16_BAOplus_QSO_FSBAO_DMDHfs8_covtot.txt"
+    },
+    "DES-SN5YR_HD.csv": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/e3493cb3b9505fc1f3f392d887364b50dae21439/4_DISTANCES_COVMAT/DES-SN5YR_HD.csv",
+      "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c"
+    },
+    "DES-Dovekie_HD.csv": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie_HD.csv",
+      "sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf"
+    },
+    "DES-Dovekie_Metadata.csv": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie_Metadata.csv",
+      "sha256": "45ad71f8470eaecfe2b386699ef66b26b0717c50f445d5f32941988d32c75388"
+    },
+    "STAT+SYS.npz": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/STAT+SYS.npz",
+      "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+    },
+    "oldmeta": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/e3493cb3b9505fc1f3f392d887364b50dae21439/4_DISTANCES_COVMAT/DES-SN5YR_HD+MetaData.csv",
+      "sha256": "80e081d13145a7ee66730b59826ed83e6414087fd1e26a5a206a196f650f02c5"
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md",
+      "sha256": "7afa1b4c11f465d90eeb0352eb4ca0721f2baa856f545e16ac24af9aa067cf7e"
+    },
+    "DES-SN5YR_DES_HEAD.FITS.gz": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz",
+      "sha256": "4396d427c1a1f064be4f9cb81669d0179bbbbaacca0b009391ab2e0aaccdbfb5",
+      "git_blob": "4ee66262f80e43f0586a18f62be2676d00c3f864",
+      "commit": "c9a4fcafc4cbd19bd750dee47fc76194a45c181f"
+    },
+    "DES-SN5YR_Foundation_HEAD.FITS.gz": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/0_DATA/DES-SN5YR_Foundation/DES-SN5YR_Foundation_HEAD.FITS.gz",
+      "sha256": "ea94aec20cc181d8972a5974d8fd01eeb81a00ebaf4ac1e5dd6dc12569799ff1",
+      "git_blob": "57eedbc4779d0fa5abd851efdd5b828cb1ec25d9",
+      "commit": "c9a4fcafc4cbd19bd750dee47fc76194a45c181f"
+    },
+    "DES-SN5YR_LOWZ_HEAD.FITS.gz": {
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/0_DATA/DES-SN5YR_LOWZ/DES-SN5YR_LOWZ_HEAD.FITS.gz",
+      "sha256": "ffac027fdab606fe5a0a34cd42abd22d749e70edf62b9e22f777315900aa3e4f",
+      "git_blob": "4b7a02a7783cbcba9ffd5bb64e32322f8be964fe",
+      "commit": "c9a4fcafc4cbd19bd750dee47fc76194a45c181f"
+    },
+    "snia_data.csv": {
+      "url": "https://ztfcosmo.in2p3.fr/download/tables__snia_data.csv",
+      "sha256": "00235b02cea086603fe3e6c7436ae2605e33500fc9c7b661373ac7dcd175fa9e"
+    },
+    "globalhost_data.csv": {
+      "url": "https://ztfcosmo.in2p3.fr/download/tables__globalhost_data.csv",
+      "sha256": "d042e87d34b54daf62413ee089149c9e929b8ad2ceed1942af94a21730e03a4a"
+    },
+    "snia_data_phase-10to40_gr_salt2-T21.csv": {
+      "url": "https://ztfcosmo.in2p3.fr/download/tables__extra__snia_data_phase-10to40_gr_salt2-T21.csv",
+      "sha256": "c8f3203652712bacf2f113a520c03cc14581a21e4e1eedc5ff16e1aeff41a7ad"
+    },
+    "snia_data_phase-10to40_gri_salt3.csv": {
+      "url": "https://ztfcosmo.in2p3.fr/download/tables__extra__snia_data_phase-10to40_gri_salt3.csv",
+      "sha256": "2c3f9d8b32df833d2d8c3c7f05dc711d13b7bf731d76c2f47b40a5f0496462b6"
+    },
+    "pr4base.tgz": {
+      "url": "https://portal.nersc.gov/cfs/cmb/planck2020/chains/Tristram23/hlpTTTEEE_lowT_lolE.tar.gz",
+      "sha256": "bde280a9ed3b3caf09a49b4293bf8cf2fff0bcb644d3d7efa837089b73842096"
+    },
+    "act.tgz": {
+      "url": "https://portal.nersc.gov/project/act/dr6.02/chains/compressed/lcdm/actbase-tau_lcdm_camb.tar.gz",
+      "sha256": "7b4b47b25b3427763043e1005835c03b7fb17914b39c08621c44761e3165ed3e"
+    }
+  },
+  "articles": {
+    "release": "https://arxiv.org/abs/2409.04346",
+    "scene_photometry": "https://arxiv.org/abs/2509.04073",
+    "conditional_H0_analysis": "https://arxiv.org/abs/2610.36051",
+    "collaboration_calibration_response": "https://arxiv.org/abs/2611.07794"
+  },
+  "counts": {
+    "release": 3628,
+    "both_public_flags": 2666,
+    "both_flags_z_lt_006": 992,
+    "near_flagged_peculiar": 22,
+    "near_nonpeculiar_missing_x0": 14,
+    "after_removing_peculiar_and_unavailable_amplitude": 956,
+    "nearby_legacy_removed": 201,
+    "DES_retained": 1619,
+    "ZTF_zhel_interval": [
+      0.01504215,
+      0.05997305
+    ],
+    "selected_class": {
+      "snia": 55,
+      "snia-cosmo": 901
+    },
+    "selected_redshift_sources": {
+      "z_gal": 659,
+      "z_snid": 210,
+      "z_nonSEDm": 40,
+      "z_SEDm": 44,
+      "z_unknown": 1,
+      "z_override": 2
+    }
+  },
+  "selected_ztf_ids": [
+    "ZTF18aabyhlc",
+    "ZTF18aagrtxs",
+    "ZTF18aagstdc",
+    "ZTF18aagtcxj",
+    "ZTF18aahfbqp",
+    "ZTF18aahfgsk",
+    "ZTF18aahfzea",
+    "ZTF18aahheaj",
+    "ZTF18aahjafd",
+    "ZTF18aahshhp",
+    "ZTF18aahtjsc",
+    "ZTF18aahvndq",
+    "ZTF18aaifxvz",
+    "ZTF18aaisqmw",
+    "ZTF18aaiykoz",
+    "ZTF18aajivpr",
+    "ZTF18aakglgw",
+    "ZTF18aaklpdo",
+    "ZTF18aalurka",
+    "ZTF18aamigmk",
+    "ZTF18aamlhee",
+    "ZTF18aamlqqh",
+    "ZTF18aandjhu",
+    "ZTF18aaodrgt",
+    "ZTF18aaoufjt",
+    "ZTF18aaqfziz",
+    "ZTF18aarbaba",
+    "ZTF18aarikzk",
+    "ZTF18aaripcr",
+    "ZTF18aaroihe",
+    "ZTF18aarymnz",
+    "ZTF18aasdted",
+    "ZTF18aaslhxt",
+    "ZTF18aasprui",
+    "ZTF18aasrssa",
+    "ZTF18aatrkga",
+    "ZTF18aauizcr",
+    "ZTF18aaumeys",
+    "ZTF18aaupmks",
+    "ZTF18aauvnhh",
+    "ZTF18aauworo",
+    "ZTF18aauxltf",
+    "ZTF18aavjnfx",
+    "ZTF18aavniyw",
+    "ZTF18aavsilo",
+    "ZTF18aawdpnm",
+    "ZTF18aawmxdx",
+    "ZTF18aaxcntm",
+    "ZTF18aaxdrjn",
+    "ZTF18aaxokeg",
+    "ZTF18aaxsioa",
+    "ZTF18aaxxfah",
+    "ZTF18aaybfsd",
+    "ZTF18aayjvve",
+    "ZTF18aayjyub",
+    "ZTF18aaylcvo",
+    "ZTF18aayxupv",
+    "ZTF18aazgfkq",
+    "ZTF18aazixbw",
+    "ZTF18aazsabq",
+    "ZTF18aazxthg",
+    "ZTF18abakjgq",
+    "ZTF18abauprj",
+    "ZTF18abbikrz",
+    "ZTF18abbodly",
+    "ZTF18abbvsiv",
+    "ZTF18abcdzyc",
+    "ZTF18abcflnz",
+    "ZTF18abcoxmc",
+    "ZTF18abcpolh",
+    "ZTF18abcrxoj",
+    "ZTF18abcrzce",
+    "ZTF18abcscfv",
+    "ZTF18abcvush",
+    "ZTF18abcxyjp",
+    "ZTF18abdcfgz",
+    "ZTF18abdfaqi",
+    "ZTF18abdiqdh",
+    "ZTF18abdrmin",
+    "ZTF18abebzog",
+    "ZTF18abeecwe",
+    "ZTF18abespgb",
+    "ZTF18abfhryc",
+    "ZTF18abhbqbh",
+    "ZTF18abiinnl",
+    "ZTF18abixkdo",
+    "ZTF18abiybfq",
+    "ZTF18abjgyyr",
+    "ZTF18abjhack",
+    "ZTF18abjqmqt",
+    "ZTF18abjrfqx",
+    "ZTF18abjvhec",
+    "ZTF18abjvzxx",
+    "ZTF18abkhbra",
+    "ZTF18abkhcrj",
+    "ZTF18abkhcwl",
+    "ZTF18ablmflp",
+    "ZTF18ablqlzp",
+    "ZTF18abltdkd",
+    "ZTF18abltebf",
+    "ZTF18abmkaps",
+    "ZTF18abmnrgb",
+    "ZTF18abmstte",
+    "ZTF18abncdhd",
+    "ZTF18abncimo",
+    "ZTF18abntsgz",
+    "ZTF18abnygkb",
+    "ZTF18abobkii",
+    "ZTF18abomklq",
+    "ZTF18abomwsv",
+    "ZTF18abosdwf",
+    "ZTF18abosrco",
+    "ZTF18abotdef",
+    "ZTF18abpaywm",
+    "ZTF18abpdcuf",
+    "ZTF18abqdadp",
+    "ZTF18abrlupd",
+    "ZTF18abrzeym",
+    "ZTF18abscygs",
+    "ZTF18absgnio",
+    "ZTF18abshmro",
+    "ZTF18absstyb",
+    "ZTF18absyyig",
+    "ZTF18abtfrbf",
+    "ZTF18abtfvsk",
+    "ZTF18abtgnky",
+    "ZTF18abtgtpn",
+    "ZTF18abtjpoy",
+    "ZTF18abtmxnw",
+    "ZTF18abtqevs",
+    "ZTF18abtrvkm",
+    "ZTF18abtywim",
+    "ZTF18abtzzka",
+    "ZTF18abucvbf",
+    "ZTF18abuhyjv",
+    "ZTF18abuhzfc",
+    "ZTF18abulkrl",
+    "ZTF18abupgql",
+    "ZTF18abuqugw",
+    "ZTF18abuykiu",
+    "ZTF18abuykiz",
+    "ZTF18abvejbm",
+    "ZTF18abvtcoe",
+    "ZTF18abvtcyi",
+    "ZTF18abvwstm",
+    "ZTF18abwbtco",
+    "ZTF18abwdcdv",
+    "ZTF18abwkczr",
+    "ZTF18abxbugc",
+    "ZTF18abxhsyn",
+    "ZTF18abykswp",
+    "ZTF18abyxwrf",
+    "ZTF18abyzlhn",
+    "ZTF18acaeous",
+    "ZTF18acaexmi",
+    "ZTF18acaipdc",
+    "ZTF18acajkff",
+    "ZTF18acatuts",
+    "ZTF18acavnyd",
+    "ZTF18acbblui",
+    "ZTF18acbujhw",
+    "ZTF18acbwppb",
+    "ZTF18acbwtmf",
+    "ZTF18acbxmvy",
+    "ZTF18acbxsge",
+    "ZTF18acbznvp",
+    "ZTF18accjecm",
+    "ZTF18acckoil",
+    "ZTF18accndxn",
+    "ZTF18accrorf",
+    "ZTF18accwjiu",
+    "ZTF18acdwazf",
+    "ZTF18acdyypo",
+    "ZTF18acdzzyf",
+    "ZTF18aceathd",
+    "ZTF18acebefc",
+    "ZTF18acefxko",
+    "ZTF18acehilk",
+    "ZTF18acemhyb",
+    "ZTF18aceynvm",
+    "ZTF18acfwmqj",
+    "ZTF18achaqmd",
+    "ZTF18achbllm",
+    "ZTF18achjcwv",
+    "ZTF18achohst",
+    "ZTF18achyqcq",
+    "ZTF18acmvcme",
+    "ZTF18acmycnd",
+    "ZTF18acmyihj",
+    "ZTF18acmzpbf",
+    "ZTF18acnbgpw",
+    "ZTF18acnbgrb",
+    "ZTF18acpfwmm",
+    "ZTF18acqqyah",
+    "ZTF18acqsfxh",
+    "ZTF18acqsqry",
+    "ZTF18acqxcga",
+    "ZTF18acrcizr",
+    "ZTF18acrdciw",
+    "ZTF18acrdlrp",
+    "ZTF18acrdmmw",
+    "ZTF18acrdwag",
+    "ZTF18acrdwcf",
+    "ZTF18acrukkl",
+    "ZTF18acrxppd",
+    "ZTF18acsovsw",
+    "ZTF18acsxusq",
+    "ZTF18acsynfy",
+    "ZTF18acuimze",
+    "ZTF18acurlbj",
+    "ZTF18acurmpd",
+    "ZTF18acusbyf",
+    "ZTF18acusegd",
+    "ZTF18acusrws",
+    "ZTF18acutfne",
+    "ZTF18acvbiff",
+    "ZTF18acvguyi",
+    "ZTF18acvrfvv",
+    "ZTF18acwutbr",
+    "ZTF18acwwowy",
+    "ZTF18acwyqeg",
+    "ZTF18acxhvkv",
+    "ZTF18acxyarg",
+    "ZTF18acyymoy",
+    "ZTF18aczbgpm",
+    "ZTF18aczdetm",
+    "ZTF18aczeesl",
+    "ZTF18aczemzj",
+    "ZTF18aczotxi",
+    "ZTF18aczrafz",
+    "ZTF18adaadmh",
+    "ZTF18adaifep",
+    "ZTF18adakmnq",
+    "ZTF18adaruzw",
+    "ZTF18adaslwa",
+    "ZTF18adasopt",
+    "ZTF18adatosi",
+    "ZTF18adaylyq",
+    "ZTF18adbckox",
+    "ZTF18adbntwo",
+    "ZTF19aaairqh",
+    "ZTF19aabmybj",
+    "ZTF19aabvfwn",
+    "ZTF19aabyheu",
+    "ZTF19aabyppp",
+    "ZTF19aacqeai",
+    "ZTF19aacwljg",
+    "ZTF19aadmjtn",
+    "ZTF19aadnxat",
+    "ZTF19aadnxcw",
+    "ZTF19aadolpe",
+    "ZTF19aadoocn",
+    "ZTF19aadooun",
+    "ZTF19aadsyop",
+    "ZTF19aadtgxw",
+    "ZTF19aadyioa",
+    "ZTF19aaeflme",
+    "ZTF19aafmfxg",
+    "ZTF19aafnecv",
+    "ZTF19aafwrhf",
+    "ZTF19aagkfvq",
+    "ZTF19aagmsrr",
+    "ZTF19aahsclk",
+    "ZTF19aahsnmq",
+    "ZTF19aahulyd",
+    "ZTF19aailqir",
+    "ZTF19aailqli",
+    "ZTF19aajxhwa",
+    "ZTF19aakiwxx",
+    "ZTF19aakljys",
+    "ZTF19aaklqod",
+    "ZTF19aaklquv",
+    "ZTF19aaknvuh",
+    "ZTF19aakoasy",
+    "ZTF19aakobov",
+    "ZTF19aakocxy",
+    "ZTF19aakozyp",
+    "ZTF19aaksrlb",
+    "ZTF19aakzwao",
+    "ZTF19aalveag",
+    "ZTF19aalzrrz",
+    "ZTF19aambfxc",
+    "ZTF19aamdmcs",
+    "ZTF19aamgttu",
+    "ZTF19aamhhae",
+    "ZTF19aamhhgu",
+    "ZTF19aamhqej",
+    "ZTF19aamhqow",
+    "ZTF19aamjvie",
+    "ZTF19aamkdtq",
+    "ZTF19aamkywr",
+    "ZTF19aampqcq",
+    "ZTF19aamqlyl",
+    "ZTF19aamrdmm",
+    "ZTF19aamrnyv",
+    "ZTF19aanbfaw",
+    "ZTF19aanejfr",
+    "ZTF19aanesxt",
+    "ZTF19aanetjx",
+    "ZTF19aaneugz",
+    "ZTF19aanhlzi",
+    "ZTF19aanjlwx",
+    "ZTF19aanmeyw",
+    "ZTF19aanonjt",
+    "ZTF19aanramr",
+    "ZTF19aanuhox",
+    "ZTF19aanyuyh",
+    "ZTF19aaobwpx",
+    "ZTF19aaomkvl",
+    "ZTF19aaozpew",
+    "ZTF19aaphifl",
+    "ZTF19aaphmto",
+    "ZTF19aaplpaa",
+    "ZTF19aapocyd",
+    "ZTF19aapszzy",
+    "ZTF19aaptzar",
+    "ZTF19aapuohr",
+    "ZTF19aaqhelq",
+    "ZTF19aaqtyku",
+    "ZTF19aaqyvdn",
+    "ZTF19aaraxhh",
+    "ZTF19aardunx",
+    "ZTF19aarhxgn",
+    "ZTF19aarinmw",
+    "ZTF19aaripqw",
+    "ZTF19aarlefl",
+    "ZTF19aarmznp",
+    "ZTF19aarnqzw",
+    "ZTF19aarprog",
+    "ZTF19aarstfg",
+    "ZTF19aartuev",
+    "ZTF19aartuli",
+    "ZTF19aartylj",
+    "ZTF19aasfsoi",
+    "ZTF19aatgrxv",
+    "ZTF19aatgwhs",
+    "ZTF19aathcvn",
+    "ZTF19aatnefp",
+    "ZTF19aatvkrn",
+    "ZTF19aatvljp",
+    "ZTF19aauguzk",
+    "ZTF19aaujiwc",
+    "ZTF19aaujzqh",
+    "ZTF19aaumvig",
+    "ZTF19aauoulb",
+    "ZTF19aaupkrl",
+    "ZTF19aaurstb",
+    "ZTF19aaurxsa",
+    "ZTF19aavhxby",
+    "ZTF19aavhzsc",
+    "ZTF19aavissk",
+    "ZTF19aavkhuy",
+    "ZTF19aavmgtv",
+    "ZTF19aavnwtf",
+    "ZTF19aavnwxf",
+    "ZTF19aavnwyt",
+    "ZTF19aavoiyc",
+    "ZTF19aavqiuw",
+    "ZTF19aavrswr",
+    "ZTF19aavsyhq",
+    "ZTF19aavxikq",
+    "ZTF19aavxufb",
+    "ZTF19aawfcgp",
+    "ZTF19aawgfnn",
+    "ZTF19aawmkja",
+    "ZTF19aawmqtd",
+    "ZTF19aawqckx",
+    "ZTF19aawupxb",
+    "ZTF19aawwlxc",
+    "ZTF19aaxeetj",
+    "ZTF19aaxffum",
+    "ZTF19aaxfzao",
+    "ZTF19aaxqsbn",
+    "ZTF19aaycomi",
+    "ZTF19aayfaum",
+    "ZTF19aaykugs",
+    "ZTF19ababigc",
+    "ZTF19abadskf",
+    "ZTF19abangws",
+    "ZTF19abaosan",
+    "ZTF19abasxkg",
+    "ZTF19abbvzgr",
+    "ZTF19abcndvf",
+    "ZTF19abdoznh",
+    "ZTF19abdqaao",
+    "ZTF19abdrwsz",
+    "ZTF19abdyawn",
+    "ZTF19abdzehg",
+    "ZTF19abeizmo",
+    "ZTF19abetjcx",
+    "ZTF19abexfad",
+    "ZTF19abfdszw",
+    "ZTF19abfhszx",
+    "ZTF19abfibel",
+    "ZTF19abfvhlx",
+    "ZTF19abgjlef",
+    "ZTF19abglmpf",
+    "ZTF19abgprpq",
+    "ZTF19abgsyrp",
+    "ZTF19abhdlxp",
+    "ZTF19abheamc",
+    "ZTF19abhpvfq",
+    "ZTF19abhxllw",
+    "ZTF19abhzelh",
+    "ZTF19abhzewi",
+    "ZTF19abidfxd",
+    "ZTF19abimlck",
+    "ZTF19abitbcj",
+    "ZTF19abjgbmo",
+    "ZTF19abjibet",
+    "ZTF19abjslyw",
+    "ZTF19abkbkxy",
+    "ZTF19abkgbul",
+    "ZTF19ablovot",
+    "ZTF19ablpfhz",
+    "ZTF19ablpxtf",
+    "ZTF19ablqnuw",
+    "ZTF19ablusdf",
+    "ZTF19abmolyr",
+    "ZTF19abmylxw",
+    "ZTF19abmzord",
+    "ZTF19abnoxud",
+    "ZTF19abornyn",
+    "ZTF19abpbmli",
+    "ZTF19abpgggu",
+    "ZTF19abplfxs",
+    "ZTF19abpveqn",
+    "ZTF19abpyjqx",
+    "ZTF19abqanpy",
+    "ZTF19abqgzea",
+    "ZTF19abqhikf",
+    "ZTF19abqmpsr",
+    "ZTF19abqqmui",
+    "ZTF19abqqvhd",
+    "ZTF19abqrrto",
+    "ZTF19abqsvgf",
+    "ZTF19abqviuy",
+    "ZTF19abrcvzz",
+    "ZTF19abrdnty",
+    "ZTF19abrogbl",
+    "ZTF19abrsssx",
+    "ZTF19abtsrup",
+    "ZTF19abttstb",
+    "ZTF19abucvgu",
+    "ZTF19abuejud",
+    "ZTF19abuhlxk",
+    "ZTF19abujuex",
+    "ZTF19aburnqh",
+    "ZTF19abvalfd",
+    "ZTF19abvanim",
+    "ZTF19abvhduf",
+    "ZTF19abvvpoh",
+    "ZTF19abwscog",
+    "ZTF19abwsecm",
+    "ZTF19abxdnhr",
+    "ZTF19abxdnzt",
+    "ZTF19abxfhrq",
+    "ZTF19abxfunp",
+    "ZTF19abxiqve",
+    "ZTF19abxjimu",
+    "ZTF19abxtdgh",
+    "ZTF19abxvjkn",
+    "ZTF19abxvtiy",
+    "ZTF19abxvtmy",
+    "ZTF19abyjjxp",
+    "ZTF19abylxyt",
+    "ZTF19abymvpq",
+    "ZTF19abyreuq",
+    "ZTF19abywmqw",
+    "ZTF19abywqza",
+    "ZTF19abzhzet",
+    "ZTF19abzkiuv",
+    "ZTF19abzlmwn",
+    "ZTF19abzmnuk",
+    "ZTF19abzmpku",
+    "ZTF19abzsjpn",
+    "ZTF19abzulhk",
+    "ZTF19abzyvfi",
+    "ZTF19acapeun",
+    "ZTF19acaqyjp",
+    "ZTF19acaxcwg",
+    "ZTF19acazaug",
+    "ZTF19acazbqm",
+    "ZTF19acbacvu",
+    "ZTF19acbjlnt",
+    "ZTF19acbkczc",
+    "ZTF19acbmddl",
+    "ZTF19acbmqpu",
+    "ZTF19acbpnii",
+    "ZTF19acbpqvc",
+    "ZTF19acbpzir",
+    "ZTF19acbunmk",
+    "ZTF19acbuujf",
+    "ZTF19acbvpjn",
+    "ZTF19acbykmk",
+    "ZTF19accibkt",
+    "ZTF19accloxh",
+    "ZTF19accmboe",
+    "ZTF19acdgwhq",
+    "ZTF19acdisjm",
+    "ZTF19acdulhn",
+    "ZTF19aceidtc",
+    "ZTF19acekbyz",
+    "ZTF19acekreh",
+    "ZTF19acelcan",
+    "ZTF19acennqf",
+    "ZTF19acetwqh",
+    "ZTF19acexijn",
+    "ZTF19acfsqjx",
+    "ZTF19acfthre",
+    "ZTF19acfxbki",
+    "ZTF19acgcshq",
+    "ZTF19acgdfjt",
+    "ZTF19acgjnfz",
+    "ZTF19acgogcm",
+    "ZTF19acgqjln",
+    "ZTF19acgxbwo",
+    "ZTF19achejoc",
+    "ZTF19achticg",
+    "ZTF19acifuyf",
+    "ZTF19acihfxz",
+    "ZTF19acihgng",
+    "ZTF19acihlft",
+    "ZTF19acitnck",
+    "ZTF19acjdwqv",
+    "ZTF19acjerdh",
+    "ZTF19acjerzj",
+    "ZTF19acjtkha",
+    "ZTF19acjurot",
+    "ZTF19acjwqvo",
+    "ZTF19ackjmge",
+    "ZTF19ackjnuq",
+    "ZTF19aclofmz",
+    "ZTF19acmdpyr",
+    "ZTF19acmgyka",
+    "ZTF19acmvrsw",
+    "ZTF19acnfjyw",
+    "ZTF19acnjwgm",
+    "ZTF19acnkeji",
+    "ZTF19acnzkph",
+    "ZTF19acojuzv",
+    "ZTF19acrbyzj",
+    "ZTF19acrcupt",
+    "ZTF19acrdqej",
+    "ZTF19acryaon",
+    "ZTF19acshfvz",
+    "ZTF19acslqnc",
+    "ZTF19actfpmy",
+    "ZTF19actldas",
+    "ZTF19acuybzx",
+    "ZTF19acvgjme",
+    "ZTF19acwiqrc",
+    "ZTF19acwrqtv",
+    "ZTF19acwrujg",
+    "ZTF19acxhkvc",
+    "ZTF19acxmiyh",
+    "ZTF19acxndsk",
+    "ZTF19acxowwt",
+    "ZTF19acxyfkf",
+    "ZTF19acxysob",
+    "ZTF19acxyumq",
+    "ZTF19acyfakk",
+    "ZTF19acyfkbf",
+    "ZTF19acygjmg",
+    "ZTF19acyiqnw",
+    "ZTF19acykjcw",
+    "ZTF19acykqyr",
+    "ZTF19acyksfd",
+    "ZTF19acylgic",
+    "ZTF19acyltbi",
+    "ZTF19acymzwh",
+    "ZTF19acyogvo",
+    "ZTF19acyqwlm",
+    "ZTF19acytcoi",
+    "ZTF19acytidb",
+    "ZTF19aczeomw",
+    "ZTF19adbnfne",
+    "ZTF19adbnlki",
+    "ZTF19adbpulv",
+    "ZTF19adbsfpf",
+    "ZTF20aaactgu",
+    "ZTF20aaaxacu",
+    "ZTF20aabcouv",
+    "ZTF20aabqamf",
+    "ZTF20aabqisb",
+    "ZTF20aabqiti",
+    "ZTF20aabrydh",
+    "ZTF20aaccmjn",
+    "ZTF20aacdfep",
+    "ZTF20aacevxq",
+    "ZTF20aacexgb",
+    "ZTF20aadfyjl",
+    "ZTF20aadyukn",
+    "ZTF20aaeopvv",
+    "ZTF20aaepsqa",
+    "ZTF20aaerxsd",
+    "ZTF20aaesewy",
+    "ZTF20aaeuxqk",
+    "ZTF20aafcjln",
+    "ZTF20aafdeza",
+    "ZTF20aafdglk",
+    "ZTF20aaffgwg",
+    "ZTF20aafgbrf",
+    "ZTF20aafjjqj",
+    "ZTF20aafsnpp",
+    "ZTF20aafvzhu",
+    "ZTF20aagfjlj",
+    "ZTF20aaghlkv",
+    "ZTF20aaghryk",
+    "ZTF20aagnbpw",
+    "ZTF20aagryod",
+    "ZTF20aagvvnr",
+    "ZTF20aagyuvy",
+    "ZTF20aagzchj",
+    "ZTF20aahdwze",
+    "ZTF20aahfobk",
+    "ZTF20aahirkk",
+    "ZTF20aahkgcz",
+    "ZTF20aahmvfw",
+    "ZTF20aahpwym",
+    "ZTF20aahpxzz",
+    "ZTF20aahqbib",
+    "ZTF20aahujpd",
+    "ZTF20aaiawlj",
+    "ZTF20aaifyab",
+    "ZTF20aaifyrs",
+    "ZTF20aaifyvz",
+    "ZTF20aakodiq",
+    "ZTF20aakyoez",
+    "ZTF20aalbjpf",
+    "ZTF20aalbjqh",
+    "ZTF20aalkfui",
+    "ZTF20aalmeaj",
+    "ZTF20aalrksw",
+    "ZTF20aalrptc",
+    "ZTF20aamdhut",
+    "ZTF20aamkyyx",
+    "ZTF20aamqxyi",
+    "ZTF20aamsjws",
+    "ZTF20aamttmo",
+    "ZTF20aamttni",
+    "ZTF20aamuqwn",
+    "ZTF20aanaibf",
+    "ZTF20aanvpzo",
+    "ZTF20aanyxvu",
+    "ZTF20aaodkvl",
+    "ZTF20aaomtwl",
+    "ZTF20aaoojli",
+    "ZTF20aaosoct",
+    "ZTF20aaowuim",
+    "ZTF20aapadwx",
+    "ZTF20aapcmur",
+    "ZTF20aaqhtcd",
+    "ZTF20aaqpxtm",
+    "ZTF20aaqshoz",
+    "ZTF20aaqtebg",
+    "ZTF20aaqvzko",
+    "ZTF20aarasxl",
+    "ZTF20aarbget",
+    "ZTF20aascwar",
+    "ZTF20aasdibr",
+    "ZTF20aasitqe",
+    "ZTF20aasivxr",
+    "ZTF20aasiwcu",
+    "ZTF20aattqbi",
+    "ZTF20aatvsjw",
+    "ZTF20aatvzmm",
+    "ZTF20aauombk",
+    "ZTF20aauooag",
+    "ZTF20aaupkac",
+    "ZTF20aauqtcp",
+    "ZTF20aaurhzc",
+    "ZTF20aaurmtf",
+    "ZTF20aaurwes",
+    "ZTF20aaurzce",
+    "ZTF20aautscv",
+    "ZTF20aautzif",
+    "ZTF20aauuiri",
+    "ZTF20aauwjmw",
+    "ZTF20aavhire",
+    "ZTF20aavnnat",
+    "ZTF20aavnnkm",
+    "ZTF20aavnnqo",
+    "ZTF20aavrloz",
+    "ZTF20aavrzha",
+    "ZTF20aawadcp",
+    "ZTF20aawcjrx",
+    "ZTF20aawdjlp",
+    "ZTF20aawmlfq",
+    "ZTF20aawqywr",
+    "ZTF20aawwcgb",
+    "ZTF20aaxablt",
+    "ZTF20aaxagnm",
+    "ZTF20aaxbvkt",
+    "ZTF20aayknlo",
+    "ZTF20aaymbjk",
+    "ZTF20aayubpi",
+    "ZTF20aayvubx",
+    "ZTF20aayxldg",
+    "ZTF20aazewcq",
+    "ZTF20aazgtmp",
+    "ZTF20aazhzna",
+    "ZTF20aazjwgh",
+    "ZTF20aazkxcw",
+    "ZTF20aaznpor",
+    "ZTF20aazoqmh",
+    "ZTF20aazquhc",
+    "ZTF20aazymxi",
+    "ZTF20abafzxx",
+    "ZTF20abapvvq",
+    "ZTF20abavxpk",
+    "ZTF20abawgdl",
+    "ZTF20abawtpy",
+    "ZTF20abazekd",
+    "ZTF20abbhyxu",
+    "ZTF20abbihor",
+    "ZTF20abbjwgc",
+    "ZTF20abbrptu",
+    "ZTF20abcgjvq",
+    "ZTF20abciflj",
+    "ZTF20abcqpdj",
+    "ZTF20abcsjtx",
+    "ZTF20abcwuwg",
+    "ZTF20abcxnkh",
+    "ZTF20abdsunu",
+    "ZTF20abdxffu",
+    "ZTF20abdzief",
+    "ZTF20abdzrxo",
+    "ZTF20abedyov",
+    "ZTF20abeeahl",
+    "ZTF20abeeyre",
+    "ZTF20abeeytg",
+    "ZTF20abefdvd",
+    "ZTF20abegate",
+    "ZTF20abegiry",
+    "ZTF20abeglzu",
+    "ZTF20abegoix",
+    "ZTF20abeldyn",
+    "ZTF20abeljuj",
+    "ZTF20abeoicg",
+    "ZTF20abeqsrm",
+    "ZTF20abeyvwv",
+    "ZTF20abeywdn",
+    "ZTF20abffaxl",
+    "ZTF20abfhway",
+    "ZTF20abfklsy",
+    "ZTF20abfsemq",
+    "ZTF20abfyriw",
+    "ZTF20abgbwmt",
+    "ZTF20abgzvff",
+    "ZTF20abhjghg",
+    "ZTF20abhmqdn",
+    "ZTF20abipuee",
+    "ZTF20abixkhh",
+    "ZTF20abjbiqf",
+    "ZTF20abjfufv",
+    "ZTF20abjwvdh",
+    "ZTF20abkcril",
+    "ZTF20abkdpsy",
+    "ZTF20abkfhzy",
+    "ZTF20ableiem",
+    "ZTF20ablqbvc",
+    "ZTF20ablstba",
+    "ZTF20ablxtlp",
+    "ZTF20abmcxct",
+    "ZTF20abmoans",
+    "ZTF20abmspyz",
+    "ZTF20abmudrv",
+    "ZTF20abmxtnh",
+    "ZTF20aboquuv",
+    "ZTF20abotxgj",
+    "ZTF20abpqenl",
+    "ZTF20abpsbyg",
+    "ZTF20abptxls",
+    "ZTF20abpuyau",
+    "ZTF20abpyxja",
+    "ZTF20abpzltz",
+    "ZTF20abqaqgv",
+    "ZTF20abqbzuv",
+    "ZTF20abqcvtk",
+    "ZTF20abqfgee",
+    "ZTF20abqgzhh",
+    "ZTF20abqmtsh",
+    "ZTF20abquppg",
+    "ZTF20abrnklh",
+    "ZTF20absvtnc",
+    "ZTF20absyium",
+    "ZTF20abszyjg",
+    "ZTF20abszzlp",
+    "ZTF20abthxfr",
+    "ZTF20abucjsa",
+    "ZTF20abucvpo",
+    "ZTF20abupbub",
+    "ZTF20abvowvw",
+    "ZTF20abvtozi",
+    "ZTF20abvxsgk",
+    "ZTF20abvycao",
+    "ZTF20abvykmy",
+    "ZTF20abwavab",
+    "ZTF20abwcnhm",
+    "ZTF20abweedo",
+    "ZTF20abwkqxd",
+    "ZTF20abwktfx",
+    "ZTF20abwynwj",
+    "ZTF20abxgwjr",
+    "ZTF20abxlham",
+    "ZTF20abxlwht",
+    "ZTF20abxqtyg",
+    "ZTF20abxwreg",
+    "ZTF20abxyaqc",
+    "ZTF20abxyfye",
+    "ZTF20abxyggc",
+    "ZTF20abxzrqw",
+    "ZTF20abydkrl",
+    "ZTF20abygigy",
+    "ZTF20abyvtds",
+    "ZTF20abywpkl",
+    "ZTF20abywzvj",
+    "ZTF20abyxcib",
+    "ZTF20abyyfmw",
+    "ZTF20abyzgzj",
+    "ZTF20abzcsbt",
+    "ZTF20abzhwtq",
+    "ZTF20acbovrt",
+    "ZTF20acctbbw",
+    "ZTF20accxqqo",
+    "ZTF20accxzmn",
+    "ZTF20acdafau",
+    "ZTF20acebweq",
+    "ZTF20acehyxd",
+    "ZTF20acfasbq",
+    "ZTF20acfkkyf",
+    "ZTF20acfnuee",
+    "ZTF20acfviac",
+    "ZTF20acfvsze",
+    "ZTF20acgdycd",
+    "ZTF20acgnbvv",
+    "ZTF20acgnrqu",
+    "ZTF20acgpngg",
+    "ZTF20acgpqqr",
+    "ZTF20acgzjje",
+    "ZTF20achadaa",
+    "ZTF20achawym",
+    "ZTF20achaxvo",
+    "ZTF20achbdcv",
+    "ZTF20achdwmq",
+    "ZTF20achfdib",
+    "ZTF20achtzug",
+    "ZTF20achvmjr",
+    "ZTF20achvmoj",
+    "ZTF20achzugy",
+    "ZTF20acifwef",
+    "ZTF20aciievv",
+    "ZTF20acikuon",
+    "ZTF20acitojm",
+    "ZTF20aciuakv",
+    "ZTF20acizliy",
+    "ZTF20acjhhqx",
+    "ZTF20acjjkhr",
+    "ZTF20acjsazw",
+    "ZTF20aclkuqh",
+    "ZTF20aclkyhj",
+    "ZTF20acmddof",
+    "ZTF20acmzoxo",
+    "ZTF20acnsgdb",
+    "ZTF20acojxtb",
+    "ZTF20acordqz",
+    "ZTF20acoredl",
+    "ZTF20acotwur",
+    "ZTF20acoxtxr",
+    "ZTF20acoyfpk",
+    "ZTF20acoyyly",
+    "ZTF20acpbbqf",
+    "ZTF20acpcuwx",
+    "ZTF20acpeldz",
+    "ZTF20acpgnej",
+    "ZTF20acpgnsn",
+    "ZTF20acphdbu",
+    "ZTF20acpiywu",
+    "ZTF20acpjcoe",
+    "ZTF20acpkjsn",
+    "ZTF20acpknjk",
+    "ZTF20acpmgdz",
+    "ZTF20acpmxdg",
+    "ZTF20acpujxl",
+    "ZTF20acpvxmk",
+    "ZTF20acpxvez",
+    "ZTF20acpyaap",
+    "ZTF20acqksdi",
+    "ZTF20acrdadi",
+    "ZTF20acriwfa",
+    "ZTF20acrqeje",
+    "ZTF20acrudzk",
+    "ZTF20acrufey",
+    "ZTF20acsesce",
+    "ZTF20actddoh",
+    "ZTF20actdeqw",
+    "ZTF20actfeym",
+    "ZTF20actfoxr",
+    "ZTF20actiymd",
+    "ZTF20actoakx",
+    "ZTF20actpbck",
+    "ZTF20actskcf",
+    "ZTF20acucbek",
+    "ZTF20acudkao",
+    "ZTF20acugxbm",
+    "ZTF20acumcrz",
+    "ZTF20acumekm",
+    "ZTF20acumrio",
+    "ZTF20acuoxrx",
+    "ZTF20acurtpj",
+    "ZTF20acusneh",
+    "ZTF20acuspji",
+    "ZTF20acusqsp",
+    "ZTF20acuzfpk",
+    "ZTF20acvagdq",
+    "ZTF20acvbcrd",
+    "ZTF20acvchhw",
+    "ZTF20acviwcr",
+    "ZTF20acvziuf",
+    "ZTF20acwfanr",
+    "ZTF20acwfcfs",
+    "ZTF20acwkvgj",
+    "ZTF20acwmpsj",
+    "ZTF20acwpaov",
+    "ZTF20acwqndp",
+    "ZTF20acxbbaj",
+    "ZTF20acxcxkz",
+    "ZTF20acxdawc",
+    "ZTF20acxkxxr",
+    "ZTF20acxlaih",
+    "ZTF20acxmxth",
+    "ZTF20acxncha",
+    "ZTF20acxsxac",
+    "ZTF20acxtewc",
+    "ZTF20acxvvnf",
+    "ZTF20acxzkkf",
+    "ZTF20acxzqyp",
+    "ZTF20acynlkj",
+    "ZTF20acynllu",
+    "ZTF20acyonmr",
+    "ZTF20acyrhbo",
+    "ZTF20acyrodl",
+    "ZTF20acyvzbr",
+    "ZTF20acyvzef",
+    "ZTF20acywbes",
+    "ZTF20acywefl",
+    "ZTF20acyyavb",
+    "ZTF20acyzsol",
+    "ZTF20aczacag",
+    "ZTF20aczgoml",
+    "ZTF20adadffg",
+    "ZTF20adadsgm",
+    "ZTF20adadshh",
+    "ZTF20adagenq",
+    "ZTF18aczeraq"
+  ],
+  "overlap": {
+    "Dovekie": {
+      "matches": [],
+      "rejected_candidates": [
+        {
+          "ztfname": "ZTF19abvalfd",
+          "IAU": "2019pfe",
+          "CID": "AT2017po",
+          "IDSURVEY": 150,
+          "arcsec": 16.561093608550745,
+          "days": 955.4517072055023,
+          "abs_delta_zhel": 0.0011919900000000004,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF19aclthzj",
+          "IAU": "2019typ",
+          "CID": "2002hu",
+          "IDSURVEY": 63,
+          "arcsec": 17.03069144264474,
+          "days": 6208.668199700878,
+          "abs_delta_zhel": 0.08167767000000001,
+          "name_agrees": false
+        }
+      ],
+      "n_catalog_rows": 1820,
+      "n_distinct_matched": 0
+    },
+    "Pantheon+": {
+      "matches": [
+        {
+          "ztfname": "ZTF18abtfvsk",
+          "IAU": "2018fop",
+          "CID": "2018fop",
+          "IDSURVEY": 18,
+          "arcsec": 0.29275185412014315,
+          "days": 0.48634972415311495,
+          "abs_delta_zhel": 0.0,
+          "name_agrees": true,
+          "delta_x1": -0.14087510907630807,
+          "delta_c": -0.029332553345319895,
+          "delta_raw_mB_conventional_mag": 0.13654102088246312,
+          "delta_common_Tripp_mag": 0.20774942098227167,
+          "independent_fit_only_SE_common_Tripp_mag": 0.09134079272052681,
+          "ZTF_Tripp_minus_P_corrected_apparent_mag": 0.2852651209822703,
+          "P_published_MU_SH0ES": 34.5899,
+          "calibrated_delta_mu": null
+        },
+        {
+          "ztfname": "ZTF18aamigmk",
+          "IAU": "2018aye",
+          "CID": "ASASSN-18iu",
+          "IDSURVEY": 18,
+          "arcsec": 0.6691882543586885,
+          "days": 0.2007644493423868,
+          "abs_delta_zhel": 4.080000000000056e-06,
+          "name_agrees": false,
+          "delta_x1": 0.17094327447542046,
+          "delta_c": 0.003005228890928399,
+          "delta_raw_mB_conventional_mag": 0.20994801426723875,
+          "delta_common_Tripp_mag": 0.2245638631319196,
+          "independent_fit_only_SE_common_Tripp_mag": 0.08028867371220266,
+          "ZTF_Tripp_minus_P_corrected_apparent_mag": 0.3320662631319209,
+          "P_published_MU_SH0ES": 34.8847,
+          "calibrated_delta_mu": null
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "ztfname": "ZTF20acynjjo",
+          "IAU": "2020adcb",
+          "CID": "2005kc",
+          "IDSURVEY": 5,
+          "arcsec": 19.641778899699545,
+          "days": 5518.356928903362,
+          "abs_delta_zhel": 0.0007834399999999998,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF20acynjjo",
+          "IAU": "2020adcb",
+          "CID": "2005kc",
+          "IDSURVEY": 64,
+          "arcsec": 19.641778899699545,
+          "days": 5518.856928903362,
+          "abs_delta_zhel": 0.0007834399999999998,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF20aarasxl",
+          "IAU": "2020dkm",
+          "CID": "2004bk",
+          "IDSURVEY": 57,
+          "arcsec": 10.61272992751347,
+          "days": 5800.0711936808875,
+          "abs_delta_zhel": 3.3140000000000946e-05,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF19abvalfd",
+          "IAU": "2019pfe",
+          "CID": "AT2017po",
+          "IDSURVEY": 150,
+          "arcsec": 16.6850083517339,
+          "days": 955.491507205501,
+          "abs_delta_zhel": 0.0012019899999999965,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF19aclthzj",
+          "IAU": "2019typ",
+          "CID": "2002hu",
+          "IDSURVEY": 63,
+          "arcsec": 17.137203635506154,
+          "days": 6208.6720997008815,
+          "abs_delta_zhel": 0.08167767000000001,
+          "name_agrees": false
+        },
+        {
+          "ztfname": "ZTF19acennqf",
+          "IAU": "2019smg",
+          "CID": "1995ac",
+          "IDSURVEY": 61,
+          "arcsec": 10.404247072279565,
+          "days": 8781.443132736087,
+          "abs_delta_zhel": 6.253999999999982e-05,
+          "name_agrees": false
+        }
+      ],
+      "n_catalog_rows": 1590,
+      "n_distinct_matched": 2
+    }
+  },
+  "direct_comparison": "Matched by IAU/ZTF alias or transient coordinates (30 arcsec candidate search); confirmed within 15 arcsec, seven peak days and 0.005 in heliocentric redshift. mB = 10.635 - 2.5 log10(x0). Raw magnitudes and common alpha=0.14, beta=3.1 Tripp contrasts retain an unknown relative intercept. Calibrated distance differences are unidentified. Two shared stars also permit an intercept-free difference of their contrasts.",
+  "paired_differential": {
+    "order": [
+      "2018fop",
+      "2018aye"
+    ],
+    "conditional_two_star_common_Tripp_offset_mag": 0.21723494050140418,
+    "conditional_two_star_fit_only_SE_mag": 0.06030365190660357,
+    "two_star_assumptions": "Shared Tripp slopes, unit transfer of the two fitted SALT systems, independent measurement covariance; excludes color-law, bandpass, calibration and other shared systematic uncertainties. Relative to Pantheon+ catalog magnitudes; no direct DES calibrator.",
+    "ZTF_Tripp_second_minus_first_mag": 0.341601142149649,
+    "P_published_MU_second_minus_first_mag": 0.29480000000000217,
+    "delta_relative_distance_mag": 0.04680114214964681,
+    "second_minus_first_common_Tripp_mag": 0.016814442149647918
+  },
+  "internal": {
+    "all": {
+      "n": 956,
+      "frame": "CMB",
+      "coefficients": {
+        "intercept": -19.103801917744384,
+        "x1": -0.15132447939329324,
+        "c": 2.9808589992798207,
+        "host_mass_ge_10": -0.10030997714039042,
+        "host_mass_missing": 0.12967400664994655,
+        "slope_per_0.01": -0.031937553390147866,
+        "dipole_x": 0.043943296490642374,
+        "dipole_y": 0.01775480091268889,
+        "dipole_z": 0.047556219957482014
+      },
+      "slope_mmag_per_0p01": -31.937553390147865,
+      "slope_diagonal_se_mmag": 5.449344672238485,
+      "slope_HC3_se_mmag": 6.280044545778285,
+      "slope_delta_chi2": 34.349050065021174,
+      "dipole_mmag": 67.14045217719442,
+      "dipole_RA_deg": 22.00062397338692,
+      "dipole_Dec_deg": 45.09753734601111,
+      "dipole_delta_chi2": 25.22624482963215,
+      "dipole_p_df3": 1.3846798281914415e-05,
+      "dipole_HC3_p": 0.0002032821453067003,
+      "joint_chi2": 1192.9805252984,
+      "baseline_chi2": 1253.5528436571178,
+      "dof": 947,
+      "bin_means": [
+        {
+          "z": 0.020873284889985633,
+          "mmag": 70.13157219104565,
+          "se": 23.578565341697228,
+          "n": 80
+        },
+        {
+          "z": 0.030707833711483112,
+          "mmag": 36.55420519811485,
+          "se": 14.674817458528054,
+          "n": 177
+        },
+        {
+          "z": 0.03995663374027668,
+          "mmag": -14.01280780107649,
+          "se": 12.0007117834921,
+          "n": 238
+        },
+        {
+          "z": 0.050579332513520515,
+          "mmag": -36.90118890564876,
+          "se": 11.009729000193236,
+          "n": 285
+        },
+        {
+          "z": 0.05755507768515086,
+          "mmag": -41.99879840359989,
+          "se": 13.628540197192441,
+          "n": 176
+        }
+      ]
+    },
+    "before_Oct_2019": {
+      "n": 454,
+      "frame": "CMB",
+      "coefficients": {
+        "intercept": -19.07170104181539,
+        "x1": -0.15926236172703007,
+        "c": 2.9971725950969077,
+        "host_mass_ge_10": -0.11499999908019247,
+        "host_mass_missing": 0.18384419792832152,
+        "slope_per_0.01": -0.027128930336256237,
+        "dipole_x": 0.04282379375062025,
+        "dipole_y": 0.046699010203999414,
+        "dipole_z": 0.032418371913931765
+      },
+      "slope_mmag_per_0p01": -27.128930336256236,
+      "slope_diagonal_se_mmag": 7.888937815675527,
+      "slope_HC3_se_mmag": 8.52207882587474,
+      "slope_delta_chi2": 11.82573860525622,
+      "dipole_mmag": 71.17320916453679,
+      "dipole_RA_deg": 47.47864243302899,
+      "dipole_Dec_deg": 27.096182969832736,
+      "dipole_delta_chi2": 19.384071682700778,
+      "dipole_p_df3": 0.0002276920632961551,
+      "dipole_HC3_p": 0.0008481375038919023,
+      "joint_chi2": 502.99496564472486,
+      "baseline_chi2": 537.4058591629635,
+      "dof": 445,
+      "bin_means": [
+        {
+          "z": 0.021290541643611355,
+          "mmag": 55.02492575511558,
+          "se": 33.058724126716946,
+          "n": 38
+        },
+        {
+          "z": 0.031206071377809556,
+          "mmag": 25.093176618179243,
+          "se": 20.8822073699628,
+          "n": 88
+        },
+        {
+          "z": 0.039988823639426706,
+          "mmag": -14.035439541392059,
+          "se": 17.39267530177444,
+          "n": 112
+        },
+        {
+          "z": 0.05078603395016391,
+          "mmag": -19.976835825449196,
+          "se": 16.06167231741966,
+          "n": 132
+        },
+        {
+          "z": 0.05747230876686251,
+          "mmag": -46.002270287593205,
+          "se": 19.26445845767902,
+          "n": 84
+        }
+      ]
+    },
+    "host_redshift": {
+      "n": 743,
+      "frame": "CMB",
+      "coefficients": {
+        "intercept": -19.117159530862534,
+        "x1": -0.15444851483291522,
+        "c": 2.990544018552861,
+        "host_mass_ge_10": -0.10218771576823243,
+        "slope_per_0.01": -0.028062961024809763,
+        "dipole_x": 0.04448254196743789,
+        "dipole_y": 0.01928533406095784,
+        "dipole_z": 0.06626477071336087
+      },
+      "slope_mmag_per_0p01": -28.062961024809763,
+      "slope_diagonal_se_mmag": 5.75107566680099,
+      "slope_HC3_se_mmag": 6.724464656622635,
+      "slope_delta_chi2": 23.810516864444367,
+      "dipole_mmag": 82.107493491288,
+      "dipole_RA_deg": 23.439065428749057,
+      "dipole_Dec_deg": 53.80860489534479,
+      "dipole_delta_chi2": 25.188812558108793,
+      "dipole_p_df3": 1.409867144846402e-05,
+      "dipole_HC3_p": 0.0005182889692663519,
+      "joint_chi2": 996.6347262373471,
+      "baseline_chi2": 1048.643020850586,
+      "dof": 735,
+      "bin_means": [
+        {
+          "z": 0.020770263959931482,
+          "mmag": 63.16909595617774,
+          "se": 24.065975944053086,
+          "n": 69
+        },
+        {
+          "z": 0.030690378719751728,
+          "mmag": 31.352258220148638,
+          "se": 15.199599110371954,
+          "n": 142
+        },
+        {
+          "z": 0.03996150704481336,
+          "mmag": -12.381792124483457,
+          "se": 12.591707688099206,
+          "n": 194
+        },
+        {
+          "z": 0.050638803145676765,
+          "mmag": -38.07881722352224,
+          "se": 12.135192300453193,
+          "n": 204
+        },
+        {
+          "z": 0.057480624683222965,
+          "mmag": -27.942732293620427,
+          "se": 14.82238843454239,
+          "n": 134
+        }
+      ]
+    },
+    "normal_subtype": {
+      "n": 782,
+      "frame": "CMB",
+      "coefficients": {
+        "intercept": -19.09410683146697,
+        "x1": -0.1371181086071174,
+        "c": 2.9691411185849965,
+        "host_mass_ge_10": -0.10252419443798143,
+        "host_mass_missing": 0.1260800131849676,
+        "slope_per_0.01": -0.025613034953131688,
+        "dipole_x": 0.05434741977012181,
+        "dipole_y": 0.02610925055983645,
+        "dipole_z": 0.05520577790461597
+      },
+      "slope_mmag_per_0p01": -25.613034953131688,
+      "slope_diagonal_se_mmag": 5.942601609759762,
+      "slope_HC3_se_mmag": 6.319027707444517,
+      "slope_delta_chi2": 18.57671215611788,
+      "dipole_mmag": 81.74969672433,
+      "dipole_RA_deg": 25.660272143897735,
+      "dipole_Dec_deg": 42.47764863946469,
+      "dipole_delta_chi2": 32.49147796570196,
+      "dipole_p_df3": 4.1227569980910556e-07,
+      "dipole_HC3_p": 9.405242510500713e-07,
+      "joint_chi2": 832.5954383680441,
+      "baseline_chi2": 885.6642160945958,
+      "dof": 773,
+      "bin_means": [
+        {
+          "z": 0.020852148277806876,
+          "mmag": 47.15340887952289,
+          "se": 24.47338802959968,
+          "n": 73
+        },
+        {
+          "z": 0.030765019380914273,
+          "mmag": 32.48716843247194,
+          "se": 16.341681330271804,
+          "n": 143
+        },
+        {
+          "z": 0.04007868996352881,
+          "mmag": -9.73118390623988,
+          "se": 13.288628856816459,
+          "n": 196
+        },
+        {
+          "z": 0.050669658313085064,
+          "mmag": -31.988489692152108,
+          "se": 12.429570131848454,
+          "n": 223
+        },
+        {
+          "z": 0.05753614499115241,
+          "mmag": -32.803682111883106,
+          "se": 14.947668604903466,
+          "n": 147
+        }
+      ]
+    },
+    "z_at_least_0.025": {
+      "n": 876,
+      "frame": "CMB",
+      "coefficients": {
+        "intercept": -19.107347776615224,
+        "x1": -0.15018283618718173,
+        "c": 3.001550631723745,
+        "host_mass_ge_10": -0.10040881258534284,
+        "host_mass_missing": 0.12096959121443916,
+        "slope_per_0.01": -0.03015603995036922,
+        "dipole_x": 0.04804964638883306,
+        "dipole_y": 0.02231408141783425,
+        "dipole_z": 0.05060743009603701
+      },
+      "slope_mmag_per_0p01": -30.15603995036922,
+      "slope_diagonal_se_mmag": 6.534907934430136,
+      "slope_HC3_se_mmag": 7.763627185343876,
+      "slope_delta_chi2": 21.294609135957216,
+      "dipole_mmag": 73.2652627685106,
+      "dipole_RA_deg": 24.909984426179687,
+      "dipole_Dec_deg": 43.688912223053336,
+      "dipole_delta_chi2": 28.75480212269167,
+      "dipole_p_df3": 2.5214689662010447e-06,
+      "dipole_HC3_p": 2.115509648178193e-05,
+      "joint_chi2": 1085.177100844724,
+      "baseline_chi2": 1134.3893991859827,
+      "dof": 867,
+      "bin_means": [
+        {
+          "z": 0.030707833711483112,
+          "mmag": 38.07954836885495,
+          "se": 14.674817458528054,
+          "n": 177
+        },
+        {
+          "z": 0.03995663374027668,
+          "mmag": -13.106409471286236,
+          "se": 12.0007117834921,
+          "n": 238
+        },
+        {
+          "z": 0.050579332513520515,
+          "mmag": -34.78968730765032,
+          "se": 11.009729000193236,
+          "n": 285
+        },
+        {
+          "z": 0.05755507768515086,
+          "mmag": -40.11911004597761,
+          "se": 13.628540197192441,
+          "n": 176
+        }
+      ]
+    },
+    "heliocentric_sensitivity": {
+      "n": 956,
+      "frame": "heliocentric",
+      "coefficients": {
+        "intercept": -19.104133546568335,
+        "x1": -0.15140756594431698,
+        "c": 2.9745249579414472,
+        "host_mass_ge_10": -0.10044282771159264,
+        "host_mass_missing": 0.13028339867203276,
+        "slope_per_0.01": -0.030091682964503166,
+        "dipole_x": -0.02283705450093722,
+        "dipole_y": 0.03252761727293073,
+        "dipole_z": 0.03876941009922625
+      },
+      "slope_mmag_per_0p01": -30.091682964503168,
+      "slope_diagonal_se_mmag": 5.449344672238485,
+      "slope_HC3_se_mmag": 6.321450698176571,
+      "slope_delta_chi2": 30.493298085455763,
+      "dipole_mmag": 55.52156430770863,
+      "dipole_RA_deg": 125.0720020863138,
+      "dipole_Dec_deg": 44.288899760284764,
+      "dipole_delta_chi2": 18.147802148634582,
+      "dipole_p_df3": 0.00041002972439716797,
+      "dipole_HC3_p": 0.0007680123154541311,
+      "joint_chi2": 1200.5251116014722,
+      "baseline_chi2": 1253.4298271540415,
+      "dof": 947,
+      "bin_means": [
+        {
+          "z": 0.020873284889985633,
+          "mmag": 62.41927551582013,
+          "se": 23.578565341697228,
+          "n": 80
+        },
+        {
+          "z": 0.030707833711483112,
+          "mmag": 37.210868037567394,
+          "se": 14.674817458528054,
+          "n": 177
+        },
+        {
+          "z": 0.03995663374027668,
+          "mmag": -13.038020325587667,
+          "se": 12.0007117834921,
+          "n": 238
+        },
+        {
+          "z": 0.050579332513520515,
+          "mmag": -36.88686476269015,
+          "se": 11.009729000193236,
+          "n": 285
+        },
+        {
+          "z": 0.05755507768515086,
+          "mmag": -37.70413715191132,
+          "se": 13.628540197192441,
+          "n": 176
+        }
+      ]
+    }
+  },
+  "alternate_lightcurve_fits": {
+    "snia_data_phase-10to40_gr_salt2-T21.csv": {
+      "original_same_events": {
+        "n": 934,
+        "frame": "CMB",
+        "coefficients": {
+          "intercept": -19.102676804564915,
+          "x1": -0.15142801151736693,
+          "c": 2.988782558826474,
+          "host_mass_ge_10": -0.1009705015812991,
+          "host_mass_missing": 0.12688067734977054,
+          "slope_per_0.01": -0.03141193486903249,
+          "dipole_x": 0.04259399660653646,
+          "dipole_y": 0.014227529737817449,
+          "dipole_z": 0.049733378174190705
+        },
+        "slope_mmag_per_0p01": -31.411934869032486,
+        "slope_diagonal_se_mmag": 5.50356425949955,
+        "slope_HC3_se_mmag": 6.365145468053096,
+        "slope_delta_chi2": 32.57626530495645,
+        "dipole_mmag": 67.00805961953522,
+        "dipole_RA_deg": 18.470692777479822,
+        "dipole_Dec_deg": 47.919155861620226,
+        "dipole_delta_chi2": 22.734334771645536,
+        "dipole_p_df3": 4.587336069047963e-05,
+        "dipole_HC3_p": 0.0006125957871443227,
+        "joint_chi2": 1154.1008977816487,
+        "baseline_chi2": 1210.7541340106927,
+        "dof": 925,
+        "bin_means": [
+          {
+            "z": 0.020873284889985633,
+            "mmag": 67.89977439547562,
+            "se": 23.578565341697228,
+            "n": 80
+          },
+          {
+            "z": 0.030691978847110914,
+            "mmag": 35.937609954488515,
+            "se": 15.024680936001678,
+            "n": 170
+          },
+          {
+            "z": 0.039916526196987656,
+            "mmag": -14.08474365528878,
+            "se": 12.174798747525676,
+            "n": 232
+          },
+          {
+            "z": 0.05063739721038036,
+            "mmag": -35.565233088293944,
+            "se": 11.149614027665235,
+            "n": 279
+          },
+          {
+            "z": 0.05755062500225859,
+            "mmag": -41.819740951967994,
+            "se": 13.754605717387186,
+            "n": 173
+          }
+        ]
+      },
+      "alternate_same_events": {
+        "n": 934,
+        "frame": "CMB",
+        "coefficients": {
+          "intercept": -19.106421079706674,
+          "x1": -0.1508629269189379,
+          "c": 2.988133210818314,
+          "host_mass_ge_10": -0.09803116519223803,
+          "host_mass_missing": 0.13046833919443568,
+          "slope_per_0.01": -0.030530981730626502,
+          "dipole_x": 0.043620141555751994,
+          "dipole_y": 0.01632116846947701,
+          "dipole_z": 0.04959913236734333
+        },
+        "slope_mmag_per_0p01": -30.530981730626504,
+        "slope_diagonal_se_mmag": 5.533205768084879,
+        "slope_HC3_se_mmag": 6.453649532212883,
+        "slope_delta_chi2": 30.4458355130987,
+        "dipole_mmag": 68.03801305995155,
+        "dipole_RA_deg": 20.51413407868359,
+        "dipole_Dec_deg": 46.80191342032325,
+        "dipole_delta_chi2": 23.858577023586804,
+        "dipole_p_df3": 2.673708675332178e-05,
+        "dipole_HC3_p": 0.0004585431676315222,
+        "joint_chi2": 1175.3677825289005,
+        "baseline_chi2": 1231.0186372940045,
+        "dof": 925,
+        "bin_means": [
+          {
+            "z": 0.02086544952632961,
+            "mmag": 66.74330529364644,
+            "se": 23.65114312908718,
+            "n": 80
+          },
+          {
+            "z": 0.030687568831176727,
+            "mmag": 34.69781503728411,
+            "se": 15.09225190997004,
+            "n": 170
+          },
+          {
+            "z": 0.03991421352270901,
+            "mmag": -14.43165748048736,
+            "se": 12.243892655510562,
+            "n": 232
+          },
+          {
+            "z": 0.0506330197581505,
+            "mmag": -34.7187731472658,
+            "se": 11.22067828722543,
+            "n": 279
+          },
+          {
+            "z": 0.0575495019899303,
+            "mmag": -39.46660558617022,
+            "se": 13.853906535463386,
+            "n": 173
+          }
+        ]
+      }
+    },
+    "snia_data_phase-10to40_gri_salt3.csv": {
+      "original_same_events": {
+        "n": 947,
+        "frame": "CMB",
+        "coefficients": {
+          "intercept": -19.10321846854881,
+          "x1": -0.1502656518820895,
+          "c": 2.969848529926552,
+          "host_mass_ge_10": -0.09990225466024376,
+          "host_mass_missing": 0.1286883767612951,
+          "slope_per_0.01": -0.03231340539255472,
+          "dipole_x": 0.043563862544653095,
+          "dipole_y": 0.018140133467814814,
+          "dipole_z": 0.0467235491240925
+        },
+        "slope_mmag_per_0p01": -32.31340539255472,
+        "slope_diagonal_se_mmag": 5.472204448828927,
+        "slope_HC3_se_mmag": 6.32078232654005,
+        "slope_delta_chi2": 34.869107274640555,
+        "dipole_mmag": 66.40756436424279,
+        "dipole_RA_deg": 22.607003188559847,
+        "dipole_Dec_deg": 44.715563546922475,
+        "dipole_delta_chi2": 24.791618192111628,
+        "dipole_p_df3": 1.7069633243467288e-05,
+        "dipole_HC3_p": 0.00024318205432332548,
+        "joint_chi2": 1187.5813463228228,
+        "baseline_chi2": 1248.5156356487373,
+        "dof": 938,
+        "bin_means": [
+          {
+            "z": 0.020873284889985633,
+            "mmag": 70.83644258987904,
+            "se": 23.578565341697228,
+            "n": 80
+          },
+          {
+            "z": 0.03069635279630777,
+            "mmag": 36.507605732346946,
+            "se": 14.873176485054342,
+            "n": 173
+          },
+          {
+            "z": 0.03993247564168954,
+            "mmag": -13.967017889555425,
+            "se": 12.054801872145307,
+            "n": 236
+          },
+          {
+            "z": 0.05057046510879096,
+            "mmag": -36.55714790239697,
+            "se": 11.0371694654332,
+            "n": 283
+          },
+          {
+            "z": 0.0575436438315936,
+            "mmag": -43.24421470895994,
+            "se": 13.67079814860754,
+            "n": 175
+          }
+        ]
+      },
+      "alternate_same_events": {
+        "n": 947,
+        "frame": "CMB",
+        "coefficients": {
+          "intercept": -19.13805650301657,
+          "x1": -0.1277470840851142,
+          "c": 2.9336026881178174,
+          "host_mass_ge_10": -0.09616210875440671,
+          "host_mass_missing": 0.1312198905913014,
+          "slope_per_0.01": -0.029463144363569418,
+          "dipole_x": 0.04321537268200345,
+          "dipole_y": 0.01868842784233461,
+          "dipole_z": 0.04761955895297457
+        },
+        "slope_mmag_per_0p01": -29.463144363569416,
+        "slope_diagonal_se_mmag": 5.357295450678443,
+        "slope_HC3_se_mmag": 6.388340818527087,
+        "slope_delta_chi2": 30.245933389373477,
+        "dipole_mmag": 66.96602247512105,
+        "dipole_RA_deg": 23.386001930385284,
+        "dipole_Dec_deg": 45.32450975913257,
+        "dipole_delta_chi2": 25.95285669441273,
+        "dipole_p_df3": 9.75664671137823e-06,
+        "dipole_HC3_p": 0.0002995601008209578,
+        "joint_chi2": 1291.5595243739867,
+        "baseline_chi2": 1349.0164172003072,
+        "dof": 938,
+        "bin_means": [
+          {
+            "z": 0.020880486641234843,
+            "mmag": 65.56788056228173,
+            "se": 23.17591476867031,
+            "n": 80
+          },
+          {
+            "z": 0.030702518955629754,
+            "mmag": 33.75778596156651,
+            "se": 14.487748468199852,
+            "n": 173
+          },
+          {
+            "z": 0.0399350791715138,
+            "mmag": -13.065478611636728,
+            "se": 11.73075705765762,
+            "n": 236
+          },
+          {
+            "z": 0.05055863202425097,
+            "mmag": -33.821995920532586,
+            "se": 10.76590089718955,
+            "n": 283
+          },
+          {
+            "z": 0.05753918135967307,
+            "mmag": -38.78111404838263,
+            "se": 13.361790092677838,
+            "n": 175
+          }
+        ]
+      }
+    }
+  },
+  "sky_sensitivity": {
+    "leave_one_sky_patch_out": [
+      {
+        "cell": 0,
+        "removed": 14,
+        "slope": -31.875890490400508,
+        "dipole": 69.31606474560232,
+        "RA": 20.791520143517985,
+        "Dec": 47.18475563969935
+      },
+      {
+        "cell": 1,
+        "removed": 5,
+        "slope": -32.0591736020341,
+        "dipole": 62.125499776050866,
+        "RA": 26.65151063705276,
+        "Dec": 39.904299371628255
+      },
+      {
+        "cell": 2,
+        "removed": 3,
+        "slope": -32.194473443524565,
+        "dipole": 72.06212145292598,
+        "RA": 19.097911594526483,
+        "Dec": 47.11849950463628
+      },
+      {
+        "cell": 3,
+        "removed": 2,
+        "slope": -32.045305890959,
+        "dipole": 68.25944749225293,
+        "RA": 21.91652685162725,
+        "Dec": 45.438816641406234
+      },
+      {
+        "cell": 4,
+        "removed": 1,
+        "slope": -31.937067586785716,
+        "dipole": 67.03045382213313,
+        "RA": 21.95613351524605,
+        "Dec": 45.05495044079217
+      },
+      {
+        "cell": 5,
+        "removed": 9,
+        "slope": -31.640007102747212,
+        "dipole": 68.87652079894913,
+        "RA": 23.61615060957492,
+        "Dec": 46.55008070834127
+      },
+      {
+        "cell": 6,
+        "removed": 110,
+        "slope": -35.228382232125405,
+        "dipole": 66.87934265493253,
+        "RA": 21.551837133909782,
+        "Dec": 52.50901626807178
+      },
+      {
+        "cell": 7,
+        "removed": 41,
+        "slope": -33.71712898723637,
+        "dipole": 64.44142812583793,
+        "RA": 30.774512486601544,
+        "Dec": 39.095533093163844
+      },
+      {
+        "cell": 8,
+        "removed": 54,
+        "slope": -28.702005621529835,
+        "dipole": 62.374788735230105,
+        "RA": 31.447926043680358,
+        "Dec": 42.78224862676693
+      },
+      {
+        "cell": 9,
+        "removed": 68,
+        "slope": -28.033864171186536,
+        "dipole": 74.60039839925308,
+        "RA": 20.56975245806339,
+        "Dec": 47.22116540316514
+      },
+      {
+        "cell": 10,
+        "removed": 44,
+        "slope": -32.86800680999656,
+        "dipole": 64.07354592062775,
+        "RA": 20.96406618821098,
+        "Dec": 45.12956695776998
+      },
+      {
+        "cell": 11,
+        "removed": 66,
+        "slope": -31.106256345411936,
+        "dipole": 68.63129809182963,
+        "RA": 28.174925706833495,
+        "Dec": 47.3962784149781
+      },
+      {
+        "cell": 12,
+        "removed": 65,
+        "slope": -33.44919417278897,
+        "dipole": 67.9473037734876,
+        "RA": 22.228808100368042,
+        "Dec": 46.904738542067605
+      },
+      {
+        "cell": 13,
+        "removed": 65,
+        "slope": -31.33831737202708,
+        "dipole": 68.31931679493155,
+        "RA": 23.80297181018162,
+        "Dec": 45.559407979322735
+      },
+      {
+        "cell": 14,
+        "removed": 99,
+        "slope": -33.70718760525722,
+        "dipole": 76.83359723964865,
+        "RA": 16.483049210804918,
+        "Dec": 45.27938982935914
+      },
+      {
+        "cell": 15,
+        "removed": 134,
+        "slope": -33.02559472533726,
+        "dipole": 61.318735105395845,
+        "RA": 16.63070734978655,
+        "Dec": 34.12662716315576
+      },
+      {
+        "cell": 16,
+        "removed": 122,
+        "slope": -33.18252525209255,
+        "dipole": 60.2575162085606,
+        "RA": 6.629770499722138,
+        "Dec": 45.69170317138777
+      },
+      {
+        "cell": 17,
+        "removed": 54,
+        "slope": -29.16433912099385,
+        "dipole": 70.2827353117756,
+        "RA": 21.99792201201393,
+        "Dec": 45.891744656103036
+      }
+    ],
+    "patch_scheme": "6 RA x 3 equal intervals in sin(Dec); occupied cells only.",
+    "bulk_velocity_only_km_s": [
+      -199.94689025981313,
+      -57.288917833519236,
+      -230.95897400884837
+    ],
+    "adding_constant_dipole_delta_chi2": 8.352135283153075,
+    "adding_constant_dipole_p_df3": 0.03926803192880654,
+    "conditional_constant_dipole_mmag": 94.4278630286345,
+    "interpretation": "Bulk velocity template is the first-order CMB redshift perturbation at fixed heliocentric luminosity prefactor. It is a fitted coherent flow, not an external velocity reconstruction. A constant magnitude dipole has a different redshift dependence."
+  },
+  "joint": {
+    "Planck PR4": {
+      "compression": {
+        "mean": [
+          0.022267152241966605,
+          0.11876815004004665,
+          1.0408857286170687,
+          3.039150045843973
+        ],
+        "cov": [
+          [
+            1.593640703592481e-08,
+            -8.231933382503996e-08,
+            1.1777375561034404e-08,
+            3.00567603851928e-07
+          ],
+          [
+            -8.231933382503996e-08,
+            1.283173827418411e-06,
+            -1.0439136234125929e-07,
+            -1.3098989246642236e-06
+          ],
+          [
+            1.1777375561034404e-08,
+            -1.0439136234125929e-07,
+            6.549503800576694e-08,
+            2.92565210476192e-07
+          ],
+          [
+            3.00567603851928e-07,
+            -1.3098989246642236e-06,
+            2.92565210476192e-07,
+            0.0001765283348272807
+          ]
+        ],
+        "coordinates": [
+          "omegabh2",
+          "omegach2",
+          "theta",
+          "logA"
+        ],
+        "rows": 28000,
+        "members": [
+          "hlpTTTEEE_lowT_lolE/hlpTTTEEE_lowT_lolE_3.txt",
+          "hlpTTTEEE_lowT_lolE/hlpTTTEEE_lowT_lolE_2.txt",
+          "hlpTTTEEE_lowT_lolE/hlpTTTEEE_lowT_lolE_1.txt",
+          "hlpTTTEEE_lowT_lolE/hlpTTTEEE_lowT_lolE_4.txt"
+        ],
+        "truncation": null,
+        "Omega_m_mean": 0.3093909673661158,
+        "Omega_m_sd": 0.006889979983853433
+      },
+      "fits": {
+        "DES only": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6836759969505104,
+              "omega_b": 0.0223726564395726,
+              "omega_c": 0.11724499488142984
+            },
+            "chi2": 1428.238866706884,
+            "chi2_blocks": {
+              "BAO": 11.193584043591557,
+              "primary": 1.8602432870977994,
+              "DES": 1415.1850393761947
+            },
+            "n": 1635,
+            "DES_intercept_mag": -0.0684422150267483,
+            "ZTF_coefficients": {}
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6780096043697494,
+              "omega_b": 0.022310307441259274,
+              "omega_c": 0.11812380454628972,
+              "w0": -0.894183153979982,
+              "wa": -0.37641908843104077
+            },
+            "chi2": 1426.3499207853665,
+            "chi2_blocks": {
+              "BAO": 9.602035624587174,
+              "primary": 0.336017461585961,
+              "DES": 1416.4118676991934
+            },
+            "n": 1635,
+            "DES_intercept_mag": -0.06225235494531494,
+            "ZTF_coefficients": {}
+          },
+          "CPL_chi2_gain": 1.888945921517461,
+          "gain_relative_to_DES_only": 0.0
+        },
+        "legacy": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6824859256431758,
+              "omega_b": 0.022351397664009367,
+              "omega_c": 0.11750578805292025
+            },
+            "chi2": 1648.3575436213623,
+            "chi2_blocks": {
+              "BAO": 11.991696597501974,
+              "primary": 1.2905800652921082,
+              "DES": 1635.0752669585681
+            },
+            "n": 1836,
+            "DES_intercept_mag": -0.06537638470136431,
+            "ZTF_coefficients": {}
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6730404752980679,
+              "omega_b": 0.022294198177355163,
+              "omega_c": 0.11835528920186576,
+              "w0": -0.8324905615179982,
+              "wa": -0.5628645752837216
+            },
+            "chi2": 1638.6117583244793,
+            "chi2_blocks": {
+              "BAO": 8.935788499077253,
+              "primary": 0.13898453850330944,
+              "DES": 1629.5369852868985
+            },
+            "n": 1836,
+            "DES_intercept_mag": -0.061003236337460985,
+            "ZTF_coefficients": {}
+          },
+          "CPL_chi2_gain": 9.745785296883014,
+          "gain_relative_to_DES_only": 7.856839375365553
+        },
+        "ZTF free intercept": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6834918459528622,
+              "omega_b": 0.022369372145381993,
+              "omega_c": 0.1172853205694715
+            },
+            "chi2": 2682.131451111771,
+            "chi2_blocks": {
+              "BAO": 11.300435265481187,
+              "primary": 1.7649908143300612,
+              "DES": 1415.1779314983073,
+              "ZTF": 1253.8880935336526
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06885351719526854,
+            "ZTF_coefficients": {
+              "intercept": -19.089009522283213,
+              "x1": -0.15179417547105156,
+              "c": 3.0057408658875318,
+              "host_mass_ge_10": -0.10518236875351084,
+              "host_mass_missing": 0.12892037004085033
+            }
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6694218630465213,
+              "omega_b": 0.022282255142443256,
+              "omega_c": 0.11852415734375463,
+              "w0": -0.787980404089908,
+              "wa": -0.6978302458212507
+            },
+            "chi2": 2676.4955393746795,
+            "chi2_blocks": {
+              "BAO": 8.578964810183093,
+              "primary": 0.04967375885277882,
+              "DES": 1418.9519397723946,
+              "ZTF": 1248.9149610332488
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06249648006886949,
+            "ZTF_coefficients": {
+              "intercept": -19.12366902497224,
+              "x1": -0.15174584706797534,
+              "c": 3.004333802114917,
+              "host_mass_ge_10": -0.10499328762140725,
+              "host_mass_missing": 0.1280298151015966
+            }
+          },
+          "CPL_chi2_gain": 5.6359117370916465,
+          "gain_relative_to_DES_only": 3.7469658155741854
+        },
+        "ZTF with free radial trend": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6836680098176844,
+              "omega_b": 0.022372514023803216,
+              "omega_c": 0.11724674364479991
+            },
+            "chi2": 2646.460603454857,
+            "chi2_blocks": {
+              "BAO": 11.198092009073761,
+              "primary": 1.8560581216306677,
+              "DES": 1415.1847250628794,
+              "ZTF": 1218.2217282612733
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06846005368841777,
+            "ZTF_coefficients": {
+              "intercept": -19.075731687134713,
+              "x1": -0.15114000101934955,
+              "c": 2.9851886872701434,
+              "host_mass_ge_10": -0.10242754023271095,
+              "host_mass_missing": 0.11564085249981493,
+              "slope_per_0p01": -0.03243171762714522
+            }
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6775847004998803,
+              "omega_b": 0.022308963002481398,
+              "omega_c": 0.11814312172000178,
+              "w0": -0.8890625776064909,
+              "wa": -0.3916812423928308
+            },
+            "chi2": 2644.4471342646966,
+            "chi2_blocks": {
+              "BAO": 9.537309404115312,
+              "primary": 0.31629345453091073,
+              "DES": 1416.4993121753748,
+              "ZTF": 1218.094219230676
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06227009776496884,
+            "ZTF_coefficients": {
+              "intercept": -19.090113030884606,
+              "x1": -0.15113814954069715,
+              "c": 2.985191272161974,
+              "host_mass_ge_10": -0.10242750055979105,
+              "host_mass_missing": 0.11565249963172364,
+              "slope_per_0p01": -0.031274793178440924
+            }
+          },
+          "CPL_chi2_gain": 2.013469190160322,
+          "gain_relative_to_DES_only": 0.12452326864286078
+        }
+      }
+    },
+    "ACT DR6 + tau prior": {
+      "compression": {
+        "mean": [
+          0.022580185391211996,
+          0.123742615312622,
+          1.040568895874958,
+          3.0535875519938966
+        ],
+        "cov": [
+          [
+            2.7022918873496206e-08,
+            -2.9757655250380544e-08,
+            2.910784953426938e-10,
+            5.498202347427197e-07
+          ],
+          [
+            -2.9757655250380544e-08,
+            4.270146203785825e-06,
+            -2.4966915581683844e-07,
+            -1.4596714162448323e-07
+          ],
+          [
+            2.910784953426938e-10,
+            -2.4966915581683844e-07,
+            9.440454120112761e-08,
+            3.238340101725943e-08
+          ],
+          [
+            5.498202347427197e-07,
+            -1.4596714162448323e-07,
+            3.238340101725943e-08,
+            0.00017332658515707998
+          ]
+        ],
+        "coordinates": [
+          "omegabh2",
+          "omegach2",
+          "theta",
+          "logA"
+        ],
+        "rows": 911312,
+        "members": [
+          "actbase-tau_lcdm_camb/actbase-tau_lcdm_camb.1.txt",
+          "actbase-tau_lcdm_camb/actbase-tau_lcdm_camb.3.txt",
+          "actbase-tau_lcdm_camb/actbase-tau_lcdm_camb.4.txt",
+          "actbase-tau_lcdm_camb/actbase-tau_lcdm_camb.2.txt"
+        ],
+        "truncation": null,
+        "Omega_m_mean": 0.3363859805094421,
+        "Omega_m_sd": 0.012360831680901626
+      },
+      "fits": {
+        "DES only": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6847569867655201,
+              "omega_b": 0.022632080513295332,
+              "omega_c": 0.11750645779364419
+            },
+            "chi2": 1436.1529456386231,
+            "chi2_blocks": {
+              "BAO": 11.750909438198473,
+              "primary": 9.221848969564837,
+              "DES": 1415.1801872308597
+            },
+            "n": 1635,
+            "DES_intercept_mag": -0.06489351396088348,
+            "ZTF_coefficients": {}
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6778596477367346,
+              "omega_b": 0.02260586646396369,
+              "omega_c": 0.11951698689312426,
+              "w0": -0.8445794385450148,
+              "wa": -0.607199966130962
+            },
+            "chi2": 1432.3483758210666,
+            "chi2_blocks": {
+              "BAO": 10.96384333531861,
+              "primary": 4.256387110045747,
+              "DES": 1417.1281453757024
+            },
+            "n": 1635,
+            "DES_intercept_mag": -0.053132264555409106,
+            "ZTF_coefficients": {}
+          },
+          "CPL_chi2_gain": 3.804569817556512,
+          "gain_relative_to_DES_only": 0.0
+        },
+        "legacy": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6834246842562064,
+              "omega_b": 0.02261937987805967,
+              "omega_c": 0.11783781900381275
+            },
+            "chi2": 1656.1959550071642,
+            "chi2_blocks": {
+              "BAO": 12.944328780734699,
+              "primary": 8.294760155519496,
+              "DES": 1634.9568660709099
+            },
+            "n": 1836,
+            "DES_intercept_mag": -0.06210268394918195,
+            "ZTF_coefficients": {}
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.67513787996054,
+              "omega_b": 0.022602956311451313,
+              "omega_c": 0.11978318908047655,
+              "w0": -0.80337795273425,
+              "wa": -0.7481215332279146
+            },
+            "chi2": 1644.0251284278834,
+            "chi2_blocks": {
+              "BAO": 10.825479530808556,
+              "primary": 3.740362535193332,
+              "DES": 1629.4592863618814
+            },
+            "n": 1836,
+            "DES_intercept_mag": -0.05116154552677973,
+            "ZTF_coefficients": {}
+          },
+          "CPL_chi2_gain": 12.170826579280856,
+          "gain_relative_to_DES_only": 8.366256761724344
+        },
+        "ZTF free intercept": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6845492906464241,
+              "omega_b": 0.022630126809383776,
+              "omega_c": 0.11755810796025586
+            },
+            "chi2": 2690.0385509690686,
+            "chi2_blocks": {
+              "BAO": 11.912966112163401,
+              "primary": 9.073389522719422,
+              "DES": 1415.1719623177937,
+              "ZTF": 1253.8802330163926
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06534457148110118,
+            "ZTF_coefficients": {
+              "intercept": -19.08563750670998,
+              "x1": -0.15179410517059155,
+              "c": 3.0057386805450443,
+              "host_mass_ge_10": -0.1051820820015969,
+              "host_mass_missing": 0.1289189709662404
+            }
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6687567620342215,
+              "omega_b": 0.022597735733191786,
+              "omega_c": 0.12020379331747535,
+              "w0": -0.720573020062761,
+              "wa": -1.0138692275597856
+            },
+            "chi2": 2681.22062793899,
+            "chi2_blocks": {
+              "BAO": 10.497378090096344,
+              "primary": 2.9954785469133047,
+              "DES": 1420.2398043874766,
+              "ZTF": 1247.4879669145039
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.05205075541685273,
+            "ZTF_coefficients": {
+              "intercept": -19.122626438183293,
+              "x1": -0.15173117238021022,
+              "c": 3.0039130399095155,
+              "host_mass_ge_10": -0.10493642025154931,
+              "host_mass_missing": 0.1277642590640582
+            }
+          },
+          "CPL_chi2_gain": 8.817923030078418,
+          "gain_relative_to_DES_only": 5.013353212521906
+        },
+        "ZTF with free radial trend": {
+          "LCDM": {
+            "parameters": {
+              "h": 0.6847479679276971,
+              "omega_b": 0.022631994657161765,
+              "omega_c": 0.11750869699501149
+            },
+            "chi2": 2654.3744159552625,
+            "chi2_blocks": {
+              "BAO": 11.75775466073785,
+              "primary": 9.215379440719802,
+              "DES": 1415.1798217111864,
+              "ZTF": 1218.221460142619
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.06491310632954984,
+            "ZTF_coefficients": {
+              "intercept": -19.072293424351074,
+              "x1": -0.15113999996744448,
+              "c": 2.985188672493407,
+              "host_mass_ge_10": -0.10242754310384938,
+              "host_mass_missing": 0.11564085312956829,
+              "slope_per_0p01": -0.03242903113714346
+            }
+          },
+          "CPL": {
+            "parameters": {
+              "h": 0.6774036610734155,
+              "omega_b": 0.022605487600400948,
+              "omega_c": 0.11955151601567364,
+              "w0": -0.8385379919419386,
+              "wa": -0.626714548209278
+            },
+            "chi2": 2650.3887837045113,
+            "chi2_blocks": {
+              "BAO": 10.92224246301522,
+              "primary": 4.18760002941108,
+              "DES": 1417.242009607949,
+              "ZTF": 1218.0369316041356
+            },
+            "n": 2591,
+            "DES_intercept_mag": -0.05308285182121777,
+            "ZTF_coefficients": {
+              "intercept": -19.088435844446256,
+              "x1": -0.1511372231228077,
+              "c": 2.985193099802049,
+              "host_mass_ge_10": -0.10242738576266663,
+              "host_mass_missing": 0.11565853033291651,
+              "slope_per_0p01": -0.030761974995053815
+            }
+          },
+          "CPL_chi2_gain": 3.985632250751223,
+          "gain_relative_to_DES_only": 0.18106243319471105
+        }
+      }
+    }
+  },
+  "methods": {
+    "sample": "Public quality and coverage flags both 1, heliocentric 0<z<0.06, explicit peculiar classes excluded, positive available x0. Includes untyped snia as well as snia-cosmo. No residual clipping. The release withholds light curves of very nearby normal events. Release overview counts refer to the authors' version/cuts. The volume-completeness argument for normal SNe does not remove calibration or redshift error.",
+    "internal": "Flat LCDM reference H0=68, physical baryon and CDM densities 0.0224,0.12; sum mnu=0.06 eV. Use heliocentric luminosity prefactor, Solar CMB dipole correction to comoving redshift, no reconstructed velocity field. Fit mB minus predicted distance with profiled intercept, stretch, color, high-mass indicator (logmass >=10) and missing host indicator. Fit an additive redshift slope and equatorial Cartesian magnitude dipole simultaneously. Positive dipole direction means fainter. HC3 and diagonal three-dof tests omit correlated flows, spatial calibration structure and look-elsewhere effects.",
+    "uncertainties": "Fixed diagonal SALT covariance propagated at alpha=0.14, beta=3.1 including all three off-diagonals; add 0.145 mag intrinsic scatter, published redshift error and 300 km/s uncorrelated peculiar velocity in quadrature. Mean standardization coefficients independently profiled. No ZTF systematic covariance or cross-survey calibration prior supplied. Diagnostics conditional on this working covariance.",
+    "joint": "DES high subset is IDSURVEY=10 and zHD >=0.1 with the corresponding marginal block of the full Dovekie covariance. Each catalog has its own intercept. Compare 13 DESI DR2 BAO plus either a Planck PR4 HiLLiPoP or an ACT DR6 + tau-prior Gaussian compression from official LCDM chains in (omega_b,omega_c,100*theta_MC), marginalized over log amplitude. CAMB background recomputed at every trial. Flat geometry, fixed early physics. No secondary CMB lensing or growth likelihood. Cross-block covariance assumed zero. CPL adds (w0,wa). The extra radial nuisance is an empirical diagnostic of redshift-dependent systematics. Formal chi-square gains are conditional on the compression and covariance, not posterior odds.",
+    "calibration": "An additive shift to every ZTF magnitude is exactly absorbed by its own intercept. A separate instrumental correction (forced vs scene photometry) cannot establish the DES/ZTF zero point. The collaboration also reports field-, epoch-, and bandpass-dependent effects. The two shared Pantheon+ events do not establish a precision transfer to the DES scale."
+  }
+}
