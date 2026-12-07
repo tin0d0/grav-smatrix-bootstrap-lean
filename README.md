@@ -3,7 +3,7 @@
 **Author:** Valentino Dore  
 Machine-verified non-perturbative Quantum Gravity S-matrix bootstrap bounds in **Lean 4.36.0 + Mathlib** — spanning unconditional infinite-UV-tower dispersion bounds in $D \ge 7$, scalar $D = 4$, and non-supersymmetric spinning $D = 4$ ($R^4$ & $R^3$ simultaneously down to $51.61\log$ & $40.36\log$), the zero-Bessel 4D hard-cutoff no-go theorem, our world-record 4D $R^3/R^4$ ceiling $r \le \frac{723649}{1000000}$ inside Lean 4, a first-principles derivation of higher-curvature Schwarzschild & Dyonic Reissner–Nordström General Relativity and the Black-Hole Weak Gravity Conjecture directly from the 4D Einstein–Hilbert–Maxwell action inside Lean 4, spinning Kerr black-hole cones confronted with GW250114 HDF5, cosmological Horndeski positivity confronted with 32 official DESI DR1/DR2 MCMC chains (`467,402` rows), and a compiled 27-page arXiv manuscript (`paper/main.pdf`).
 
-> **Visibility:** Private repository (staged for pre-publication review prior to arXiv submission).
+> **License & Access:** Open-access public release (`CC BY 4.0` manuscript; standalone Lean 4.36 formalization, analytic verifiers, and exact rational certificates).
 
 ---
 
