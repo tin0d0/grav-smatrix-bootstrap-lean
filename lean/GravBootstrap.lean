@@ -18,3 +18,6 @@ import GravBootstrap.WGC
 import GravBootstrap.CosmologyPositivity
 import GravBootstrap.SpinningKerr
 import GravBootstrap.Unconditional4DSpinning
+import GravBootstrap.CurvedSpacetimeGR
+import GravBootstrap.WorldRecordR3
+import GravBootstrap.NoGo4D

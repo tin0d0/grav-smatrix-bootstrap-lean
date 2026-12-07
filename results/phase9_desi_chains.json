@@ -1,0 +1,2597 @@
+{
+  "schema": 1,
+  "desi_release_manifests": {
+    "DR1": {
+      "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/dr1_vac_dr1_bao-cosmo-params_v1.0.sha256sum",
+      "sha256": "38b996f6f7062b84b9db6946022105cac3186d91b5c00bc552b7fed573ce6e2d",
+      "entries": 1656
+    },
+    "DR2": {
+      "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/dr2_vac_dr2_bao-cosmo-params_v1.0.sha256sum",
+      "sha256": "ec6614202355892f0d8b4c70934e73e215527d100faebc0ca0e5995d0b444910",
+      "entries": 1247
+    }
+  },
+  "source_papers": [
+    "https://arxiv.org/abs/2404.03002",
+    "https://arxiv.org/abs/2503.14738"
+  ],
+  "data_selection": "Official baseline flat base_w_wa, fixed neutrino mass, DESI BAO+Planck primary CMB+Planck/ACT lensing. DR1 uses Plik with postprocessed importance weights; DR2 uses CamSpec with runtime lensing. SN datasets are separate and overlapping analyses.",
+  "burn_source": "https://help.desi.lbl.gov/index.php?qa=190&qa_1=getdist-processing-provenance-base_w_wa-marginal-constraints&show=192",
+  "burn_method": "DR2: discard round(0.3*N) initial stored rows per segment (GetDist removeBurn). DR1: official post-importance chains already have burn-in removed. No additional thinning or discarded tail weights.",
+  "getdist_source": "https://github.com/cmbant/getdist/blob/1.7.6/getdist/chains.py",
+  "test": "CPL w=w0+wa*z/(1+z). For [0,1], [0,2], [0,infinity), test 1+w0>=0 and respectively 2(1+w0)+wa>=0, 3(1+w0)+2wa>=0, 1+w0+wa>=0. Endpoint equality is allowed. A history wholly below -1 fails without literally crossing the divide.",
+  "assumptions": "Canonical quintessence or minimally coupled P(phi,X), X>=0, P_X>=0 and positive dark-energy density. The all-z result extrapolates exact CPL. Positive-energy constraints on such histories are necessary conditions; weighted posterior cuts do not constitute model selection.",
+  "arithmetic": "Exact inequalities on the released decimal tokens. Weights retain their printed precision. Fractions are exact finite-chain weights; finite sampling and autocorrelation limit inference about the underlying posterior.",
+  "comparison": "Phase 8 Gaussian estimates are probabilities under approximations. Its contour percentages describe geometric area. Here the published traced polygon coordinates are clipped exactly; differences from chain percentages are expressed in percentage points and compare distinct measures.",
+  "prior_literature": "https://arxiv.org/abs/2611.12792",
+  "datasets": {
+    "DR1_pantheonplus": {
+      "label": "DR1 \u00b7 Pantheon+",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 13069,
+          "burn_rows": 0,
+          "used_rows": 13069,
+          "weight": "8449.20099850766366",
+          "survivor_rows": {
+            "z1": 114,
+            "z2": 64,
+            "all_z": 34
+          },
+          "survivor_weights": {
+            "z1": "16.50672791101818",
+            "z2": "8.01125983287328",
+            "all_z": "3.347735509381"
+          },
+          "strict_crossing_weights": {
+            "z1": "8415.84018502464548",
+            "z2": "8428.10242218279038",
+            "all_z": "8432.76594650628266"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "6d1bac9cd70c7cf136f060b155e2d546971df5b64152d25c9174babf51590e81",
+          "bytes": 15827770
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 13085,
+          "burn_rows": 0,
+          "used_rows": 13085,
+          "weight": "8376.501187977231029",
+          "survivor_rows": {
+            "z1": 96,
+            "z2": 44,
+            "all_z": 25
+          },
+          "survivor_weights": {
+            "z1": "20.1187573644686",
+            "z2": "7.7779764138776",
+            "all_z": "4.8420039721776"
+          },
+          "strict_crossing_weights": {
+            "z1": "8340.940037616162429",
+            "z2": "8353.656824182753429",
+            "all_z": "8357.060882334453429"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "c72ea3032e6418988daee5adc1e13cced56a699cbf8b20d20ceb40b760f8dc0a",
+          "bytes": 15847146
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 12913,
+          "burn_rows": 0,
+          "used_rows": 12913,
+          "weight": "8472.50812522133519096",
+          "survivor_rows": {
+            "z1": 124,
+            "z2": 65,
+            "all_z": 39
+          },
+          "survivor_weights": {
+            "z1": "28.2483820190434",
+            "z2": "13.6713796824014",
+            "all_z": "8.4630615792684"
+          },
+          "strict_crossing_weights": {
+            "z1": "8437.96610708629179096",
+            "z2": "8452.61780543193379096",
+            "all_z": "8458.47695572506679096"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "0bb10c0df76632e05acc12ead69a953dbe228460ffed65411fcd31731f695911",
+          "bytes": 15638854
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 12955,
+          "burn_rows": 0,
+          "used_rows": 12955,
+          "weight": "8104.711385135864207",
+          "survivor_rows": {
+            "z1": 88,
+            "z2": 43,
+            "all_z": 24
+          },
+          "survivor_weights": {
+            "z1": "21.4851307136163",
+            "z2": "11.146671697566",
+            "all_z": "6.961638861026"
+          },
+          "strict_crossing_weights": {
+            "z1": "8064.887637158247907",
+            "z2": "8075.226096174298207",
+            "all_z": "8079.411129010838207"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "9a7b9d2b3e0a682e2e21af12882e703dfd6120ac76f4e67730becbacb3b296ff",
+          "bytes": 15689716
+        }
+      ],
+      "auxiliary": {
+        "chain.post.importance.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.updated.yaml",
+          "sha256": "9c607222e8b776c16a442e7edd88c0bebd75553d1c13a427af60f28c95f90896"
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.8265361425375002,
+        -0.7523891722179412
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 52022,
+          "kept_rows": 422,
+          "excluded_rows": 51600,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "1079487475101831/12500000000000",
+          "excluded_weight": "416457033735424345087/12500000000000000",
+          "excluded": {
+            "fraction": "416457033735424345087/417536521210526176087",
+            "percent_exact": "41645703373542434508700/417536521210526176087",
+            "percent": 99.74146274151728
+          },
+          "strict_crossing": {
+            "fraction": "415745424586066845087/417536521210526176087",
+            "percent_exact": "41574542458606684508700/417536521210526176087",
+            "percent": 99.57103234484337
+          },
+          "per_segment_excluded_percent": [
+            99.80463563461286,
+            99.75981908301588,
+            99.66658772583584,
+            99.7349056654501
+          ]
+        },
+        "z2": {
+          "used_rows": 52022,
+          "kept_rows": 216,
+          "excluded_rows": 51806,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "1015182190667957/25000000000000",
+          "excluded_weight": "417028930115192197587/12500000000000000",
+          "excluded": {
+            "fraction": "417028930115192197587/417536521210526176087",
+            "percent_exact": "41702893011519219758700/417536521210526176087",
+            "percent": 99.87843192881371
+          },
+          "strict_crossing": {
+            "fraction": "416370039349647197587/417536521210526176087",
+            "percent_exact": "41637003934964719758700/417536521210526176087",
+            "percent": 99.72062758546316
+          },
+          "per_segment_excluded_percent": [
+            99.9051832257951,
+            99.90714528370101,
+            99.83863834085088,
+            99.86246676571346
+          ]
+        },
+        "all_z": {
+          "used_rows": 52022,
+          "kept_rows": 122,
+          "excluded_rows": 51900,
+          "total_weight": "417536521210526176087/12500000000000000",
+          "kept_weight": "23614439921853/1000000000000",
+          "excluded_weight": "417241340711503013587/12500000000000000",
+          "excluded": {
+            "fraction": "417241340711503013587/417536521210526176087",
+            "percent_exact": "41724134071150301358700/417536521210526176087",
+            "percent": 99.92930426824284
+          },
+          "strict_crossing": {
+            "fraction": "416596436419708013587/417536521210526176087",
+            "percent_exact": "41659643641970801358700/417536521210526176087",
+            "percent": 99.7748496854616
+          },
+          "per_segment_excluded_percent": [
+            99.96037808178582,
+            99.9421953884621,
+            99.90011149645197,
+            99.91410380295844
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "9929/100",
+          "raw_minus_gaussian_percentage_points_exact": "18850218254929048502177/41753652121052617608700"
+        },
+        "z2": {
+          "phase8_gaussian_percent": "498/5",
+          "raw_minus_gaussian_percentage_points_exact": "581277494754063102174/2087682606052630880435"
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "4987/50",
+          "raw_minus_gaussian_percentage_points_exact": "3952072280621027789131/20876826060526308804350"
+        }
+      }
+    },
+    "DR1_union3": {
+      "label": "DR1 \u00b7 Union3",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 8359,
+              "weight": "0.13096267",
+              "w0": "-0.94396198",
+              "wa": "-0.053555425",
+              "w_z2_exact": "-293899679/300000000",
+              "w_limit_exact": "-199503481/200000000"
+            },
+            {
+              "source_data_row_1_based": 8812,
+              "weight": "0.0030512836",
+              "w0": "-0.88189463",
+              "wa": "-0.17609235",
+              "w_z2_exact": "-99928953/100000000",
+              "w_limit_exact": "-52899349/50000000"
+            },
+            {
+              "source_data_row_1_based": 8968,
+              "weight": "0.076806279",
+              "w0": "-0.87042723",
+              "wa": "-0.17307075",
+              "w_z2_exact": "-98580773/100000000",
+              "w_limit_exact": "-52174899/50000000"
+            },
+            {
+              "source_data_row_1_based": 13065,
+              "weight": "0.0025548918",
+              "w0": "-0.93218369",
+              "wa": "-0.089627006",
+              "w_z2_exact": "-1487902541/1500000000",
+              "w_limit_exact": "-127726337/125000000"
+            }
+          ],
+          "source_rows": 13375,
+          "burn_rows": 0,
+          "used_rows": 13375,
+          "weight": "8402.3933081000119522393",
+          "survivor_rows": {
+            "z1": 16,
+            "z2": 4,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "1.240329403619",
+            "z2": "0.2133751244",
+            "all_z": "0.13096267"
+          },
+          "strict_crossing_weights": {
+            "z1": "8401.1529786963929522393",
+            "z2": "8402.1799329756119522393",
+            "all_z": "8402.2623454300119522393"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "30fcb9485ff9bbd695b9c5153b6862d050c6e4989279175ef542fba4ba16baee",
+          "bytes": 16118080
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 11463,
+              "weight": "0.023238696",
+              "w0": "-0.88224482",
+              "wa": "-0.17491188",
+              "w_z2_exact": "-49942637/50000000",
+              "w_limit_exact": "-10571567/10000000"
+            },
+            {
+              "source_data_row_1_based": 11464,
+              "weight": "0.047825221",
+              "w0": "-0.89143057",
+              "wa": "-0.14067407",
+              "w_z2_exact": "-59112797/60000000",
+              "w_limit_exact": "-3225327/3125000"
+            }
+          ],
+          "source_rows": 13392,
+          "burn_rows": 0,
+          "used_rows": 13392,
+          "weight": "8535.73506254278819",
+          "survivor_rows": {
+            "z1": 11,
+            "z2": 2,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "1.6855368115655",
+            "z2": "0.071063917",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "8534.04952573122269",
+            "z2": "8535.66399862578819",
+            "all_z": "8535.73506254278819"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "8187787cf01296f2e0af47b29629ddc388ece96646f7f848ded8607a99a2855f",
+          "bytes": 16138565
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 1294,
+              "weight": "0.0028699803",
+              "w0": "-0.81214258",
+              "wa": "-0.25719321",
+              "w_z2_exact": "-12295059/12500000",
+              "w_limit_exact": "-106933579/100000000"
+            },
+            {
+              "source_data_row_1_based": 1523,
+              "weight": "0.0013968066",
+              "w0": "-0.91711109",
+              "wa": "-0.077123994",
+              "w_z2_exact": "-484263543/500000000",
+              "w_limit_exact": "-248558771/250000000"
+            }
+          ],
+          "source_rows": 13527,
+          "burn_rows": 0,
+          "used_rows": 13527,
+          "weight": "8454.98521563353194",
+          "survivor_rows": {
+            "z1": 27,
+            "z2": 2,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "5.805368582766",
+            "z2": "0.0042667869",
+            "all_z": "0.0013968066"
+          },
+          "strict_crossing_weights": {
+            "z1": "8449.17984705076594",
+            "z2": "8454.98094884663194",
+            "all_z": "8454.98381882693194"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "c4a3f3aa2cbaeb772c1be8ca2843aaa3fb69b948d3c08985cd9a5e4a2fdc22a0",
+          "bytes": 16301240
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 707,
+              "weight": "0.17235547",
+              "w0": "-0.89076824",
+              "wa": "-0.030016018",
+              "w_z2_exact": "-683084189/750000000",
+              "w_limit_exact": "-460392129/500000000"
+            },
+            {
+              "source_data_row_1_based": 708,
+              "weight": "0.088435556",
+              "w0": "-0.83526278",
+              "wa": "-0.19801685",
+              "w_z2_exact": "-72545551/75000000",
+              "w_limit_exact": "-103327963/100000000"
+            },
+            {
+              "source_data_row_1_based": 3814,
+              "weight": "0.12576968",
+              "w0": "-0.93970221",
+              "wa": "-0.057915639",
+              "w_z2_exact": "-244578159/250000000",
+              "w_limit_exact": "-997617849/1000000000"
+            },
+            {
+              "source_data_row_1_based": 3815,
+              "weight": "0.057577544",
+              "w0": "-0.93970221",
+              "wa": "-0.057915639",
+              "w_z2_exact": "-244578159/250000000",
+              "w_limit_exact": "-997617849/1000000000"
+            },
+            {
+              "source_data_row_1_based": 8035,
+              "weight": "0.0028086111",
+              "w0": "-0.92275761",
+              "wa": "-0.032461437",
+              "w_z2_exact": "-118049821/125000000",
+              "w_limit_exact": "-955219047/1000000000"
+            },
+            {
+              "source_data_row_1_based": 10139,
+              "weight": "0.0030182692",
+              "w0": "-0.91107733",
+              "wa": "-0.035907471",
+              "w_z2_exact": "-233753911/250000000",
+              "w_limit_exact": "-946984801/1000000000"
+            },
+            {
+              "source_data_row_1_based": 10140,
+              "weight": "0.0024980961",
+              "w0": "-0.89259215",
+              "wa": "-0.07483041",
+              "w_z2_exact": "-94247909/100000000",
+              "w_limit_exact": "-6046391/6250000"
+            },
+            {
+              "source_data_row_1_based": 10141,
+              "weight": "0.002621289",
+              "w0": "-0.89259215",
+              "wa": "-0.07483041",
+              "w_z2_exact": "-94247909/100000000",
+              "w_limit_exact": "-6046391/6250000"
+            },
+            {
+              "source_data_row_1_based": 10173,
+              "weight": "0.0037659201",
+              "w0": "-0.86270936",
+              "wa": "-0.17128748",
+              "w_z2_exact": "-9158447/9375000",
+              "w_limit_exact": "-25849921/25000000"
+            },
+            {
+              "source_data_row_1_based": 12193,
+              "weight": "0.010941128",
+              "w0": "-0.9984752",
+              "wa": "0.090314369",
+              "w_z2_exact": "-1407398431/1500000000",
+              "w_limit_exact": "-908160831/1000000000"
+            }
+          ],
+          "source_rows": 13465,
+          "burn_rows": 0,
+          "used_rows": 13465,
+          "weight": "8700.1043458571880149",
+          "survivor_rows": {
+            "z1": 23,
+            "z2": 10,
+            "all_z": 8
+          },
+          "survivor_weights": {
+            "z1": "1.615436029597",
+            "z2": "0.4697915635",
+            "all_z": "0.3775900874"
+          },
+          "strict_crossing_weights": {
+            "z1": "8697.5721761485910149",
+            "z2": "8698.7178206146880149",
+            "all_z": "8698.8100220907880149"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "a5cbe83d68614834a6b3b22c45718467cd4053636268b9d673c7db26568a1751",
+          "bytes": 16226530
+        }
+      ],
+      "auxiliary": {
+        "chain.post.importance.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.updated.yaml",
+          "sha256": "944e7532597478337558fb87879aa7a1e167aabef71436014c2bde5ec028ddbb"
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.647802683140018,
+        -1.2686764038719316
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 53759,
+          "kept_rows": 77,
+          "excluded_rows": 53682,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "4138668331019/400000000000",
+          "excluded_weight": "340828712613059725971393/10000000000000000000",
+          "excluded": {
+            "fraction": "340828712613059725971393/340932179321335200971393",
+            "percent_exact": "34082871261305972597139300/340932179321335200971393",
+            "percent": 99.96965182093358
+          },
+          "strict_crossing": {
+            "fraction": "340819545276269725971393/340932179321335200971393",
+            "percent_exact": "34081954527626972597139300/340932179321335200971393",
+            "percent": 99.96696291758387
+          },
+          "per_segment_excluded_percent": [
+            99.98523837961235,
+            99.98025317328602,
+            99.93133792153732,
+            99.98143199247528
+          ]
+        },
+        "z2": {
+          "used_rows": 53759,
+          "kept_rows": 18,
+          "excluded_rows": 53741,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "3792486959/5000000000",
+          "excluded_weight": "340924594347417200971393/10000000000000000000",
+          "excluded": {
+            "fraction": "340924594347417200971393/340932179321335200971393",
+            "percent_exact": "34092459434741720097139300/340932179321335200971393",
+            "percent": 99.99777522499252
+          },
+          "strict_crossing": {
+            "fraction": "48702203858661028710199/48704597045905028710199",
+            "percent_exact": "4870220385866102871019900/48704597045905028710199",
+            "percent": 99.99508632164282
+          },
+          "per_segment_excluded_percent": [
+            99.99746054348356,
+            99.99916745404491,
+            99.99994953525298,
+            99.99460016173572
+          ]
+        },
+        "all_z": {
+          "used_rows": 53759,
+          "kept_rows": 10,
+          "excluded_rows": 53749,
+          "total_weight": "340932179321335200971393/10000000000000000000",
+          "kept_weight": "127487391/250000000",
+          "excluded_weight": "340927079825695200971393/10000000000000000000",
+          "excluded": {
+            "fraction": "340927079825695200971393/340932179321335200971393",
+            "percent_exact": "34092707982569520097139300/340932179321335200971393",
+            "percent": 99.99850424924684
+          },
+          "strict_crossing": {
+            "fraction": "340917912488905200971393/340932179321335200971393",
+            "percent_exact": "34091791248890520097139300/340932179321335200971393",
+            "percent": 99.99581534589713
+          },
+          "per_segment_excluded_percent": [
+            99.99844136467792,
+            100.0,
+            99.99998347949092,
+            99.99565993610663
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "9981/100",
+          "raw_minus_gaussian_percentage_points_exact": "5443044324350618818456467/34093217932133520097139300"
+        },
+        "z2": {
+          "phase8_gaussian_percent": "9993/100",
+          "raw_minus_gaussian_percentage_points_exact": "2310675516069346406799751/34093217932133520097139300"
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "2499/25",
+          "raw_minus_gaussian_percentage_points_exact": "328183440221335200971393/8523304483033380024284825"
+        }
+      }
+    },
+    "DR1_desy5sn": {
+      "label": "DR1 \u00b7 DES Y5",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 908,
+              "weight": "0.00036422642",
+              "w0": "-0.86683087",
+              "wa": "-0.18006096",
+              "w_z2_exact": "-98687151/100000000",
+              "w_limit_exact": "-104689183/100000000"
+            },
+            {
+              "source_data_row_1_based": 909,
+              "weight": "0.000017698261",
+              "w0": "-0.86683087",
+              "wa": "-0.18006096",
+              "w_z2_exact": "-98687151/100000000",
+              "w_limit_exact": "-104689183/100000000"
+            },
+            {
+              "source_data_row_1_based": 910,
+              "weight": "0.000008306128",
+              "w0": "-0.86694089",
+              "wa": "-0.16036004",
+              "w_z2_exact": "-11686171/12000000",
+              "w_limit_exact": "-102730093/100000000"
+            },
+            {
+              "source_data_row_1_based": 4804,
+              "weight": "0.0045764485",
+              "w0": "-0.91019349",
+              "wa": "-0.091372286",
+              "w_z2_exact": "-1456662521/1500000000",
+              "w_limit_exact": "-62597861/62500000"
+            },
+            {
+              "source_data_row_1_based": 4805,
+              "weight": "0.0099998542",
+              "w0": "-0.91019349",
+              "wa": "-0.091372286",
+              "w_z2_exact": "-1456662521/1500000000",
+              "w_limit_exact": "-62597861/62500000"
+            },
+            {
+              "source_data_row_1_based": 4806,
+              "weight": "0.000062992934",
+              "w0": "-0.91600542",
+              "wa": "-0.10869436",
+              "w_z2_exact": "-148270249/150000000",
+              "w_limit_exact": "-51234989/50000000"
+            },
+            {
+              "source_data_row_1_based": 5650,
+              "weight": "0.31707824",
+              "w0": "-0.87556838",
+              "wa": "-0.17265715",
+              "w_z2_exact": "-37150243/37500000",
+              "w_limit_exact": "-104822553/100000000"
+            },
+            {
+              "source_data_row_1_based": 7472,
+              "weight": "0.07237894",
+              "w0": "-0.96566403",
+              "wa": "0.019847715",
+              "w_z2_exact": "-47621611/50000000",
+              "w_limit_exact": "-189163263/200000000"
+            },
+            {
+              "source_data_row_1_based": 7473,
+              "weight": "0.41249059",
+              "w0": "-0.91409571",
+              "wa": "-0.11562135",
+              "w_z2_exact": "-99117661/100000000",
+              "w_limit_exact": "-51485853/50000000"
+            },
+            {
+              "source_data_row_1_based": 11503,
+              "weight": "0.0085542526",
+              "w0": "-0.8640412",
+              "wa": "-0.2012878",
+              "w_z2_exact": "-1871687/1875000",
+              "w_limit_exact": "-1065329/1000000"
+            }
+          ],
+          "source_rows": 14373,
+          "burn_rows": 0,
+          "used_rows": 14373,
+          "weight": "9174.182626697436894",
+          "survivor_rows": {
+            "z1": 25,
+            "z2": 10,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "5.967804561723",
+            "z2": "0.825531549043",
+            "all_z": "0.07237894"
+          },
+          "strict_crossing_weights": {
+            "z1": "9168.214822135713894",
+            "z2": "9173.357095148393894",
+            "all_z": "9174.110247757436894"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "86983df708d3c3ddcc10df937b83ef9f2ade8bf756e8ba533aec065ebf65d2ee",
+          "bytes": 17306296
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 14464,
+          "burn_rows": 0,
+          "used_rows": 14464,
+          "weight": "9234.75235577470722",
+          "survivor_rows": {
+            "z1": 8,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "0.83916496215",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "9233.91319081255722",
+            "z2": "9234.75235577470722",
+            "all_z": "9234.75235577470722"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "f7ec422dcfcad0231e0d8b1237756876a78ff47c1e1992de628c4775591fbf4d",
+          "bytes": 17415860
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 1009,
+              "weight": "0.0015022699",
+              "w0": "-0.96020553",
+              "wa": "-0.032352187",
+              "w_z2_exact": "-736330241/750000000",
+              "w_limit_exact": "-992557717/1000000000"
+            },
+            {
+              "source_data_row_1_based": 2324,
+              "weight": "0.0000035844449",
+              "w0": "-0.90630564",
+              "wa": "-0.12621696",
+              "w_z2_exact": "-24761257/25000000",
+              "w_limit_exact": "-5162613/5000000"
+            },
+            {
+              "source_data_row_1_based": 4822,
+              "weight": "0.0013941562",
+              "w0": "-0.83881824",
+              "wa": "-0.24155969",
+              "w_z2_exact": "-29995741/30000000",
+              "w_limit_exact": "-108037793/100000000"
+            },
+            {
+              "source_data_row_1_based": 4823,
+              "weight": "0.002697583",
+              "w0": "-0.83801093",
+              "wa": "-0.23916308",
+              "w_z2_exact": "-59847179/60000000",
+              "w_limit_exact": "-107717401/100000000"
+            },
+            {
+              "source_data_row_1_based": 4824,
+              "weight": "0.013753255",
+              "w0": "-0.83801093",
+              "wa": "-0.23916308",
+              "w_z2_exact": "-59847179/60000000",
+              "w_limit_exact": "-107717401/100000000"
+            },
+            {
+              "source_data_row_1_based": 4825,
+              "weight": "0.0047706762",
+              "w0": "-0.83801093",
+              "wa": "-0.23916308",
+              "w_z2_exact": "-59847179/60000000",
+              "w_limit_exact": "-107717401/100000000"
+            },
+            {
+              "source_data_row_1_based": 6513,
+              "weight": "0.87305583",
+              "w0": "-0.90510124",
+              "wa": "-0.13080914",
+              "w_z2_exact": "-1488461/1500000",
+              "w_limit_exact": "-51795519/50000000"
+            },
+            {
+              "source_data_row_1_based": 6514,
+              "weight": "0.84484341",
+              "w0": "-0.90510124",
+              "wa": "-0.13080914",
+              "w_z2_exact": "-1488461/1500000",
+              "w_limit_exact": "-51795519/50000000"
+            },
+            {
+              "source_data_row_1_based": 6515,
+              "weight": "0.87436415",
+              "w0": "-0.9010486",
+              "wa": "-0.13805027",
+              "w_z2_exact": "-148962317/150000000",
+              "w_limit_exact": "-103909887/100000000"
+            }
+          ],
+          "source_rows": 14465,
+          "burn_rows": 0,
+          "used_rows": 14465,
+          "weight": "9338.50178273147952",
+          "survivor_rows": {
+            "z1": 21,
+            "z2": 9,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "6.23589762320072",
+            "z2": "2.6163849147449",
+            "all_z": "0.0015022699"
+          },
+          "strict_crossing_weights": {
+            "z1": "9332.2658851082788",
+            "z2": "9335.88539781673462",
+            "all_z": "9338.50028046157952"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "829c9e3eb6ada2691c374e1e459aa4f4cb783bf18e97257fba453adc5da8cb89",
+          "bytes": 17417064
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 6410,
+              "weight": "0.0050031833",
+              "w0": "-0.94299138",
+              "wa": "-0.030214635",
+              "w_z2_exact": "-96313447/100000000",
+              "w_limit_exact": "-194641203/200000000"
+            },
+            {
+              "source_data_row_1_based": 6689,
+              "weight": "1.8476014",
+              "w0": "-0.9222367",
+              "wa": "-0.11334615",
+              "w_z2_exact": "-1247251/1250000",
+              "w_limit_exact": "-20711657/20000000"
+            },
+            {
+              "source_data_row_1_based": 7219,
+              "weight": "0.0012814232",
+              "w0": "-0.90597019",
+              "wa": "-0.033720702",
+              "w_z2_exact": "-464225329/500000000",
+              "w_limit_exact": "-234922723/250000000"
+            },
+            {
+              "source_data_row_1_based": 7220,
+              "weight": "0.0026707689",
+              "w0": "-0.90561179",
+              "wa": "-0.025140662",
+              "w_z2_exact": "-1383558347/1500000000",
+              "w_limit_exact": "-232688113/250000000"
+            },
+            {
+              "source_data_row_1_based": 7221,
+              "weight": "0.0021810665",
+              "w0": "-0.90561179",
+              "wa": "-0.025140662",
+              "w_z2_exact": "-1383558347/1500000000",
+              "w_limit_exact": "-232688113/250000000"
+            },
+            {
+              "source_data_row_1_based": 7222,
+              "weight": "0.0053846445",
+              "w0": "-0.89591314",
+              "wa": "-0.064978283",
+              "w_z2_exact": "-1408847993/1500000000",
+              "w_limit_exact": "-960891423/1000000000"
+            },
+            {
+              "source_data_row_1_based": 7223,
+              "weight": "0.0018907032",
+              "w0": "-0.83810107",
+              "wa": "-0.19754996",
+              "w_z2_exact": "-290940313/300000000",
+              "w_limit_exact": "-103565103/100000000"
+            }
+          ],
+          "source_rows": 14458,
+          "burn_rows": 0,
+          "used_rows": 14458,
+          "weight": "9196.861353270686303",
+          "survivor_rows": {
+            "z1": 28,
+            "z2": 7,
+            "all_z": 5
+          },
+          "survivor_weights": {
+            "z1": "5.092363009296",
+            "z2": "1.8660131896",
+            "all_z": "0.0165210864"
+          },
+          "strict_crossing_weights": {
+            "z1": "9190.654915651390303",
+            "z2": "9193.881265471086303",
+            "all_z": "9195.730757574286303"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "0a3a7e1240035233483ca421d2d57f2b99d51c7bbac5a035a09826a7d279f35b",
+          "bytes": 17408636
+        }
+      ],
+      "auxiliary": {
+        "chain.post.importance.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.updated.yaml",
+          "sha256": "4989cbabafdb046bede0112245961f8b7ac410e8ffc26a173b71ca432dd5247e"
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.7273835195318495,
+        -1.0468427260167743
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 57760,
+          "kept_rows": 82,
+          "excluded_rows": 57678,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "453380753909243/25000000000000",
+          "excluded_weight": "36926162888317940217/1000000000000000",
+          "excluded": {
+            "fraction": "36926162888317940217/36944298118474309937",
+            "percent_exact": "3692616288831794021700/36944298118474309937",
+            "percent": 99.95091196455212
+          },
+          "strict_crossing": {
+            "fraction": "36925048813707940217/36944298118474309937",
+            "percent_exact": "3692504881370794021700/36944298118474309937",
+            "percent": 99.94789641231066
+          },
+          "per_segment_excluded_percent": [
+            99.93495001348288,
+            99.9909129673453,
+            99.93322378933705,
+            99.94462933805688
+          ]
+        },
+        "z2": {
+          "used_rows": 57760,
+          "kept_rows": 26,
+          "excluded_rows": 57734,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "53079296533879/10000000000000",
+          "excluded_weight": "36938990188820922037/1000000000000000",
+          "excluded": {
+            "fraction": "3358090017165538367/3358572556224937267",
+            "percent_exact": "335809001716553836700/3358572556224937267",
+            "percent": 99.98563261470994
+          },
+          "strict_crossing": {
+            "fraction": "3357988737655538367/3358572556224937267",
+            "percent_exact": "335798873765553836700/3358572556224937267",
+            "percent": 99.98261706246849
+          },
+          "per_segment_excluded_percent": [
+            99.99100157929448,
+            100.0,
+            99.97198281934708,
+            99.97971032596968
+          ]
+        },
+        "all_z": {
+          "used_rows": 57760,
+          "kept_rows": 7,
+          "excluded_rows": 57753,
+          "total_weight": "36944298118474309937/1000000000000000",
+          "kept_weight": "904022963/10000000000",
+          "excluded_weight": "36944207716178009937/1000000000000000",
+          "excluded": {
+            "fraction": "36944207716178009937/36944298118474309937",
+            "percent_exact": "3694420771617800993700/36944298118474309937",
+            "percent": 99.99975530108595
+          },
+          "strict_crossing": {
+            "fraction": "36943093641568009937/36944298118474309937",
+            "percent_exact": "3694309364156800993700/36944298118474309937",
+            "percent": 99.99673974884449
+          },
+          "per_segment_excluded_percent": [
+            99.99921105843491,
+            100.0,
+            99.99998391315935,
+            99.999820361689
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "2494/25",
+          "raw_minus_gaussian_percentage_points_exact": "176327713319921559622/923607452961857748425"
+        },
+        "z2": {
+          "phase8_gaussian_percent": "2498/25",
+          "raw_minus_gaussian_percentage_points_exact": "5510797463952624534/83964313905623431675"
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "2499/25",
+          "raw_minus_gaussian_percentage_points_exact": "36718292377724309937/923607452961857748425"
+        }
+      }
+    },
+    "DR1_noSN": {
+      "label": "DR1 \u00b7 CMB without supernovae",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 5899,
+              "weight": "0.00036626667",
+              "w0": "-0.92156785",
+              "wa": "-0.096660965",
+              "w_z2_exact": "-73950637/75000000",
+              "w_limit_exact": "-203645763/200000000"
+            },
+            {
+              "source_data_row_1_based": 7677,
+              "weight": "0.85478292",
+              "w0": "-0.85586924",
+              "wa": "-0.20349352",
+              "w_z2_exact": "-74364869/75000000",
+              "w_limit_exact": "-26484069/25000000"
+            },
+            {
+              "source_data_row_1_based": 7678,
+              "weight": "0.8402799",
+              "w0": "-0.85586924",
+              "wa": "-0.20349352",
+              "w_z2_exact": "-74364869/75000000",
+              "w_limit_exact": "-26484069/25000000"
+            },
+            {
+              "source_data_row_1_based": 13505,
+              "weight": "0.0014989547",
+              "w0": "-0.92645533",
+              "wa": "-0.08491109",
+              "w_z2_exact": "-294918817/300000000",
+              "w_limit_exact": "-50568321/50000000"
+            },
+            {
+              "source_data_row_1_based": 13506,
+              "weight": "0.00076612859",
+              "w0": "-0.96454339",
+              "wa": "-0.036477441",
+              "w_z2_exact": "-247215421/250000000",
+              "w_limit_exact": "-1001020831/1000000000"
+            }
+          ],
+          "source_rows": 13516,
+          "burn_rows": 0,
+          "used_rows": 13516,
+          "weight": "8173.11996623932829",
+          "survivor_rows": {
+            "z1": 7,
+            "z2": 5,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "3.44779232996",
+            "z2": "1.69769416996",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "7948.36708977054629",
+            "z2": "7965.05276050414629",
+            "all_z": "7994.55219119120629"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.1.txt",
+          "sha256": "282dd80a3b10a446330f81584867c3d76cdc948646910b5ada1c63f0f01a763e",
+          "bytes": 15125523
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 5901,
+              "weight": "0.041891075",
+              "w0": "-0.99164972",
+              "wa": "-0.010624865",
+              "w_z2_exact": "-299619889/300000000",
+              "w_limit_exact": "-200454917/200000000"
+            },
+            {
+              "source_data_row_1_based": 8087,
+              "weight": "0.90559284",
+              "w0": "-0.90304215",
+              "wa": "-0.12842627",
+              "w_z2_exact": "-296597899/300000000",
+              "w_limit_exact": "-51573421/50000000"
+            },
+            {
+              "source_data_row_1_based": 8088,
+              "weight": "0.66689248",
+              "w0": "-0.90304215",
+              "wa": "-0.12842627",
+              "w_z2_exact": "-296597899/300000000",
+              "w_limit_exact": "-51573421/50000000"
+            },
+            {
+              "source_data_row_1_based": 8428,
+              "weight": "0.081659051",
+              "w0": "-0.93022707",
+              "wa": "-0.058925345",
+              "w_z2_exact": "-29085319/30000000",
+              "w_limit_exact": "-197830483/200000000"
+            }
+          ],
+          "source_rows": 13499,
+          "burn_rows": 0,
+          "used_rows": 13499,
+          "weight": "8616.5372657420692",
+          "survivor_rows": {
+            "z1": 10,
+            "z2": 4,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "4.711638490",
+            "z2": "1.696035446",
+            "all_z": "0.081659051"
+          },
+          "strict_crossing_weights": {
+            "z1": "8343.0741150410492",
+            "z2": "8361.5495388916492",
+            "all_z": "8388.7512883833492"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.2.txt",
+          "sha256": "2b3382b36a8c175decf1a5a4bfbf28a1934607411525ae954972fdf2b205c50e",
+          "bytes": 15106500
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 2114,
+              "weight": "0.01070872",
+              "w0": "-0.92820268",
+              "wa": "-0.0727628",
+              "w_z2_exact": "-73253341/75000000",
+              "w_limit_exact": "-25024137/25000000"
+            },
+            {
+              "source_data_row_1_based": 2116,
+              "weight": "0.087953432",
+              "w0": "-0.97081951",
+              "wa": "0.076259282",
+              "w_z2_exact": "-1379969983/1500000000",
+              "w_limit_exact": "-223640057/250000000"
+            },
+            {
+              "source_data_row_1_based": 2117,
+              "weight": "0.83080314",
+              "w0": "-0.94568127",
+              "wa": "0.045005404",
+              "w_z2_exact": "-1373516501/1500000000",
+              "w_limit_exact": "-450337933/500000000"
+            },
+            {
+              "source_data_row_1_based": 8483,
+              "weight": "0.28690383",
+              "w0": "-0.97817245",
+              "wa": "0.018535534",
+              "w_z2_exact": "-1448723141/1500000000",
+              "w_limit_exact": "-239909229/250000000"
+            },
+            {
+              "source_data_row_1_based": 8484,
+              "weight": "0.29184716",
+              "w0": "-0.98904927",
+              "wa": "0.038762151",
+              "w_z2_exact": "-240801959/250000000",
+              "w_limit_exact": "-950287119/1000000000"
+            },
+            {
+              "source_data_row_1_based": 8485,
+              "weight": "0.2399037",
+              "w0": "-0.98904927",
+              "wa": "0.038762151",
+              "w_z2_exact": "-240801959/250000000",
+              "w_limit_exact": "-950287119/1000000000"
+            },
+            {
+              "source_data_row_1_based": 10759,
+              "weight": "0.07506728",
+              "w0": "-0.95904865",
+              "wa": "-0.02997074",
+              "w_z2_exact": "-293708743/300000000",
+              "w_limit_exact": "-98901939/100000000"
+            }
+          ],
+          "source_rows": 13658,
+          "burn_rows": 0,
+          "used_rows": 13658,
+          "weight": "8605.1893356008246615",
+          "survivor_rows": {
+            "z1": 14,
+            "z2": 7,
+            "all_z": 6
+          },
+          "survivor_weights": {
+            "z1": "4.542162299",
+            "z2": "1.823187262",
+            "all_z": "1.812478542"
+          },
+          "strict_crossing_weights": {
+            "z1": "8284.8127040868246615",
+            "z2": "8318.3963250138246615",
+            "all_z": "8350.7141422968246615"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.3.txt",
+          "sha256": "425a61019f3395879455288d33c4ad3693d3a8f9b63c8c55b5641c97c48f525d",
+          "bytes": 15284421
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 190,
+              "weight": "0.0027197754",
+              "w0": "-0.99245879",
+              "wa": "-0.010511557",
+              "w_z2_exact": "-749599871/750000000",
+              "w_limit_exact": "-1002970347/1000000000"
+            },
+            {
+              "source_data_row_1_based": 10415,
+              "weight": "1.0584319",
+              "w0": "-0.98677765",
+              "wa": "-0.0038556815",
+              "w_z2_exact": "-2968044313/3000000000",
+              "w_limit_exact": "-1981266663/2000000000"
+            }
+          ],
+          "source_rows": 13583,
+          "burn_rows": 0,
+          "used_rows": 13583,
+          "weight": "8421.08075932327554",
+          "survivor_rows": {
+            "z1": 11,
+            "z2": 2,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "3.6254307355",
+            "z2": "1.0611516754",
+            "all_z": "1.0584319"
+          },
+          "strict_crossing_weights": {
+            "z1": "8160.86948292477554",
+            "z2": "8175.47514758467554",
+            "all_z": "8205.15890074707554"
+          },
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.4.txt",
+          "sha256": "f3c23db17350b19f90a5cdceec8252be640809e35594839eb0dd4761b2f78abb",
+          "bytes": 15200496
+        }
+      ],
+      "auxiliary": {
+        "chain.post.importance.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/bao-cosmo-params/v1.0/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck2018-highl-plik-TTTEEE_add_planck-act-dr6-lensing/chain.post.importance.updated.yaml",
+          "sha256": "655e8fbdad33cb4c6bdc8dce94707c229714dab646be26f90e234d757bb1bd4d"
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.445811161235479,
+        -1.793943779505977
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 54256,
+          "kept_rows": 42,
+          "excluded_rows": 54214,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "816351192723/50000000000",
+          "excluded_weight": "67599200606102075383/2000000000000000",
+          "excluded": {
+            "fraction": "6145381873282006853/6148350423073726853",
+            "percent_exact": "614538187328200685300/6148350423073726853",
+            "percent": 99.95171794729559
+          },
+          "strict_crossing": {
+            "fraction": "5952204253058762853/6148350423073726853",
+            "percent_exact": "595220425305876285300/6148350423073726853",
+            "percent": 96.809775687494
+          },
+          "per_segment_excluded_percent": [
+            99.9578154689494,
+            99.94531865476016,
+            99.94721600976042,
+            99.95694815381641
+          ]
+        },
+        "z2": {
+          "used_rows": 54256,
+          "kept_rows": 18,
+          "excluded_rows": 54238,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "78475856917/12500000000",
+          "excluded_weight": "67619298516704275383/2000000000000000",
+          "excluded": {
+            "fraction": "67619298516704275383/67631854653810995383",
+            "percent_exact": "6761929851670427538300/67631854653810995383",
+            "percent": 99.98143458112898
+          },
+          "strict_crossing": {
+            "fraction": "65640947543988591383/67631854653810995383",
+            "percent_exact": "6564094754398859138300/67631854653810995383",
+            "percent": 97.0562582971984
+          },
+          "per_segment_excluded_percent": [
+            99.97922832190189,
+            99.98031650773747,
+            99.97881293262826,
+            99.98739886594456
+          ]
+        },
+        "all_z": {
+          "used_rows": 54256,
+          "kept_rows": 8,
+          "excluded_rows": 54248,
+          "total_weight": "67631854653810995383/2000000000000000",
+          "kept_weight": "2952569493/1000000000",
+          "excluded_weight": "67625949514824995383/2000000000000000",
+          "excluded": {
+            "fraction": "67625949514824995383/67631854653810995383",
+            "percent_exact": "6762594951482499538300/67631854653810995383",
+            "percent": 99.99126870168469
+          },
+          "strict_crossing": {
+            "fraction": "65878353045236911383/67631854653810995383",
+            "percent_exact": "6587835304523691138300/67631854653810995383",
+            "percent": 97.40728445560191
+          },
+          "per_segment_excluded_percent": [
+            100.0,
+            99.99905229852223,
+            99.97893737753681,
+            99.98743116316955
+          ]
+        }
+      },
+      "phase8_comparison": {}
+    },
+    "DR2_pantheonplus": {
+      "label": "DR2 \u00b7 Pantheon+",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 25208,
+          "burn_rows": 7562,
+          "used_rows": 17646,
+          "weight": "49592",
+          "survivor_rows": {
+            "z1": 67,
+            "z2": 27,
+            "all_z": 10
+          },
+          "survivor_weights": {
+            "z1": "192",
+            "z2": "74",
+            "all_z": "32"
+          },
+          "strict_crossing_weights": {
+            "z1": "49372",
+            "z2": "49490",
+            "all_z": "49532"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "db81d299d59051ae5e1e8f67952320e08a1644a4a1f8d19267705aee32798877",
+          "bytes": 24049386
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 25280,
+          "burn_rows": 7584,
+          "used_rows": 17696,
+          "weight": "50400",
+          "survivor_rows": {
+            "z1": 42,
+            "z2": 11,
+            "all_z": 5
+          },
+          "survivor_weights": {
+            "z1": "89",
+            "z2": "29",
+            "all_z": "15"
+          },
+          "strict_crossing_weights": {
+            "z1": "50227",
+            "z2": "50292",
+            "all_z": "50306"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "442390266f6a3bfe88e9c7cd8e29d1e7cff47fc8582f3a3af80a6b40b9f83939",
+          "bytes": 24118074
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 24847,
+          "burn_rows": 7454,
+          "used_rows": 17393,
+          "weight": "49033",
+          "survivor_rows": {
+            "z1": 66,
+            "z2": 29,
+            "all_z": 16
+          },
+          "survivor_weights": {
+            "z1": "165",
+            "z2": "81",
+            "all_z": "42"
+          },
+          "strict_crossing_weights": {
+            "z1": "48808",
+            "z2": "48892",
+            "all_z": "48932"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "1c92edf523df34784633f6852f7564f3d953203ae939d5d2e8cd4c3fd6f580ae",
+          "bytes": 23704992
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": null,
+          "source_rows": 25583,
+          "burn_rows": 7675,
+          "used_rows": 17908,
+          "weight": "50311",
+          "survivor_rows": {
+            "z1": 78,
+            "z2": 28,
+            "all_z": 17
+          },
+          "survivor_weights": {
+            "z1": "204",
+            "z2": "66",
+            "all_z": "40"
+          },
+          "strict_crossing_weights": {
+            "z1": "50079",
+            "z2": "50217",
+            "all_z": "50251"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "b17dc02689c3a30dd34a96d91ac35180006f17d10b82331396ef55ce999594af",
+          "bytes": 24407136
+        }
+      ],
+      "auxiliary": {
+        "chain.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+          "sha256": "ce490ac81bd61fa3ca65738666dde4a1f3d07c64983fdc0d2646cdab1a9a14b9"
+        },
+        "chain.margestats": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_pantheonplus_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+          "sha256": "03b712b18991c4b125851d3d924936fca03f6047ac4b68fb888067e9ef05f3c1",
+          "reported_centers": {
+            "w": -0.838,
+            "wa": -0.62
+          }
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.837966938371092,
+        -0.6165887187952945
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 70643,
+          "kept_rows": 253,
+          "excluded_rows": 70390,
+          "total_weight": "199336",
+          "kept_weight": "650",
+          "excluded_weight": "198686",
+          "excluded": {
+            "fraction": "99343/99668",
+            "percent_exact": "2483575/24917",
+            "percent": 99.67391740578721
+          },
+          "strict_crossing": {
+            "fraction": "99243/99668",
+            "percent_exact": "2481075/24917",
+            "percent": 99.57358429987559
+          },
+          "per_segment_excluded_percent": [
+            99.6128407807711,
+            99.8234126984127,
+            99.66349193400363,
+            99.59452207270776
+          ]
+        },
+        "z2": {
+          "used_rows": 70643,
+          "kept_rows": 95,
+          "excluded_rows": 70548,
+          "total_weight": "199336",
+          "kept_weight": "250",
+          "excluded_weight": "199086",
+          "excluded": {
+            "fraction": "99543/99668",
+            "percent_exact": "2488575/24917",
+            "percent": 99.87458361761047
+          },
+          "strict_crossing": {
+            "fraction": "198891/199336",
+            "percent_exact": "4972275/49834",
+            "percent": 99.77675883934663
+          },
+          "per_segment_excluded_percent": [
+            99.85078238425552,
+            99.94246031746032,
+            99.83480513123814,
+            99.86881596469956
+          ]
+        },
+        "all_z": {
+          "used_rows": 70643,
+          "kept_rows": 48,
+          "excluded_rows": 70595,
+          "total_weight": "199336",
+          "kept_weight": "129",
+          "excluded_weight": "199207",
+          "excluded": {
+            "fraction": "199207/199336",
+            "percent_exact": "4980175/49834",
+            "percent": 99.93528514668701
+          },
+          "strict_crossing": {
+            "fraction": "199021/199336",
+            "percent_exact": "4975525/49834",
+            "percent": 99.84197535818919
+          },
+          "per_segment_excluded_percent": [
+            99.93547346346185,
+            99.9702380952381,
+            99.91434340138274,
+            99.92049452406035
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "4973/50",
+          "raw_minus_gaussian_percentage_points_exact": "266509/1245850",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-8125/24917"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-8125/24917"
+          }
+        },
+        "z2": {
+          "phase8_gaussian_percent": "2494/25",
+          "raw_minus_gaussian_percentage_points_exact": "71377/622925",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-3125/24917"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-3125/24917"
+          }
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "9987/100",
+          "raw_minus_gaussian_percentage_points_exact": "162671/2491700",
+          "contour_68": {
+            "phase8_grid_percent": null,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-3225/49834"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-3225/49834"
+          }
+        }
+      }
+    },
+    "DR2_union3": {
+      "label": "DR2 \u00b7 Union3",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 17838,
+              "weight": "3",
+              "w0": "-0.86258634",
+              "wa": "-0.17632254",
+              "w_z2_exact": "-9801347/10000000",
+              "w_limit_exact": "-12986361/12500000"
+            },
+            {
+              "source_data_row_1_based": 17839,
+              "weight": "1",
+              "w0": "-0.84479588",
+              "wa": "-0.19652836",
+              "w_z2_exact": "-73186109/75000000",
+              "w_limit_exact": "-13016553/12500000"
+            }
+          ],
+          "source_rows": 27142,
+          "burn_rows": 8143,
+          "used_rows": 18999,
+          "weight": "53580",
+          "survivor_rows": {
+            "z1": 7,
+            "z2": 2,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "13",
+            "z2": "4",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "53559",
+            "z2": "53568",
+            "all_z": "53572"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "f95d091203f615e1654ea9f4fea332db08fa66c59a5fe188b4915e67e1d73b11",
+          "bytes": 25731564
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 16338,
+              "weight": "1",
+              "w0": "-0.97752009",
+              "wa": "0.07534535",
+              "w_z2_exact": "-278186957/300000000",
+              "w_limit_exact": "-45108737/50000000"
+            },
+            {
+              "source_data_row_1_based": 17247,
+              "weight": "3",
+              "w0": "-0.98445133",
+              "wa": "-0.0097400999",
+              "w_z2_exact": "-14864170949/15000000000",
+              "w_limit_exact": "-9941914299/10000000000"
+            },
+            {
+              "source_data_row_1_based": 26838,
+              "weight": "3",
+              "w0": "-0.92176778",
+              "wa": "-0.067464735",
+              "w_z2_exact": "-96674427/100000000",
+              "w_limit_exact": "-197846503/200000000"
+            }
+          ],
+          "source_rows": 27576,
+          "burn_rows": 8273,
+          "used_rows": 19303,
+          "weight": "54162",
+          "survivor_rows": {
+            "z1": 16,
+            "z2": 3,
+            "all_z": 3
+          },
+          "survivor_weights": {
+            "z1": "30",
+            "z2": "7",
+            "all_z": "7"
+          },
+          "strict_crossing_weights": {
+            "z1": "54131",
+            "z2": "54154",
+            "all_z": "54154"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "23aac58326257d207b8ee3699d21ed908e46238e42041d8c2ccf12fd85c8b839",
+          "bytes": 26142996
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 20938,
+              "weight": "4",
+              "w0": "-0.90844143",
+              "wa": "-0.096482174",
+              "w_z2_exact": "-1459144319/1500000000",
+              "w_limit_exact": "-251230901/250000000"
+            }
+          ],
+          "source_rows": 26560,
+          "burn_rows": 7968,
+          "used_rows": 18592,
+          "weight": "52691",
+          "survivor_rows": {
+            "z1": 3,
+            "z2": 1,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "8",
+            "z2": "4",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "52683",
+            "z2": "52687",
+            "all_z": "52691"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "9e0998c5685e7552b94fd45e985dd137604f34692bebbc6fb922a1588669ab6a",
+          "bytes": 25179828
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 27446,
+          "burn_rows": 8234,
+          "used_rows": 19212,
+          "weight": "53709",
+          "survivor_rows": {
+            "z1": 10,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "30",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "53672",
+            "z2": "53702",
+            "all_z": "53702"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "7710ababc2ab0c7fb5f3f67c8b790409703bce18707a2f99a1cd3fea531b4c20",
+          "bytes": 26019756
+        }
+      ],
+      "auxiliary": {
+        "chain.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+          "sha256": "2fc4c5ccca64f718992409b28e54f367603056073b9ca3d2781ed0e18a9ec3cd"
+        },
+        "chain.margestats": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_union3_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+          "sha256": "60f7a661abb62b4b3033c6ec70efec8b2a36e94ed4bbf2ce262c7e6af168b888",
+          "reported_centers": {
+            "w": -0.667,
+            "wa": -1.09
+          }
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.6668719432064238,
+        -1.085277660167238
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 76106,
+          "kept_rows": 36,
+          "excluded_rows": 76070,
+          "total_weight": "214142",
+          "kept_weight": "81",
+          "excluded_weight": "214061",
+          "excluded": {
+            "fraction": "214061/214142",
+            "percent_exact": "10703050/107071",
+            "percent": 99.96217463178638
+          },
+          "strict_crossing": {
+            "fraction": "214045/214142",
+            "percent_exact": "10702250/107071",
+            "percent": 99.95470295411457
+          },
+          "per_segment_excluded_percent": [
+            99.97573721537887,
+            99.94461061260662,
+            99.98481714144731,
+            99.944143439647
+          ]
+        },
+        "z2": {
+          "used_rows": 76106,
+          "kept_rows": 6,
+          "excluded_rows": 76100,
+          "total_weight": "214142",
+          "kept_weight": "15",
+          "excluded_weight": "214127",
+          "excluded": {
+            "fraction": "214127/214142",
+            "percent_exact": "10706350/107071",
+            "percent": 99.99299530218266
+          },
+          "strict_crossing": {
+            "fraction": "214111/214142",
+            "percent_exact": "10705550/107071",
+            "percent": 99.98552362451083
+          },
+          "per_segment_excluded_percent": [
+            99.99253452780889,
+            99.98707580960821,
+            99.99240857072365,
+            100.0
+          ]
+        },
+        "all_z": {
+          "used_rows": 76106,
+          "kept_rows": 3,
+          "excluded_rows": 76103,
+          "total_weight": "214142",
+          "kept_weight": "7",
+          "excluded_weight": "214135",
+          "excluded": {
+            "fraction": "214135/214142",
+            "percent_exact": "10706750/107071",
+            "percent": 99.99673114101857
+          },
+          "strict_crossing": {
+            "fraction": "214119/214142",
+            "percent_exact": "10705950/107071",
+            "percent": 99.98925946334676
+          },
+          "per_segment_excluded_percent": [
+            100.0,
+            99.98707580960821,
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "9987/100",
+          "raw_minus_gaussian_percentage_points_exact": "986923/10707100",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-4050/107071"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-4050/107071"
+          }
+        },
+        "z2": {
+          "phase8_gaussian_percent": "9997/100",
+          "raw_minus_gaussian_percentage_points_exact": "246213/10707100",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-750/107071"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-750/107071"
+          }
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "9999/100",
+          "raw_minus_gaussian_percentage_points_exact": "72071/10707100",
+          "contour_68": {
+            "phase8_grid_percent": null,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-350/107071"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-350/107071"
+          }
+        }
+      }
+    },
+    "DR2_desy5sn": {
+      "label": "DR2 \u00b7 DES Y5",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 15249,
+          "burn_rows": 4575,
+          "used_rows": 10674,
+          "weight": "29364",
+          "survivor_rows": {
+            "z1": 5,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "11",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "29353",
+            "z2": "29364",
+            "all_z": "29364"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "8c783ebf283a205b7f569ce36a6694a32646ced5e28fd3b4683742733f6165e0",
+          "bytes": 14457000
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 11246,
+              "weight": "1",
+              "w0": "-0.94346961",
+              "wa": "-0.072161859",
+              "w_z2_exact": "-247894379/250000000",
+              "w_limit_exact": "-1015631469/1000000000"
+            }
+          ],
+          "source_rows": 15360,
+          "burn_rows": 4608,
+          "used_rows": 10752,
+          "weight": "29907",
+          "survivor_rows": {
+            "z1": 7,
+            "z2": 1,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "14",
+            "z2": "1",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "29893",
+            "z2": "29906",
+            "all_z": "29907"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "cd4f2ff3a66aa92aceecd47c8452520c2de09d887f231fc0df033cd68597a886",
+          "bytes": 14562228
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 15341,
+          "burn_rows": 4602,
+          "used_rows": 10739,
+          "weight": "29718",
+          "survivor_rows": {
+            "z1": 10,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "24",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "29694",
+            "z2": "29718",
+            "all_z": "29718"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "f7f8dbf28ff23d371e0b987b938d321adb920f1a09e97f746b3c0bb2d6247a01",
+          "bytes": 14544216
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 10732,
+              "weight": "7",
+              "w0": "-0.90346544",
+              "wa": "-0.14004906",
+              "w_z2_exact": "-24920787/25000000",
+              "w_limit_exact": "-2087029/2000000"
+            }
+          ],
+          "source_rows": 15218,
+          "burn_rows": 4565,
+          "used_rows": 10653,
+          "weight": "29806",
+          "survivor_rows": {
+            "z1": 7,
+            "z2": 1,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "19",
+            "z2": "7",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "29787",
+            "z2": "29799",
+            "all_z": "29806"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "4a3607867d34890832f431c4d61947e5572a72ff1a407141f4b8cb8d3d7ec769",
+          "bytes": 14427612
+        }
+      ],
+      "auxiliary": {
+        "chain.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+          "sha256": "b6af043a9557c66ac94a984f322984d7720e6e0707702435ecc471d6ca28fef8"
+        },
+        "chain.margestats": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_desy5sn_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+          "sha256": "3fc6e841b7fd9cb21bac340636f1ba23bb96c75fa8b3b292fa5fbb4426bc8d8a",
+          "reported_centers": {
+            "w": -0.752,
+            "wa": -0.86
+          }
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.7520678628104718,
+        -0.8611056221112758
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 42818,
+          "kept_rows": 29,
+          "excluded_rows": 42789,
+          "total_weight": "118795",
+          "kept_weight": "68",
+          "excluded_weight": "118727",
+          "excluded": {
+            "fraction": "118727/118795",
+            "percent_exact": "2374540/23759",
+            "percent": 99.94275853360831
+          },
+          "strict_crossing": {
+            "fraction": "118727/118795",
+            "percent_exact": "2374540/23759",
+            "percent": 99.94275853360831
+          },
+          "per_segment_excluded_percent": [
+            99.96253916360169,
+            99.95318821680543,
+            99.91924086412276,
+            99.93625444541368
+          ]
+        },
+        "z2": {
+          "used_rows": 42818,
+          "kept_rows": 2,
+          "excluded_rows": 42816,
+          "total_weight": "118795",
+          "kept_weight": "8",
+          "excluded_weight": "118787",
+          "excluded": {
+            "fraction": "118787/118795",
+            "percent_exact": "2375740/23759",
+            "percent": 99.99326570983628
+          },
+          "strict_crossing": {
+            "fraction": "118787/118795",
+            "percent_exact": "2375740/23759",
+            "percent": 99.99326570983628
+          },
+          "per_segment_excluded_percent": [
+            100.0,
+            99.99665630120039,
+            100.0,
+            99.97651479567872
+          ]
+        },
+        "all_z": {
+          "used_rows": 42818,
+          "kept_rows": 0,
+          "excluded_rows": 42818,
+          "total_weight": "118795",
+          "kept_weight": "0",
+          "excluded_weight": "118795",
+          "excluded": {
+            "fraction": "1",
+            "percent_exact": "100",
+            "percent": 100.0
+          },
+          "strict_crossing": {
+            "fraction": "1",
+            "percent_exact": "100",
+            "percent": 100.0
+          },
+          "per_segment_excluded_percent": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "4993/50",
+          "raw_minus_gaussian_percentage_points_exact": "98313/1187950",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-1360/23759"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-1360/23759"
+          }
+        },
+        "z2": {
+          "phase8_gaussian_percent": "9997/100",
+          "raw_minus_gaussian_percentage_points_exact": "55277/2375900",
+          "contour_68": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-160/23759"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "-160/23759"
+          }
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "9999/100",
+          "raw_minus_gaussian_percentage_points_exact": "1/100",
+          "contour_68": {
+            "phase8_grid_percent": null,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "0"
+          },
+          "contour_95": {
+            "phase8_grid_percent": 100.0,
+            "excluded_polygon_area": {
+              "fraction": "1",
+              "percent_exact": "100",
+              "percent": 100.0
+            },
+            "raw_minus_area_percentage_points_exact": "0"
+          }
+        }
+      }
+    },
+    "DR2_noSN": {
+      "label": "DR2 \u00b7 CMB without supernovae",
+      "segments": [
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 11234,
+              "weight": "2",
+              "w0": "-0.99238659",
+              "wa": "0.053085519",
+              "w_z2_exact": "-239249061/250000000",
+              "w_limit_exact": "-939301071/1000000000"
+            }
+          ],
+          "source_rows": 21120,
+          "burn_rows": 6336,
+          "used_rows": 14784,
+          "weight": "41548",
+          "survivor_rows": {
+            "z1": 5,
+            "z2": 1,
+            "all_z": 1
+          },
+          "survivor_weights": {
+            "z1": "20",
+            "z2": "2",
+            "all_z": "2"
+          },
+          "strict_crossing_weights": {
+            "z1": "41461",
+            "z2": "41482",
+            "all_z": "41483"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.1.txt",
+          "sha256": "c228de7bbaec19ddb22eec25c3dd7c40ef218976c020a7b55dd1c78dc3a638c5",
+          "bytes": 19346836
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 21536,
+          "burn_rows": 6461,
+          "used_rows": 15075,
+          "weight": "42079",
+          "survivor_rows": {
+            "z1": 1,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "5",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "41978",
+            "z2": "41989",
+            "all_z": "42014"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.2.txt",
+          "sha256": "01bb30f43b3207d8575cc16354159fceff2ad4deffacc87964b0aef7f8e8ee44",
+          "bytes": 19727892
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [],
+          "source_rows": 21841,
+          "burn_rows": 6552,
+          "used_rows": 15289,
+          "weight": "42759",
+          "survivor_rows": {
+            "z1": 0,
+            "z2": 0,
+            "all_z": 0
+          },
+          "survivor_weights": {
+            "z1": "0",
+            "z2": "0",
+            "all_z": "0"
+          },
+          "strict_crossing_weights": {
+            "z1": "42697",
+            "z2": "42710",
+            "all_z": "42713"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.3.txt",
+          "sha256": "db12623c8c69c03ad219b28bbc517416fc941cbb1e717054344f30b4e43a4adc",
+          "bytes": 20007272
+        },
+        {
+          "z2_witness_rows_if_at_most_ten": [
+            {
+              "source_data_row_1_based": 12839,
+              "weight": "2",
+              "w0": "-0.98359609",
+              "wa": "-0.012435251",
+              "w_z2_exact": "-743914693/750000000",
+              "w_limit_exact": "-996031341/1000000000"
+            },
+            {
+              "source_data_row_1_based": 12840,
+              "weight": "5",
+              "w0": "-0.98359609",
+              "wa": "-0.012435251",
+              "w_z2_exact": "-743914693/750000000",
+              "w_limit_exact": "-996031341/1000000000"
+            }
+          ],
+          "source_rows": 21271,
+          "burn_rows": 6381,
+          "used_rows": 14890,
+          "weight": "42461",
+          "survivor_rows": {
+            "z1": 3,
+            "z2": 2,
+            "all_z": 2
+          },
+          "survivor_weights": {
+            "z1": "8",
+            "z2": "7",
+            "all_z": "7"
+          },
+          "strict_crossing_weights": {
+            "z1": "42305",
+            "z2": "42308",
+            "all_z": "42321"
+          },
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.4.txt",
+          "sha256": "339312d9b7d3027147c38433fb4335cb9a12585776c4dfffc592c7c43af9a5ff",
+          "bytes": 19485152
+        }
+      ],
+      "auxiliary": {
+        "chain.updated.yaml": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.updated.yaml",
+          "sha256": "0a30a0d443ca674e471021a8399d262a3a5617bd310ca39614f18e67833c6497"
+        },
+        "chain.margestats": {
+          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/desi-bao-all_planck2018-lowl-TT-clik_planck2018-lowl-EE-clik_planck-NPIPE-highl-CamSpec-TTTEEE_planck-act-dr6-lensing/chain.margestats",
+          "sha256": "eab0987b7931ad41f0fea51df9e3f7ab7c3ae1682bca05e8064a924be9151245",
+          "reported_centers": {
+            "w": -0.42,
+            "wa": -1.75
+          }
+        }
+      },
+      "weighted_mean_w0_wa": [
+        -0.41776254102336946,
+        -1.7514912976118988
+      ],
+      "cuts": {
+        "z1": {
+          "used_rows": 60038,
+          "kept_rows": 9,
+          "excluded_rows": 60029,
+          "total_weight": "168847",
+          "kept_weight": "33",
+          "excluded_weight": "168814",
+          "excluded": {
+            "fraction": "168814/168847",
+            "percent_exact": "16881400/168847",
+            "percent": 99.9804556788098
+          },
+          "strict_crossing": {
+            "fraction": "24063/24121",
+            "percent_exact": "2406300/24121",
+            "percent": 99.75954562414493
+          },
+          "per_segment_excluded_percent": [
+            99.95186290555502,
+            99.98811758834573,
+            100.0,
+            99.98115918136644
+          ]
+        },
+        "z2": {
+          "used_rows": 60038,
+          "kept_rows": 3,
+          "excluded_rows": 60035,
+          "total_weight": "168847",
+          "kept_weight": "9",
+          "excluded_weight": "168838",
+          "excluded": {
+            "fraction": "168838/168847",
+            "percent_exact": "16883800/168847",
+            "percent": 99.99466973058449
+          },
+          "strict_crossing": {
+            "fraction": "168489/168847",
+            "percent_exact": "16848900/168847",
+            "percent": 99.78797372769431
+          },
+          "per_segment_excluded_percent": [
+            99.99518629055551,
+            100.0,
+            100.0,
+            99.98351428369563
+          ]
+        },
+        "all_z": {
+          "used_rows": 60038,
+          "kept_rows": 3,
+          "excluded_rows": 60035,
+          "total_weight": "168847",
+          "kept_weight": "9",
+          "excluded_weight": "168838",
+          "excluded": {
+            "fraction": "168838/168847",
+            "percent_exact": "16883800/168847",
+            "percent": 99.99466973058449
+          },
+          "strict_crossing": {
+            "fraction": "168531/168847",
+            "percent_exact": "16853100/168847",
+            "percent": 99.8128483183
+          },
+          "per_segment_excluded_percent": [
+            99.99518629055551,
+            100.0,
+            100.0,
+            99.98351428369563
+          ]
+        }
+      },
+      "phase8_comparison": {
+        "z1": {
+          "phase8_gaussian_percent": "9973/100",
+          "raw_minus_gaussian_percentage_points_exact": "4228869/16884700"
+        },
+        "z2": {
+          "phase8_gaussian_percent": "9993/100",
+          "raw_minus_gaussian_percentage_points_exact": "1091929/16884700"
+        },
+        "all_z": {
+          "phase8_gaussian_percent": "2499/25",
+          "raw_minus_gaussian_percentage_points_exact": "146347/4221175"
+        }
+      }
+    }
+  },
+  "modified_gravity": {
+    "status": "No public joint cB,cM posterior file located for the Ishak et al. Fig. 10/11 fits.",
+    "chain_weighted_sign_percent": null,
+    "chain_weighted_wedge_percent": null,
+    "sign": "cB <= 0",
+    "late_wedge": "cB <= 0 and cB+2*cM >= 0",
+    "assumptions": "Shift-symmetric quartic Horndeski with G3X=0, positivity, exactly luminal tensor propagation, and alpha_i=c_i*Omega_DE with positive Omega_DE. Wedge further assumes the late-time gradient condition. Finite GW170817 errors alone do not establish exact luminality.",
+    "audit": {
+      "full_shape_manifest": {
+        "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/full-shape-cosmo-params/v1.0/dr1_vac_dr1_full-shape-cosmo-params_v1.0.sha256sum",
+        "sha256": "ddba7c506bfdddb3694932796736587a5409fc720c35d00d94c4132c4ced0485",
+        "entries": 1094
+      },
+      "cobaya_models_in_manifest": [
+        "base",
+        "base_mnu",
+        "base_mnu_w_wa",
+        "base_mu_sigma",
+        "base_nnu",
+        "base_nnu_w_wa",
+        "base_w_wa"
+      ],
+      "official_release": "https://data.desi.lbl.gov/doc/releases/dr1/vac/full-shape-cosmo-params/",
+      "paper_and_availability": "https://arxiv.org/abs/2411.12026",
+      "other_desi_mg_dataset": "https://doi.org/10.5281/zenodo.19828034",
+      "explanation": "The full-shape manifest's modified-gravity chains fit mu0,Sigma0. The 2026 Zenodo deposit fits scale-dependent f(R). Neither provides a unique inverse transformation to cB,cM. The Ishak arXiv source contains figures and manuscript inputs. DataCite and Zenodo searches found no author chain deposit for the requested joint fits."
+    },
+    "phase8_traced_polygon_geometry": {
+      "lcdm_cmbnl_95": {
+        "min_cB_exact": "703/2000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "lcdm_cmbnl_68": {
+        "min_cB_exact": "40553/50000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "lcdm_cmb_95": {
+        "min_cB_exact": "7683/100000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "lcdm_cmb_68": {
+        "min_cB_exact": "38361/100000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "w0wa_bao_cmbnl_95": {
+        "min_cB_exact": "9593/50000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "w0wa_bao_cmbnl_68": {
+        "min_cB_exact": "53153/100000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "w0wa_fsbao_cmbnl_95": {
+        "min_cB_exact": "1481/4000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      },
+      "w0wa_fsbao_cmbnl_68": {
+        "min_cB_exact": "16693/25000",
+        "excluded_by_sign_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        },
+        "excluded_by_late_wedge_area": {
+          "fraction": "1",
+          "percent_exact": "100",
+          "percent": 100.0
+        }
+      }
+    }
+  },
+  "gw250114": {
+    "archive_url": "https://zenodo.org/api/records/17018009/files/TGR_companion_S250114ax_results.tar.gz/content",
+    "archive_sha256": "18d740c816285451532892466d05de603568dc38169f18057bddf78d01eced36",
+    "member": "TGR_companion_S250114ax_results/gw250114_pseobnr/posterior_samples.h5",
+    "member_sha256": "b9971bcd7d72fdd4a176483990854ae917992ad15cd793d15840dc2fe824a627",
+    "attribution": "LIGO-Virgo-KAGRA, Zenodo 17018009; equal-weight pSEOBNRv5PHM posterior rows.",
+    "cut": "domega440 < 0.8 and dtau440 < 0.8, then 0.5 <= final_spin_non_evolved <= 0.8. domega220 is the fractional fundamental frequency deviation.",
+    "scope": "If the observed fundamental is either single fitted eigenfrequency, positive shifts fall outside the two parity-even quartic model for both labels. The one-frequency likelihood does not resolve a coherent parity doublet. The Lean conclusion assumes the published linear response.",
+    "source_rows": 40776,
+    "paper_rows": 17742,
+    "spin_rows": 17742,
+    "spin_minmax": [
+      0.6406246726003954,
+      0.7093158596574106
+    ],
+    "positive": 15779,
+    "negative": 1963,
+    "zero": 0,
+    "excluded": {
+      "fraction": "15779/17742",
+      "percent_exact": "788950/8871",
+      "percent": 88.93585841506031
+    },
+    "abs_delta_f_q90_before": 0.03342954910645644,
+    "abs_delta_f_q90_after": 0.01520154111447056
+  }
+}
