@@ -1,0 +1,335 @@
+\begin{thebibliography}{10}
+
+\bibitem{Dore2026_Paper1}
+Valentino Dore.
+\newblock {Machine-Verified Non-Perturbative Quantum Gravity Bounds from the
+  S-Matrix Bootstrap: Unconditional Spinning 4D Theorems, the Black-Hole Weak
+  Gravity Conjecture, Spinning Kerr Ringdowns, and DESI Cosmology}.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24944450}; Lean~4 library
+  at \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}, 2026.
+
+\bibitem{HorowitzKolanowskiSantos2022}
+Gary~T. Horowitz, Maciej Kolanowski, and Jorge~E. Santos.
+\newblock {Almost all extremal black holes in AdS are singular}.
+\newblock arXiv:2210.02473 [hep-th], 2022.
+
+\bibitem{HorowitzKolanowskiRemmenSantos2023}
+Gary~T. Horowitz, Maciej Kolanowski, Grant~N. Remmen, and Jorge~E. Santos.
+\newblock {Extremal Kerr black holes as amplifiers of new physics}.
+\newblock {\em Phys. Rev. Lett.}, 131:091402, 2023.
+\newblock arXiv:2303.07358 [hep-th].
+
+\bibitem{CanoDavid2024}
+Pablo~A. Cano and Marina David.
+\newblock {Teukolsky equation for near-extremal black holes beyond general
+  relativity: near-horizon analysis}.
+\newblock arXiv:2407.02017 [gr-qc], 2024.
+
+\bibitem{LVK2026_GWTC5_Zenodo}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-5.0: Tests of General Relativity --- \texttt{pSEOBNRv5PHM} Data
+  Release}.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.21454847}, 2026.
+
+\bibitem{Maenaut2024}
+Simon Maenaut, Gregorio Carullo, Pablo~A. Cano, Anna Liu, Vitor Cardoso, Thomas
+  Hertog, and Tjonnie G.~F. Li.
+\newblock {Ringdown Analysis of Rotating Black Holes in Effective Field Theory
+  Extensions of General Relativity}.
+\newblock arXiv:2411.17893 [gr-qc], 2024.
+
+\bibitem{BermanCaronHuot2026}
+Justin Berman, Simon Caron-Huot, Aditi~V. Chandra, Henriette Elvang, Aidan
+  Herderschee, Loki~L. Lin, and Roger Morales.
+\newblock {Gravitational Effective Theories with Maximal Supersymmetry and a
+  Peculiar Parity}.
+\newblock arXiv:2607.14230 [hep-th], 2026.
+
+\bibitem{CaronHuot2021}
+Simon Caron-Huot, Dalimil Maz{\'a}{\v{c}}, Leonardo Rastelli, and David
+  Simmons-Duffin.
+\newblock {Sharp Boundaries for the Swampland}.
+\newblock JHEP 07 (2021) 110; arXiv:2102.08951 [hep-th], 2021.
+
+\bibitem{Bern2021}
+Zvi Bern, Dimitrios Kosmopoulos, and Alexander Zhiboedov.
+\newblock {Gravitational Effective Field Theory Islands, Low-Spin Dominance,
+  and the Four-Graviton Amplitude}.
+\newblock {\em J. Phys. A}, 54:344002, 2021.
+\newblock arXiv:2103.12728 [hep-th].
+
+\bibitem{CaronHuot2022}
+Simon Caron-Huot, Yue-Zhou Li, Julio Parra-Martinez, and David Simmons-Duffin.
+\newblock {Causality constraints on corrections to Einstein gravity}.
+\newblock JHEP 05 (2023) 122; arXiv:2201.06602 [hep-th], 2022.
+
+\bibitem{Chiang2022}
+Li-Yuan Chiang, Yu-tin Huang, Wei Li, Laurentiu Rodina, and He-Chen Weng.
+\newblock {(Non)-projective bounds on gravitational EFT}.
+\newblock arXiv:2201.07177 [hep-th], 2022.
+
+\bibitem{HaringZhiboedov2022}
+Kelian H{\"a}ring and Alexander Zhiboedov.
+\newblock {Gravitational Regge bounds}.
+\newblock {\em SciPost Phys.}, 16:034, 2024.
+\newblock arXiv:2202.08280 [hep-th].
+
+\bibitem{HaringZhiboedov2024}
+Kelian H{\"a}ring and Alexander Zhiboedov.
+\newblock {The Stringy S-matrix Bootstrap: Maximal Spin and Superpolynomial
+  Softness}.
+\newblock arXiv:2311.13631 [hep-th], 2023.
+
+\bibitem{deRham2020}
+Claudia de~Rham, J{\'e}r{\'e}mie Francfort, and Jun Zhang.
+\newblock {Black Hole Gravitational Waves in the Effective Field Theory of
+  Gravity}.
+\newblock {\em Phys. Rev. D}, 102:024079, 2020.
+\newblock arXiv:2005.13923 [hep-th].
+
+\bibitem{deRhamTolleyZhang2022}
+Claudia de~Rham, Andrew~J. Tolley, and Jun Zhang.
+\newblock {Causality Constraints on Gravitational Effective Field Theories}.
+\newblock Phys. Rev. Lett. 128, 131102 (2022); arXiv:2112.05054 [gr-qc], 2022.
+
+\bibitem{CheungLiuRemmen2018}
+Clifford Cheung, Junyu Liu, and Grant~N. Remmen.
+\newblock {Proof of the Weak Gravity Conjecture from Black Hole Entropy}.
+\newblock {\em JHEP}, 10:004, 2018.
+\newblock arXiv:1801.08546 [hep-th].
+
+\bibitem{GoonPenco2019}
+Garrett Goon and Riccardo Penco.
+\newblock {A Universal Relation Between Corrections to Entropy and
+  Extremality}.
+\newblock {\em Phys. Rev. Lett.}, 124:101103, 2020.
+\newblock arXiv:1909.05254 [hep-th].
+
+\bibitem{BinningtonPoisson2009}
+Taylor Binnington and Eric Poisson.
+\newblock {Relativistic theory of tidal Love numbers}.
+\newblock {\em Phys. Rev. D}, 80:084018, 2009.
+\newblock arXiv:0906.1366 [gr-qc].
+
+\bibitem{DamourNagar2009}
+Thibault Damour and Alessandro Nagar.
+\newblock {Relativistic tidal properties of neutron stars}.
+\newblock {\em Phys. Rev. D}, 80:084035, 2009.
+\newblock arXiv:0906.0096 [gr-qc].
+
+\bibitem{KolSmolkin2012}
+Barak Kol and Michael Smolkin.
+\newblock {Black hole stereotyping: Induced gravito-static polarization}.
+\newblock {\em JHEP}, 02:010, 2012.
+\newblock arXiv:1110.3764 [hep-th].
+
+\bibitem{Hui2021}
+Lam Hui, Austin Joyce, Riccardo Penco, Luca Santoni, and Adam~R. Solomon.
+\newblock {Static response and Love numbers of Schwarzschild black holes}.
+\newblock {\em JCAP}, 04:052, 2021.
+\newblock arXiv:2010.00593 [hep-th].
+
+\bibitem{Charalambous2021a}
+Panagiotis Charalambous, Sergei Dubovsky, and Mikhail~M. Ivanov.
+\newblock {On the Vanishing of Love Numbers for Kerr Black Holes}.
+\newblock arXiv:2102.08917 [hep-th], 2021.
+
+\bibitem{Charalambous2021b}
+Panagiotis Charalambous, Sergei Dubovsky, and Mikhail~M. Ivanov.
+\newblock {Hidden Symmetry of Vanishing Love}.
+\newblock {\em Phys. Rev. Lett.}, 127:101101, 2021.
+\newblock arXiv:2103.01234 [hep-th].
+
+\bibitem{Cardoso2018}
+Vitor Cardoso, Masashi Kimura, Andrea Maselli, and Leonardo Senatore.
+\newblock {Black holes in an Effective Field Theory extension of GR}.
+\newblock {\em Phys. Rev. Lett.}, 121:251105, 2018.
+\newblock arXiv:1808.08962 [gr-qc].
+
+\bibitem{DeLuca2022}
+Valerio De~Luca, Justin Khoury, and Sam S.~C. Wong.
+\newblock {Implications of the Weak Gravity Conjecture for Tidal Love Numbers
+  of Black Holes}.
+\newblock {\em Phys. Rev. D}, 108:044066, 2023.
+\newblock arXiv:2211.14325 [hep-th].
+
+\bibitem{Cano2025}
+Pablo~A. Cano.
+\newblock {Love numbers beyond GR from the modified Teukolsky equation}.
+\newblock arXiv:2502.20185 [gr-qc], 2025.
+
+\bibitem{Thorne1974}
+Kip~S. Thorne.
+\newblock {Disk-Accretion onto a Black Hole. II. Evolution of the Hole}.
+\newblock {\em Astrophys. J.}, 191:507--520, 1974.
+
+\bibitem{McClintock2006}
+Jeffrey~E. McClintock, Rebecca Shafee, Ramesh Narayan, Ronald~A. Remillard,
+  Shane~W. Davis, and Li-Xin Li.
+\newblock {The Spin of the Near-Extreme Kerr Black Hole GRS 1915+105}.
+\newblock {\em Astrophys. J.}, 652:518--539, 2006.
+\newblock arXiv:astro-ph/0606076.
+
+\bibitem{Reid2014}
+M.~J. Reid, J.~E. McClintock, J.~F. Steiner, D.~Steeghs, R.~A. Remillard,
+  V.~Dhawan, and R.~Narayan.
+\newblock {A Parallax Distance to the Microquasar GRS 1915+105 and a Revised
+  Estimate of its Black Hole Mass}.
+\newblock Astrophys. J. 796, 2 (2014); arXiv:1409.2453 [astro-ph.HE], 2014.
+
+\bibitem{MillerJones2021}
+James C.~A. Miller-Jones, Arash Bahramian, Jerome~A. Orosz, Ilya Mandel, Lijun
+  Gou, Thomas~J. Maccarone, Coenraad~J. Neijssel, Xueshan Zhao, et~al.
+\newblock {Cygnus X-1 contains a 21-solar mass black hole -- implications for
+  massive star winds}.
+\newblock Science 371, 1046 (2021); arXiv:2102.09091 [astro-ph.HE], 2021.
+
+\bibitem{Zhao2021}
+Xueshan Zhao, Lijun Gou, Yanting Dong, Xueying Zheng, James~F. Steiner, James
+  C.~A. Miller-Jones, Arash Bahramian, Jerome~A. Orosz, et~al.
+\newblock {Re-estimating the Spin Parameter of the Black Hole in Cygnus X-1}.
+\newblock Astrophys. J. 908, 117 (2021); arXiv:2102.09093 [astro-ph.HE], 2021.
+
+\bibitem{Cano2021}
+Pablo~A. Cano, Kwinten Fransen, Thomas Hertog, and Simon Maenaut.
+\newblock {Gravitational ringing of rotating black holes in higher-derivative
+  gravity}.
+\newblock arXiv:2110.11378 [gr-qc], 2021.
+
+\bibitem{Cano2024_Kerr}
+Pablo~A. Cano, Lodovico Capuano, Nicola Franchini, Simon Maenaut, and
+  Sebastian~H. V{\"o}lkel.
+\newblock {Higher-derivative corrections to the Kerr quasinormal mode
+  spectrum}.
+\newblock arXiv:2409.04517 [gr-qc], 2024.
+
+\bibitem{LVK2021_GWTC3}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {Tests of General Relativity with GWTC-3}.
+\newblock {\em Phys. Rev. D}, 112:084080, 2025.
+\newblock arXiv:2112.06861 [gr-qc].
+
+\bibitem{LVK2025_GW250114}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {Black Hole Spectroscopy and Tests of General Relativity with
+  GW250114}.
+\newblock arXiv:2509.08099 [gr-qc], 2025.
+
+\bibitem{LVK2026_GWTC4_I}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-4.0: Tests of General Relativity. I. Overview and General
+  Tests}.
+\newblock arXiv:2603.19019 [gr-qc], 2026.
+
+\bibitem{LVK2026_GWTC4_III}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-4.0: Tests of General Relativity. III. Tests of the Remnants}.
+\newblock arXiv:2603.19021 [gr-qc], 2026.
+
+\bibitem{LVK2026_GWTC5_Intro}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-5.0: An Introduction to Version 5.0 of the Gravitational-Wave
+  Transient Catalog}.
+\newblock arXiv:2605.27223 [gr-qc], 2026.
+
+\bibitem{LVK2026_GWTC5_TGR}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-5.0: Tests of General Relativity}.
+\newblock arXiv:2607.19293 [gr-qc], 2026.
+
+\bibitem{Silva2022}
+Hector~O. Silva, Abhirup Ghosh, and Alessandra Buonanno.
+\newblock {Black-hole ringdown as a probe of higher-curvature gravity
+  theories}.
+\newblock {\em Phys. Rev. D}, 107:044030, 2023.
+\newblock arXiv:2205.05132 [gr-qc].
+
+\bibitem{AndresCarcasona2025}
+M.~Andr{\'e}s-Carcasona and G.~Caneva~Santoro.
+\newblock {No Love for black holes: tightest constraints on tidal Love numbers
+  of black holes from GW250114}.
+\newblock arXiv:2512.01918 [gr-qc], 2025.
+
+\bibitem{Weinberg1965}
+Steven Weinberg.
+\newblock {Infrared Photons and Gravitons}.
+\newblock {\em Phys. Rev.}, 140:B516--B524, 1965.
+
+\bibitem{GreenSchwarzBrink1982}
+Michael~B. Green, John~H. Schwarz, and Lars Brink.
+\newblock {$N=4$ Yang-Mills and $N=8$ Supergravity as Limits of String
+  Theories}.
+\newblock {\em Nucl. Phys. B}, 198:474--492, 1982.
+
+\bibitem{Bern1998}
+Z.~Bern, L.~Dixon, D.~C. Dunbar, M.~Perelstein, and J.~S. Rozowsky.
+\newblock {On the Relationship between Yang-Mills Theory and Gravity and its
+  Implication for Ultraviolet Divergences}.
+\newblock {\em Nucl. Phys. B}, 530:401--456, 1998.
+\newblock arXiv:hep-th/9802162.
+
+\bibitem{Douglas2026}
+Michael~R. Douglas, Sarah Hoback, Anna Mei, and Ron Nissim.
+\newblock {Formalization of QFT}.
+\newblock arXiv:2603.15770 [hep-th], 2026.
+
+\bibitem{BermanElvang2024}
+Justin Berman, Henriette Elvang, Nicholas Geiser, and Loki~L. Lin.
+\newblock {Bootstrapping Extremal Scalar Amplitudes With and Without
+  Supersymmetry}.
+\newblock arXiv:2412.13368 [hep-th], 2024.
+
+\bibitem{Ruckman2025}
+Matt Ruckman.
+\newblock {gravitational-positivity-bounds: Exact-Arithmetic Certified
+  Dispersive Functionals for Gravitational EFT}.
+\newblock \url{https://github.com/mruckman1/gravitational-positivity-bounds},
+  2025.
+
+\bibitem{Xu2026}
+Yongjun Xu.
+\newblock {A Dispersive Bootstrap for the Virasoro-Shapiro Amplitude}.
+\newblock arXiv:2606.19283 [hep-th], 2026.
+
+\bibitem{ArkaniHamedEberhardt2022}
+Nima Arkani-Hamed, Lorenz Eberhardt, Yu-tin Huang, and Sebastian Mizera.
+\newblock {On Unitarity of Tree-Level String Amplitudes}.
+\newblock arXiv:2201.11575 [hep-th], 2022.
+
+\bibitem{CheungRemmen2023}
+Clifford Cheung and Grant~N. Remmen.
+\newblock {Stringy Dynamics from an Amplitudes Bootstrap}.
+\newblock {\em Phys. Rev. D}, 108:026011, 2023.
+\newblock arXiv:2302.12263 [hep-th].
+
+\bibitem{ArkaniHamedCheung2023}
+Nima Arkani-Hamed, Clifford Cheung, Carolina Figueiredo, and Grant~N. Remmen.
+\newblock {Multiparticle Factorization and the Rigidity of String Theory}.
+\newblock {\em Phys. Rev. Lett.}, 132:091601, 2024.
+\newblock arXiv:2312.07652 [hep-th].
+
+\bibitem{CheungHillmanRemmen2024a}
+Clifford Cheung, Aaron Hillman, and Grant~N. Remmen.
+\newblock {Bootstrap Principle for the Spectrum and Scattering of Strings}.
+\newblock {\em Phys. Rev. Lett.}, 133:251601, 2024.
+\newblock arXiv:2406.02665 [hep-th].
+
+\bibitem{CheungHillmanRemmen2024b}
+Clifford Cheung, Aaron Hillman, and Grant~N. Remmen.
+\newblock {Uniqueness Criteria for the Virasoro-Shapiro Amplitude}.
+\newblock {\em Phys. Rev. D}, 111:086034, 2025.
+\newblock arXiv:2408.03362 [hep-th].
+
+\bibitem{GreenVanhove2006}
+Michael~B. Green and Pierre Vanhove.
+\newblock {Duality and higher derivative terms in M theory}.
+\newblock {\em JHEP}, 01:093, 2006.
+\newblock arXiv:hep-th/0510027.
+
+\bibitem{WangYin2015}
+Yifan Wang and Xi~Yin.
+\newblock {Supervertices and Non-renormalization Conditions in Maximal
+  Supergravity Theories}.
+\newblock arXiv:1505.05861 [hep-th], 2015.
+
+\end{thebibliography}

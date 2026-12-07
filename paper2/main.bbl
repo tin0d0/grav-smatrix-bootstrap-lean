@@ -1,0 +1,297 @@
+\begin{thebibliography}{10}
+
+\bibitem{Dore2026_Paper1}
+Valentino Dore.
+\newblock {Machine-Verified Non-Perturbative Quantum Gravity Bounds from the
+  S-Matrix Bootstrap: Unconditional Spinning 4D Theorems, the Black-Hole Weak
+  Gravity Conjecture, Spinning Kerr Ringdowns, and DESI Cosmology}.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24944450}; Lean~4 library
+  at \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}, 2026.
+
+\bibitem{Popovic2025_Dovekie}
+B.~Popovic, W.~D. Kenworthy, M.~Ginolin, A.~Goobar, et~al.
+\newblock {A Reassessment of the Pantheon+ and DES 5YR Calibration
+  Uncertainties: Dovekie}.
+\newblock arXiv:2506.05471 [astro-ph.CO], 2025.
+
+\bibitem{Rubin2023_Union3}
+David Rubin, Greg Aldering, Marc Betoule, Andy Fruchter, et~al.
+\newblock {Union Through UNITY: Cosmology with 2,000 SNe Using a Unified
+  Bayesian Framework}.
+\newblock arXiv:2311.12098 [astro-ph.CO], 2023.
+
+\bibitem{Hoyt2026_Union31}
+Taylor~J. Hoyt, David Rubin, Greg Aldering, Saul Perlmutter, et~al.
+\newblock {Union3.1: Reducing Systematics in Supernova Cosmology with
+  Self-consistent Measurements of Host Galaxy Properties for 2000 Type Ia
+  Supernovae}.
+\newblock {\em Astrophys. J.}, 1012:151, 2026.
+
+\bibitem{Rigault2024_ZTF_DR2}
+Mickael Rigault, Mathew Smith, Ariel Goobar, Kate Maguire, et~al.
+\newblock {ZTF SN Ia DR2: Overview}.
+\newblock arXiv:2409.04346 [astro-ph.CO], 2024.
+
+\bibitem{Rigault2026_ZTF_Comment}
+Mickael Rigault, Brodie Popovic, Ariel Goobar, Suhail Dhawan, et~al.
+\newblock {Comment on the recent claims of $H_0$ measurements with the ZTF DR2
+  SN Ia sample (arXiv:2610.36051)}.
+\newblock arXiv:2611.07794 [astro-ph.CO], 2026.
+
+\bibitem{DESI2024_DR1}
+{DESI Collaboration}, A.~G. Adame, et~al.
+\newblock {DESI 2024 VI: Cosmological Constraints from the Measurements of
+  Baryon Acoustic Oscillations}.
+\newblock {\em JCAP}, 02:021, 2025.
+
+\bibitem{DESI2025_DR2}
+{DESI Collaboration}, M.~Abdul-Karim, et~al.
+\newblock {DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations
+  and Cosmological Constraints}.
+\newblock {\em Phys. Rev. D}, 112:083515, 2025.
+
+\bibitem{Lodha2025_DESI_ExtDE}
+K.~Lodha, R.~Calderon, W.~L. Matthewson, A.~Shafieloo, et~al.
+\newblock {Extended Dark Energy analysis using DESI DR2 BAO measurements}.
+\newblock arXiv:2503.14743 [astro-ph.CO], 2025.
+
+\bibitem{Planck2018_VI}
+{Planck Collaboration}, N.~Aghanim, Y.~Akrami, M.~Ashdown, et~al.
+\newblock {Planck 2018 results. VI. Cosmological parameters}.
+\newblock {\em Astron. Astrophys.}, 641:A6, 2020.
+
+\bibitem{Tristram2024_PR4}
+M.~Tristram, A.~J. Banday, M.~Douspis, X.~Garrido, et~al.
+\newblock {Cosmological parameters derived from the final (PR4) Planck data
+  release}.
+\newblock {\em Astron. Astrophys.}, 682:A37, 2024.
+
+\bibitem{Louis2025_ACT_DR6}
+Thibaut Louis, Adrien La~Posta, Zachary Atkins, Hidde~T. Jense, et~al.
+\newblock {The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and
+  $\Lambda$CDM Parameters}.
+\newblock arXiv:2503.14452 [astro-ph.CO], 2025.
+
+\bibitem{Brout2022_PantheonPlus}
+Dillon Brout, Dan Scolnic, Brodie Popovic, Adam~G. Riess, et~al.
+\newblock {The Pantheon+ Analysis: Cosmological Constraints}.
+\newblock {\em Astrophys. J.}, 938:110, 2022.
+
+\bibitem{DES2024_SN5YR}
+{DES Collaboration}, T.~M.~C. Abbott, M.~Acevedo, M.~Aguena, et~al.
+\newblock {The Dark Energy Survey: Cosmology Results With $\sim$1500 New
+  High-redshift Type Ia Supernovae Using The Full 5-year Dataset}.
+\newblock {\em Astrophys. J. Lett.}, 973(1):L14, 2024.
+
+\bibitem{deRhamMelvilleTolleyZhou2017}
+Claudia de~Rham, Scott Melville, Andrew~J. Tolley, and Shuang-Yong Zhou.
+\newblock {Positivity Bounds for Scalar Theories}.
+\newblock {\em Phys. Rev. D}, 96:081702, 2017.
+
+\bibitem{MelvilleNoller2020}
+Scott Melville and Johannes Noller.
+\newblock {Positivity in the sky}.
+\newblock {\em Phys. Rev. D}, 101:021502, 2020.
+
+\bibitem{deRhamMelvilleNoller2021}
+Claudia de~Rham, Scott Melville, and Johannes Noller.
+\newblock {Positivity Bounds on Dark Energy: When Matter Matters}.
+\newblock {\em JCAP}, 08:018, 2021.
+
+\bibitem{Ishak2025_DESI_MG}
+M.~Ishak, J.~Pan, R.~Calderon, K.~Lodha, et~al.
+\newblock {Modified Gravity Constraints from the Full Shape Modeling of
+  Clustering Measurements from DESI 2024}.
+\newblock {\em JCAP}, 09:053, 2025.
+
+\bibitem{Ye2025_Thawing}
+Gen Ye, Matteo Martinelli, Bin Hu, and Alessandra Silvestri.
+\newblock {Hints of Nonminimally Coupled Gravity in DESI 2024 Baryon Acoustic
+  Oscillation Measurements}.
+\newblock {\em Phys. Rev. Lett.}, 134(18):181002, 2025.
+
+\bibitem{SaponeArratia2026}
+Domenico Sapone and Esteban Arratia.
+\newblock {Coupled dark energy and apparent phantom crossing: a
+  potential-independent lower bound}.
+\newblock arXiv:2611.12792 [astro-ph.CO], 2026.
+
+\bibitem{Efstathiou2024}
+George Efstathiou.
+\newblock {Evolving Dark Energy or Supernovae Systematics?}
+\newblock arXiv:2408.07175 [astro-ph.CO], 2024.
+
+\bibitem{Vincenzi2025}
+M.~Vincenzi, R.~Kessler, P.~Shah, J.~Lee, et~al.
+\newblock {Comparing the DES-SN5YR and Pantheon+ SN cosmology analyses:
+  Investigation based on ``Evolving Dark Energy or Supernovae systematics?''}.
+\newblock arXiv:2501.06664 [astro-ph.CO], 2025.
+
+\bibitem{HolmeAppleby2026}
+Steven Holme and Stephen Appleby.
+\newblock {How Supernova Modeling Choices Project onto Cosmological
+  Parameters}.
+\newblock arXiv:2612.06929 [astro-ph.CO], 2026.
+
+\bibitem{Lewis2000_CAMB}
+Antony Lewis, Anthony Challinor, and Anthony Lasenby.
+\newblock {Efficient Computation of CMB anisotropies in closed FRW models}.
+\newblock {\em Astrophys. J.}, 538:473--476, 2000.
+
+\bibitem{Blas2011_CLASS}
+Diego Blas, Julien Lesgourgues, and Thomas Tram.
+\newblock {The Cosmic Linear Anisotropy Solving System (CLASS) II:
+  Approximation schemes}.
+\newblock {\em JCAP}, 07:034, 2011.
+
+\bibitem{WrightLi2018}
+Bill~S. Wright and Baojiu Li.
+\newblock {Type Ia supernovae, standardisable candles, and gravity}.
+\newblock {\em Phys. Rev. D}, 97:083505, 2018.
+
+\bibitem{DalangLombriser2019}
+Charles Dalang and Lucas Lombriser.
+\newblock {Limitations on Standard Sirens tests of gravity from screening}.
+\newblock {\em JCAP}, 10:013, 2019.
+
+\bibitem{Valiviita2008}
+Jussi Valiviita, Elisabetta Majerotto, and Roy Maartens.
+\newblock {Large-scale instability in interacting dark energy and dark matter
+  fluids}.
+\newblock {\em JCAP}, 07:020, 2008.
+
+\bibitem{Gavela2010}
+M.~B. Gavela, L.~Lopez-Honorez, O.~Mena, and S.~Rigolin.
+\newblock {Dark Coupling and Gauge Invariance}.
+\newblock {\em JCAP}, 11:044, 2010.
+
+\bibitem{Martinelli2019_InteractingVacuum}
+Matteo Martinelli, Natalie~B. Hogg, Simone Peirone, Marco Bruni, et~al.
+\newblock {Constraints on the interacting vacuum -- geodesic CDM scenario}.
+\newblock {\em Mon. Not. Roy. Astron. Soc.}, 488(3):3423--3438, 2019.
+
+\bibitem{Kaeonikhom2023}
+Chakkrit Kaeonikhom, Hooshyar Assadullahi, Jascha Schewtschenko, and David
+  Wands.
+\newblock {Observational constraints on interacting vacuum energy with linear
+  interactions}.
+\newblock {\em JCAP}, 01:042, 2023.
+
+\bibitem{Camilleri2026_Unite}
+Ryan Camilleri, Jaemyoung Lee, Tamara Davis, David Rubin, et~al.
+\newblock {Supernovae Unite: Combining Pantheon+ and DES-SN5YR}.
+\newblock arXiv:2609.05053 [astro-ph.CO], 2026.
+
+\bibitem{Carron2022_PR4Lensing}
+Julien Carron, Mark Mirmelstein, and Antony Lewis.
+\newblock {CMB lensing from Planck PR4 maps}.
+\newblock {\em JCAP}, 09:039, 2022.
+
+\bibitem{Madhavacheril2024_ACTLensing}
+Mathew~S. Madhavacheril, Frank~J. Qu, Blake~D. Sherwin, Niall MacCrann, et~al.
+\newblock {The Atacama Cosmology Telescope: DR6 Gravitational Lensing Map and
+  Cosmological Parameters}.
+\newblock {\em Astrophys. J.}, 962:113, 2024.
+
+\bibitem{Lacroix2026_ZTF_SMP}
+L.~Lacroix, N.~Regnault, T.~de~Jaeger, M.~Le~Jeune, et~al.
+\newblock {ZTF SNe Ia DR2: Towards cosmology-grade ZTF supernova light curves
+  using scene modeling photometry}.
+\newblock {\em Astron. Astrophys.}, 715:A351, 2026.
+
+\bibitem{Karchev2026_ECH0EZ}
+Konstantin Karchev, Marco Giunta, Raul Jimenez, Roberto Trotta, et~al.
+\newblock {ECH0EZ: Estimating the Hubble constant with ZTF SN Ia DR2}.
+\newblock arXiv:2610.36051 [astro-ph.CO], 2026.
+
+\bibitem{ChenHuangWang2019}
+Lu~Chen, Qing-Guo Huang, and Ke~Wang.
+\newblock {Distance Priors from Planck Final Release}.
+\newblock {\em JCAP}, 02:028, 2019.
+
+\bibitem{Genova2018_MESSENGER}
+Antonio Genova, Erwan Mazarico, Sander Goossens, Frank~G. Lemoine, Gregory~A.
+  Neumann, David~E. Smith, and Maria~T. Zuber.
+\newblock {Solar system expansion and strong equivalence principle as seen by
+  the NASA MESSENGER mission}.
+\newblock {\em Nature Commun.}, 9:289, 2018.
+
+\bibitem{Bertotti2003_Cassini}
+B.~Bertotti, L.~Iess, and P.~Tortora.
+\newblock {A test of general relativity using radio links with the Cassini
+  spacecraft}.
+\newblock {\em Nature}, 425:374--376, 2003.
+
+\bibitem{Hofmann2018_LLR}
+F.~Hofmann and J.~M{\"u}ller.
+\newblock {Relativistic tests with lunar laser ranging}.
+\newblock {\em Class. Quant. Grav.}, 35(3):035015, 2018.
+
+\bibitem{Bonanno2017_Helioseismology}
+Alfio Bonanno and Hans-Erich Fr{\"o}hlich.
+\newblock {A new helioseismic constraint on a cosmic-time variation of $G$}.
+\newblock arXiv:1707.01866 [astro-ph.SR], 2017.
+
+\bibitem{Kramer2021_DoublePulsar}
+M.~Kramer, I.~H. Stairs, R.~N. Manchester, N.~Wex, et~al.
+\newblock {Strong-Field Gravity Tests with the Double Pulsar}.
+\newblock {\em Phys. Rev. X}, 11:041050, 2021.
+
+\bibitem{Dong2026_Pulsars}
+Yuhan Dong, Xiaobin Cui, and Xing Zhang.
+\newblock {Constraining dipole radiation and the time variation of $G$ using
+  multiple binary pulsars}.
+\newblock arXiv:2612.03375 [gr-qc], 2026.
+
+\bibitem{Alvey2020_BBN}
+James Alvey, Nashwan Sabti, Miguel Escudero, and Malcolm Fairbairn.
+\newblock {Improved BBN Constraints on the Variation of the Gravitational
+  Constant}.
+\newblock {\em Eur. Phys. J. C}, 80:148, 2020.
+
+\bibitem{DESKiDS2023}
+{Dark Energy Survey and Kilo-Degree Survey Collaboration}, T.~M.~C. Abbott,
+  et~al.
+\newblock {DES Y3 + KiDS-1000: Consistent cosmology combining cosmic shear
+  surveys}.
+\newblock {\em Open J. Astrophys.}, 6:36, 2023.
+
+\bibitem{LIGO2019_GW170817_GR}
+{LIGO Scientific Collaboration and Virgo Collaboration}, B.~P. Abbott, et~al.
+\newblock {Tests of General Relativity with GW170817}.
+\newblock {\em Phys. Rev. Lett.}, 123:011102, 2019.
+
+\bibitem{Mancarella2022_GWTC3}
+Michele Mancarella, Andreas Finke, Stefano Foffa, Edwin Genoud-Prachex, et~al.
+\newblock {Cosmology and modified gravity with dark sirens from GWTC-3}.
+\newblock arXiv:2203.09238 [astro-ph.CO], 2022.
+
+\bibitem{LVK2026_O4a_Cosmo}
+{LIGO Scientific, Virgo, and KAGRA Collaborations}.
+\newblock {GWTC-4.0: Constraints on the Cosmic Expansion Rate and Modified
+  Gravitational-Wave Propagation}.
+\newblock {\em Astrophys. J. Lett.}, 2026.
+
+\bibitem{Scolnic2022_PantheonPlusData}
+Dan Scolnic, Dillon Brout, Anthony Carr, Adam~G. Riess, et~al.
+\newblock {The Pantheon+ Analysis: The Full Dataset and Light-Curve Release}.
+\newblock {\em Astrophys. J.}, 938:113, 2022.
+
+\bibitem{Alam2021_eBOSS}
+{eBOSS Collaboration}, Shadab Alam, Marie Aubert, Santiago Avila, et~al.
+\newblock {The Completed SDSS-IV extended Baryon Oscillation Spectroscopic
+  Survey: Cosmological Implications from two Decades of Spectroscopic Surveys
+  at the Apache Point Observatory}.
+\newblock {\em Phys. Rev. D}, 103:083533, 2021.
+
+\bibitem{ChevallierPolarski2001}
+M.~Chevallier and D.~Polarski.
+\newblock {Accelerating Universes with Scaling Dark Matter}.
+\newblock {\em Int. J. Mod. Phys. D}, 10:213--224, 2001.
+
+\bibitem{Linder2003}
+Eric~V. Linder.
+\newblock {Exploring the Expansion History of the Universe}.
+\newblock {\em Phys. Rev. Lett.}, 90:091301, 2003.
+
+\end{thebibliography}

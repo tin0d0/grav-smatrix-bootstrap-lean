@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+
+% Standard arXiv-safe packages only
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Standard float-packing parameters so tables & figures stay cleanly inside their sections
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Allow graceful line breaks in dense prose and long Lean identifiers (moving-argument safe)
+\emergencystretch=2.2em
+\ExplSyntaxOn
+\NewDocumentCommand{\lean}{m}
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_to_str:n { #1 } }
+    \regex_replace_all:nnN { _ } { \c{textunderscore}\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { / } { /\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { \. } { .\c{allowbreak} } \l_tmpa_tl
+    \mode_if_math:TF
+      { \text{\ttfamily \l_tmpa_tl} }
+      { {\ttfamily \l_tmpa_tl} }
+  }
+\ExplSyntaxOff
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Om}{\Omega_m}
+\newcommand{\Ode}{\Omega_{\mathrm{DE}}}
+\newcommand{\weff}{w_{\mathrm{eff}}}
+\newcommand{\aM}{\alpha_M}
+\newcommand{\dchi}{\Delta\chi^2}
+\newcommand{\LCDM}{\Lambda\mathrm{CDM}}
+
+\title{\textbf{Machine-Verified Cosmological Causality Cages and Forensic Anatomy of the DESI Apparent Phantom Signal: Conformal Gravity, Interacting Dark Energy, and Supernova Catalog Systematics}}
+
+\author{
+  Valentino Dore\thanks{Independent researcher. Companion to Paper~\#1~\cite{Dore2026_Paper1} (\url{https://doi.org/10.5281/zenodo.24944450}). The standalone Lean~4.36 formalization (\lean{GravBootstrap/CosmicCausalityCage.lean}), analytic verifier, SHA-256-pinned data pipelines, and JSON outputs are archived under the MIT license at \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}. Portions of the formal proof engineering, Boltzmann likelihood automation, and forensic cross-checks used AI-assisted research workflows; every theorem claimed as machine-verified is independently checked by the Lean~4.36 kernel with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}.}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Building on our machine-verified S-matrix positivity program~\cite{Dore2026_Paper1}---which ruled out canonical quintessence, causal $P(\phi,X)$ $k$-essence, and shift-symmetric quartic Horndeski models against DESI~DR1/DR2 chains---we establish the exact cosmological causality cage for conformal non-minimally coupled gravity $S = \int\!\sqrt{-g}\,[\tfrac{1}{2}F(\phi)R + K(\phi,X)] + S_m$ and conduct a forensic multi-probe audit of the DESI apparent phantom-crossing signal across four coupled pillars:
+\begin{enumerate}
+  \item \textbf{Machine-verified Cosmic Causality Cage in Lean~4 and 72-file DESI chain audit:} In \lean{GravBootstrap/CosmicCausalityCage.lean} ($2{,}295$ LOC, $30$ flagship theorems, $3$ helper lemmas, $0$ \texttt{sorry}, audited via \texttt{\#print axioms} to depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}; $41/41$ symbolic checks in \lean{verify_cosmic_cage.py}), we derive the minisuperspace Euler--Lagrange and Noether identities from the action and prove the exact linear cage $\cL[D] = D''-(1+\epsilon)D'-2\epsilon D \le 3(1+\weff)\Ode$ for $D = F/F_*-1$, its canonical sufficiency, Sturm--Liouville stability-only form, weak-form adjoint lower bounds, unscreened backward Green-function upper envelope, quasi-static lensing/growth relations ($\Sigma = F_*/F$, $\Sigma \le \mu \le \tfrac{4}{3}\Sigma$), standard-siren propagation, Chandrasekhar vs.\ Wright--Li supernova sign flip, and cubic-braiding ($G_3$) escape. Confronting $72$ SHA-256-verified official DESI~DR1/DR2 chains ($3{,}179{,}738$ retained rows across $18$ fits) reveals that while the background cage allows sub-percent Planck-mass excursions ($\sim 0.25\text{--}0.49\%$), \textbf{$99.57\%\text{--}100.00\%$ of the DESI~DR1 $(\mu_0,\Sigma_0)$ $\Ode(a)$ time-template posterior is mathematically illegal} in causal conformal $F(\phi)R$ gravity ($0/555{,}464$ rows surviving in Plik).
+  \item \textbf{Real-sky Boltzmann confrontation, the Tachyonic Trap, and the Five-Suspect Trial:} Fitting explicit conformal $F(\phi)R$ families directly to a $1{,}620$-entry real-sky likelihood (DESI~DR2 BAO, Pantheon+, Planck PR3 primary compression, Planck PR4 lensing, eBOSS growth; CAMB~2.0.5 validated to $\le 0.14\%$) uncovers a \emph{tachyonic trap}: background-only high-$k$ fits mimic CPL ($\dchi = -8.81$ to $-8.35$, or $-11.54$ with conditional white-dwarf luminosity evolution) solely by driving the Einstein-frame scalar mass deeply tachyonic ($\min m_E^2/H_E^2 = -55.5$ to $-37.1$). Enforcing non-tachyonic mass ($m_E^2/H_E^2 \ge 0.02$ through $z=80$) collapses the gain to $\dchi = -5.00$ ($\Delta\mathrm{AIC}=+1.00$, $\Delta\mathrm{BIC}=+17.17$) while raising $S_8$ to $0.840$. Extending to a $39$-fit Five-Suspect Trial across Pantheon+, DES~Y5 tag~1.3 ($1{,}829$ SNe), and No-SNe using pinned CLASS~3.4.5 synchronous-gauge perturbations for interacting dark energy shows that non-phantom CPL and CDM-proportional exchange fail, vacuum-proportional exchange ($Q=\xi H V$) yields a mild SN-independent $\dchi = -3.53\text{ to }-3.75$ with slightly lower $S_8 \approx 0.800\text{--}0.804$, whereas a \emph{single} low-$z$ supernova anchor step $\Delta M$ wins BIC outright in DES~Y5 ($\dchi = -13.41$, $\Delta\mathrm{BIC}=-5.88$ beating CPL's $-3.80$).
+  \item \textbf{DES recalibration forensics, the Dovekie smoking gun, bias-correction root cause, and Union3 caveat:} Exact matching of $1{,}718$ supernovae between DES~Y5 tag~1.3 and Dovekie~\cite{Popovic2025_Dovekie} reduces CPL from $3.94\sigma$ to $3.02\sigma$ and profiling the $+35.6\pm 12.2\text{ mmag}$ anchor step collapses CPL to $1.58\sigma$ ($\dchi = -4.34$). In the SN-free BAO+CMB core, CPL softens from $\dchi = -8.07$ (PR3) to $-6.08$ (PR4) and $-5.79$ ($1.92\sigma$) for direct $135$-band ACT~DR6 TT/TE/EE spectra, while omitting the single DESI bin at $z=0.706$ nearly halves the gain ($-7.82 \to -4.19$). Locating all $1{,}820$ Dovekie supernovae via three official \texttt{HEAD.FITS} archives rules out a single-survey outlier (six nearby surveys homogeneous, $p=0.970$), a sky dipole ($p=0.624$), and a local underdense void (wrong sign). Across $340$ identical explosions shared with Pantheon+ ($191$ nearby, $149$ distant), the $+39.14\text{ mmag}$ raw contrast is driven entirely by the subtracted catalog bias correction ($+43.24\text{ mmag}$, $-51.34\text{ mmag}$ nearby vs.\ $-8.10\text{ mmag}$ distant; peak magnitude $m_B$ contributes $-3.85\text{ mmag}$), confirmed by a full-covariance bias-column swap ($77.35 \to 38.22\text{ mmag}$ in Dovekie; $19.29 \to 54.36\text{ mmag}$ in Pantheon+). Critically, however, across the \emph{full} unpaired catalogs the mean bias contrast reverses sign to $-6.31\text{ mmag}$ because faint photometric DES supernovae at $z=0.45\text{--}1.1$ carry $-84\text{ to }-81\text{ mmag}$ corrections, and independent Union3~\cite{Rubin2023_Union3} retains $\dchi = -14.45$ ($-11.06$ in Union3.1~\cite{Hoyt2026_Union31}).
+  \item \textbf{ZTF~DR2 tiebreaker and anchor-free cosmology:} Auditing all $3{,}628$ ZTF~DR2 supernovae~\cite{Rigault2024_ZTF_DR2} ($956$ selected at $0.015<z<0.060$) finds $0$ overlaps with Dovekie and $2$ with Pantheon+, leaving the ZTF--DES zero point unidentified. Removing the $201$ legacy low-$z$ stars from Dovekie leaves an anchor-free high-$z$ DES+BAO+PR4 benchmark with $\dchi = -1.89$ ($0.86\sigma$). ZTF~DR2 exhibits an internal radial slope of $-31.94\pm 6.28\text{ mmag}/0.01\,z$ ($\dchi = 34.35$), corroborating Rigault et al.~\cite{Rigault2026_ZTF_Comment}; marginalizing this slope yields only $+0.12$ (PR4) and $+0.18$ (ACT+$\tau$) incremental $\dchi$ for evolving dark energy.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction, Priority Attribution, and Scope Caveats}
+\label{sec:intro}
+
+Baryon acoustic oscillation (BAO) measurements from the Dark Energy Spectroscopic Instrument (DESI) DR1~\cite{DESI2024_DR1} and DR2~\cite{DESI2025_DR2,Lodha2025_DESI_ExtDE}, combined with cosmic microwave background (CMB) anisotropies~\cite{Planck2018_VI,Tristram2024_PR4,Louis2025_ACT_DR6} and Type~Ia supernova (SN~Ia) compilations~\cite{Brout2022_PantheonPlus,DES2024_SN5YR,Rubin2023_Union3}, have stimulated intense debate over whether dark energy evolves across the phantom divide $w(z) = -1$. In our companion work (Paper~\#1~\cite{Dore2026_Paper1}), we formalized 4D S-matrix dispersion positivity bounds for cosmological scalar effective field theories~\cite{deRhamMelvilleTolleyZhou2017,MelvilleNoller2020,deRhamMelvilleNoller2021} inside the Lean~4.36 proof assistant (\lean{CosmologyPositivity.lean}) and confronted them against $32$ SHA-256-verified official DESI~DR1/DR2 public Markov Chain Monte Carlo (MCMC) chains ($467{,}402$ retained rows) alongside DESI~DR1 modified-gravity contours~\cite{Ishak2025_DESI_MG}. That analysis proved that $99.87\%\text{--}100.0\%$ of DESI $w_0 w_a$CDM posterior mass violates canonical quintessence and causal $P(\phi,X)$ $k$-essence positivity, while $100\%$ of official DESI~DR1~MG $(c_B,c_M)$ contours violate shift-symmetric quartic Horndeski positivity ($c_B \le 0$ at $\alpha_T = 0$).
+
+Three physical mechanisms survived Paper~\#1's no-go screen---conformal non-minimal coupling $F(\phi)R$ (thawing gravity~\cite{Ye2025_Thawing}), cubic Galileon braiding $G_3(X)\Box\phi$, and dark-sector energy exchange~\cite{SaponeArratia2026}---standing directly alongside a fourth, non-cosmological hypothesis raised immediately after DESI~DR1: low-redshift SN~Ia calibration and bias-correction systematics~\cite{Efstathiou2024,Vincenzi2025,Popovic2025_Dovekie,HolmeAppleby2026}. This paper executes a unified theoretical and forensic resolution of both sides of that dilemma. First, we derive and machine-verify inside Lean~4 the exact \emph{Cosmic Causality Cage} governing conformal $F(\phi)R + K(\phi,X)$ gravity, test it on $72$ official DESI public chain files ($3{,}179{,}738$ retained rows), and fit explicit non-tachyonic conformal and interacting dark-energy models directly to real cosmological data via CAMB~\cite{Lewis2000_CAMB} and CLASS~\cite{Blas2011_CLASS}. Second, we dissect the observational signal itself across DES~Y5 tag~1.3, Dovekie, Pantheon+, Union3/Union3.1, Planck PR3/PR4, direct ACT~DR6 power spectra, DESI~DR2 BAO redshift bins, and ZTF~DR2~\cite{Rigault2024_ZTF_DR2,Rigault2026_ZTF_Comment}.
+
+\subsection{Explicit Priority Attribution}
+\label{sec:priority}
+
+Scientific transparency requires crediting every foundational theoretical and observational contribution in this rapidly moving field before stating our own formal, numerical, and forensic findings. Table~\ref{tab:priority} records this boundary explicitly.
+
+\begin{table}[htbp]
+\centering
+\caption{Priority and novelty audit distinguishing credited prior literature from the machine-verified proofs, Boltzmann likelihood trials, and forensic findings established in this work.}
+\label{tab:priority}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+\textbf{Domain} & \textbf{Credited Prior Literature} & \textbf{Verified Contributions of This Work} \\
+\midrule
+Cosmological positivity \& conformal $F(\phi)R$ gravity &
+Scalar/Horndeski positivity~\cite{deRhamMelvilleTolleyZhou2017,MelvilleNoller2020,deRhamMelvilleNoller2021}; thawing $F(\phi)R$ fits to DESI~\cite{Ye2025_Thawing}; DESI~DR1~MG~\cite{Ishak2025_DESI_MG}; SN $G$-evolution~\cite{WrightLi2018}; standard-siren screening~\cite{DalangLombriser2019}. &
+First Lean~4.36 formalization (\lean{CosmicCausalityCage.lean}: $2{,}295$ LOC, $30$ theorems, $0$ \texttt{sorry}) deriving the exact linear cage, Sturm--Liouville stability form, adjoint weak bounds, backward Green-function envelope, and QS/GW/SN/braiding theorems; proof that $99.57\%\text{--}100\%$ of DESI~DR1 $(\mu_0,\Sigma_0)$ $\Ode(a)$ templates are illegal in causal $F(\phi)R$. \\
+\addlinespace
+Real-sky $F(\phi)R$ \& interacting dark energy (IDE) &
+Interacting fluid instability~\cite{Valiviita2008}, gauge-invariant stable fluid~\cite{Gavela2010}, geodesic interacting vacuum~\cite{Martinelli2019_InteractingVacuum,Kaeonikhom2023}, coupled-DE lower bound~\cite{SaponeArratia2026}; CAMB~\cite{Lewis2000_CAMB} \& CLASS~\cite{Blas2011_CLASS}. &
+Discovery of the \emph{tachyonic trap} ($\min m_E^2/H_E^2 = -55.5$ to $-37.1$) in background-only $F(\phi)R$ fits; proof that non-tachyonic $F(\phi)R$ loses on AIC/BIC and raises $S_8$; $39$-fit Five-Suspect Trial using direct CLASS~3.4.5 synchronous-gauge IDE across Pantheon+, DES~Y5, and No-SNe. \\
+\addlinespace
+DES~Y5 vs.\ Pantheon+, Dovekie, bias corrections \& Union3 &
+Low-$z$ anchor offset~\cite{Efstathiou2024}; controlled simulation comparison~\cite{Vincenzi2025}; Dovekie recalibration~\cite{Popovic2025_Dovekie}; Union3~\cite{Rubin2023_Union3}, Union3.1~\cite{Hoyt2026_Union31}, Unite~\cite{Camilleri2026_Unite}; Dovekie bias projection~\cite{HolmeAppleby2026}. &
+$1{,}718$-star tag~1.3$\to$Dovekie decomposition; $1{,}820$-star \texttt{HEAD.FITS} sky/dipole/void/homogeneity elimination; $340$-star exact Tripp decomposition ($+43.24\text{ mmag}$ \texttt{biasCor} vs.\ $-3.85\text{ mmag}$ $m_B$) + full-cov bias swap; discovery of full-catalog sign reversal ($-6.31\text{ mmag}$ from faint $z=0.45\text{--}1.1$ DES stars); direct Union3/3.1 replay. \\
+\addlinespace
+SN-free BAO+CMB core \& ZTF~DR2 tiebreaker &
+DESI~DR2 BAO~\cite{DESI2025_DR2}, Planck PR3/PR4~\cite{Planck2018_VI,Carron2022_PR4Lensing,Tristram2024_PR4}, ACT~DR6~\cite{Madhavacheril2024_ACTLensing,Louis2025_ACT_DR6}; ZTF~DR2~\cite{Rigault2024_ZTF_DR2,Lacroix2026_ZTF_SMP}, ECH0EZ~\cite{Karchev2026_ECH0EZ}, calibration comment~\cite{Rigault2026_ZTF_Comment}. &
+Direct $135$-band ACT~DR6 TT/TE/EE + DESI~DR2 BAO fits ($\dchi = -5.79$, $1.92\sigma$); leave-one-bin-out BAO ablation isolating $z=0.706$ ($-7.82 \to -4.19$); ZTF~DR2 cross-match ($0$ Dovekie, $2$ Pantheon+), anchor-free DES+BAO+PR4 benchmark ($\dchi = -1.89$), and internal ZTF slope ($-31.94\pm 6.28\text{ mmag}/0.01\,z$) + dipole audit. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Scope Disclaimers and Non-Claims}
+\label{sec:caveats}
+
+Every quantitative conclusion below is subject to six explicit methodological boundaries:
+\begin{enumerate}
+  \item \textbf{Compressed primary CMB likelihoods vs.\ full-sky power spectra:} Phases~12--13 and 15--17 use four-dimensional Gaussian compressions of official Planck PR3, Planck PR4 (HiLLiPoP+LoLLiPoP), or ACT~DR6+$\tau$ chains (plus nine full-window Planck PR4 lensing bandpowers). To guard against compression artifacts, Phase~14 (Section~\ref{sec:phase14}) performs direct $135$-band foreground-marginalized ACT~DR6 TT/TE/EE Boltzmann profiles with zero compression, and Phase~12 cross-checks against the published Chen--Huang--Wang distance prior~\cite{ChenHuangWang2019}.
+  \item \textbf{Zero inter-block cross-covariance and nominal BIC:} Complete released within-block covariances are used for every dataset, but survey-overlap cross-covariances (e.g., DESI~DR2 BAO with eBOSS or DESI~DR1 growth, and primary CMB with PR4 lensing) are unavailable and set to zero. Nominal BIC counts every correlated SN~Ia entry ($n = 1{,}620$ or $1{,}859$) and is therefore reported alongside $\dchi$ and $\Delta\mathrm{AIC}$ as a comparative diagnostic rather than a Bayes factor.
+  \item \textbf{Finite-grid scalar mass stability vs.\ all-scale nonlinear proofs:} Our Phase~12--13 conformal scalar fits enforce $F>0$, positive kinetic density $q>0$, and reconstructed Einstein-frame mass $m_E^2/H_E^2 \ge 0.02$ on $z \in [0,80]$ (verified at doubled grid density), alongside $36$-$k$ scale-dependent linear growth. This rules out tachyonic instabilities across the tested late-time linear regime, without claiming an all-scale nonlinear stability theorem or an explicit local screening solution.
+  \item \textbf{340-star matched bias offset vs.\ full-catalog sign reversal:} On the $340$ shared Dovekie--Pantheon+ supernovae, the subtracted bias correction explains $+43.24\text{ mmag}$ of the $+39.14\text{ mmag}$ low-minus-high gap. However, across the \emph{entire} unpaired catalogs ($1{,}820$ Dovekie vs.\ $1{,}590$ Pantheon+), the raw mean bias contrast reverses sign to $-6.31\text{ mmag}$ because $1{,}470$ faint photometric DES supernovae absent from Pantheon+ carry $-84\text{ to }-81\text{ mmag}$ corrections at $z = 0.45\text{--}1.1$. We report both facts side by side and explicitly refrain from assigning a signed causal fraction to any single BBC simulation ingredient (such as dust vs.\ selection) without controlled simulation reruns~\cite{Vincenzi2025,HolmeAppleby2026}.
+  \item \textbf{Union3 and Union3.1 remain unresolved:} Under the identical likelihood, Union3~\cite{Rubin2023_Union3} yields $\dchi = -14.45$ for CPL ($-11.06$ in Union3.1~\cite{Hoyt2026_Union31}), and a strict $z<0.1$ node shift absorbs only $-0.37$ ($-0.96$). DES/Dovekie low-$z$ anchor systematics therefore do \emph{not} explain Union3.
+  \item \textbf{ZTF~DR2 zero-point non-identifiability:} With zero overlapping explosions against Dovekie and uncalibrated forced-photometry zero points prior to scene-modeling release~\cite{Lacroix2026_ZTF_SMP,Rigault2026_ZTF_Comment}, ZTF~DR2 cannot presently tie low-$z$ and high-$z$ distance ladders on a common magnitude scale.
+\end{enumerate}
+
+%% ============================================================================
+\section{Machine-Verified Cosmic Causality Cage in Lean 4}
+\label{sec:cage-theory}
+
+Consider the broad class of conformal scalar-tensor dark-energy theories with luminal gravitational waves ($c_T = 1$, $\alpha_T = 0$, $\alpha_B = -\alpha_M$):
+\begin{equation}
+  S = \int \dd^4x \sqrt{-g}\,\Big[\tfrac{1}{2} F(\phi) R + K(\phi, X)\Big] + S_m[g_{\mu\nu}, \psi_m],
+  \qquad X \equiv -\tfrac{1}{2} g^{\mu\nu} \partial_\mu \phi \partial_\nu \phi,
+  \label{eq:conformal-action}
+\end{equation}
+in units $\Mpl = 1$, under three physical hypotheses: (H1)~spatially flat FRW metric with $F(\phi) > 0$ (no tensor ghost); (H2)~minimally coupled pressureless dust $\rho_m = \rho_{m0} a^{-3}$ (additional minimally coupled fluids enter additively); and (H3)~positive Jordan-frame scalar kinetic energy $\rho_\phi + p_\phi = 2 X K_X \ge 0$ (or, more weakly, no-ghost stability in the mixed scalar--graviton sector, $X(2 F K_X + 3 F_\phi^2) \ge 0$). Let $N \equiv \ln a$, prime denote $\dd/\dd N$, $\epsilon \equiv -H'/H = -\dot{H}/H^2$, and $\aM \equiv F'/F$.
+
+An observer inferring dark energy in General Relativity using a reference Planck mass squared $F_* = (8\pi G_*)^{-1} > 0$ defines the effective dark-energy density, pressure, and phantom forcing $r(N)$ by
+\begin{equation}
+  \rho_{\mathrm{eff}} \equiv 3 F_* H^2 - \rho_m, \quad
+  p_{\mathrm{eff}} \equiv -2 F_* \dot{H} - 3 F_* H^2, \quad
+  r(N) \equiv 3\big(1 + \weff(N)\big)\Ode(N) = 2\epsilon - 3\Om(N),
+  \label{eq:phantom-source}
+\end{equation}
+where $\Om(N) \equiv \rho_m / (3 F_* H^2)$. An apparent phantom interval corresponds precisely to $r(N) < 0$. Introducing the fractional Planck-mass excursion $D(N) \equiv F(N)/F_* - 1$ and the second-order linear differential operator
+\begin{equation}
+  \cL[f] \equiv f'' - (1 + \epsilon) f' - 2\epsilon f,
+  \label{eq:cage-op}
+\end{equation}
+we formalize the complete derivation from the minisuperspace action through background, integral, quasi-static, gravitational-wave, supernova, and braiding theorems inside \lean{GravBootstrap/CosmicCausalityCage.lean} ($2{,}295$ LOC, $30$ theorems, $3$ helper lemmas, $4$ definitions, $0$ \texttt{sorry}, $0$ custom axioms; independently verified symbolically by $41/41$ checks in \lean{theory/verify/verify_cosmic_cage.py}).
+
+\begin{theorem}[Linear Conformal Cage, Canonical Sufficiency, and Sturm--Liouville Stability Form]
+\label{thm:cage-master}
+For every solution of~\eqref{eq:conformal-action} satisfying (H1)--(H2) and every reference constant $F_* > 0$:
+\begin{enumerate}
+  \item \textbf{Action-derived background identity} (\lean{minisuperspace_euler_lagrange_friedmann}, \lean{conformal_friedmann_linear_cage}): Varying the lapse-restored minisuperspace Lagrangian $L_{\mathrm{MS}}(N_L,a,\dot a,\phi,\dot\phi) = \allowbreak -3 F a \dot a^2/N_L - 3 F_\phi a^2 \dot a \dot\phi/N_L + N_L a^3 K(\phi,\dot\phi^2/(2N_L^2))$ yields both Friedmann equations and the Noether identity $\dot E_{N_L} = \dot a E_a + \dot\phi E_\phi$ (\lean{minisuperspace_noether_identity}), from which
+  \begin{equation}
+    \cL[D] = D'' - (1+\epsilon)D' - 2\epsilon D = 3(1+\weff)\Ode - \frac{2 X K_X}{F_* H^2}.
+    \label{eq:linear-cage}
+  \end{equation}
+  Thus (H3) holds if and only if $\cL[D] \le r(N)$. Equivalently, with $\kappa \equiv 2XK_X/(3FH^2) \ge 0$, $\tfrac{1}{3}[\aM' + \aM^2 - (1+\epsilon)\aM] + (F_*/F - 1)\Om = (1+\weff)\Ode - \kappa$ (\lean{conformal_cage_alphaM_form}).
+  \item \textbf{Canonical reconstruction sufficiency} (\lean{cage_strict_sufficiency_canonical}): Conversely, if $H(a)>0$ and $F(a)>0$ satisfy $\cL[D] < r(N)$ strictly, then $\phi'^2 = -\cL[F] - \rho_m/H^2 > 0$ and $V$ read off the first Friedmann equation construct an exact canonical theory $K = X - V(\phi)$ realizing $(H, F)$.
+  \item \textbf{Stability-only Sturm--Liouville cage} (\lean{stability_only_sturm_liouville_cage}, \lean{sturm_liouville_scale_invariance}): Relaxing (H3) to mixed scalar--graviton stability $X(2 F K_X + 3 F_\phi^2) \ge 0$ (allowing $K_X < 0$) and setting $t \equiv \ln(1+z) = -N$, $U \equiv \sqrt{F_*/F}$, $p \equiv e^t H/H_0$, $h \equiv \dd\ln H/\dd t = \epsilon$ yields the $F_*$-scale-invariant Sturm--Liouville inequality
+  \begin{equation}
+    (p\,U_t)_t + p\,h\,U - \tfrac{3}{2} p\,\Om\,U^3 = \frac{p\,U^3}{2 F_* H^2}\Big[2 X K_X + \frac{3\dot F^2}{2 F}\Big] \ge 0.
+    \label{eq:sturm-liouville}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[No-Drift, Constant-Offset, Weak-Form Adjoint, and Unscreened Upper Envelope Bounds]
+\label{thm:cage-bounds}
+Under $\cL[D] \le r(N)$ with $\epsilon > 0$:
+\begin{enumerate}
+  \item \textbf{Pointwise rigidity} (\lean{no_drift_no_phantom}, \lean{constant_F_phantom_lower_bound}, \lean{interior_local_min_D_phantom_bound}): (a)~if $F \equiv F_*$ then $r \ge 0$ (no phantom); (b)~constant $F \equiv F_c$ requires $F_c/F_* \ge 1 + \sup_a [-r/(2\epsilon)]$ (degenerate with an $\Om$ rescaling in screened regimes); (c)~at any interior local minimum of $D$ inside a phantom interval, $D \ge -r/(2\epsilon) > 0$.
+  \item \textbf{Weak-form adjoint lower bounds} (\lean{weak_form_sup_D_lower_bound}, \lean{weak_form_unscreened_drift_bound}): For any $C^2$ test function $\chi \ge 0$ on $[N_1,N_2]$ with $\chi = \chi' = 0$ at both endpoints,
+  \begin{equation}
+    \sup_{[N_1,N_2]} \Big|\frac{F}{F_*} - 1\Big| \ge \frac{\int_{N_1}^{N_2} \chi\,(-r)\,\dd N}{\int_{N_1}^{N_2} \big|\chi'' + ((1+\epsilon)\chi)' - 2\epsilon\chi\big|\,\dd N},
+    \label{eq:weak-bound}
+  \end{equation}
+  and if $D(0)=0$ (unscreened), any $C^1$ $\chi \ge 0$ vanishing at both ends yields a rigorous lower bound on $\sup_{[N_1,0]} |F'/F_0|$.
+  \item \textbf{Unscreened backward Green-function upper envelope} (\lean{backward_green_function_pos}, \lean{unscreened_D_upper_envelope_with_slope}): With $D(0) = 0$ and $D'(0) = -\eta_0$ ($\eta_0 = -\aM(0)$), let $D_{\mathrm{eq}}$ solve $\cL[D_{\mathrm{eq}}] = r$ with zero data at $N=0$ and $G_0$ solve $\cL[G_0] = 0$ with $G_0(0)=0$, $G_0'(0)=-1$. Because the backward Green function satisfies $G(N,N') > 0$ for all $N < N'$ whenever $\epsilon > 0$, every causal unscreened history obeys
+  \begin{equation}
+    \frac{F(a)}{F_0} - 1 \le D_{\mathrm{eq}}(a) + \eta_0\,G_0(a), \qquad G_0(a) > 0.
+    \label{eq:upper-envelope}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+On a representative DESI~DR2-like phantom history ($w_0 = -0.752$, $w_a = -0.86$, $\Om = 0.3191$, phantom for $z > 0.405$ on $z \le 2.33$), Theorem~\ref{thm:cage-bounds} yields sharp yet surprisingly loose background thresholds (\lean{verify_cosmic_cage.py}): a constant offset would require $F_{\mathrm{cosmo}}/F_{\mathrm{local}} \ge 1.0555$ ($G_{\mathrm{cosmo}} \le 0.947\,G_{\mathrm{local}}$), whereas curvature $D''$ lowers the required excursion by an order of magnitude to $\sup|F/F_0-1| \ge 0.28\%$ rigorously ($0.55\%$ linear-programming [LP] optimum unscreened; $0.51\%$ screened), with drift rate $\sup|F'/F_0| \ge 0.0156$ rigorously ($0.0213$ LP) at $z > 0.4$---showing that local $z=0$ anchors ($|\aM(0)| < 10^{-3}$) do not forbid a stationary point at $z=0$. The unscreened upper envelope restricts $F(z)/F_0 - 1 \le 1.75\%, 2.60\%, 2.78\%$ at $z = 0.5, 1, 2$ (plus $\eta_0 G_0$ with $G_0 = 0.30, 0.45, 0.67$), meaning $F$ in the past cannot exceed $F_0$ by more than $\sim 3\%$, while $\Sigma(z) \ge 0.983, 0.975, 0.973$.
+
+\begin{theorem}[Quasi-Static Lensing/Growth, Standard Sirens, SN Candle Sign Flip, and Braiding Escape]
+\label{thm:cage-obs}
+Within the same Lean~4 module (\lean{qs_euler_lagrange_from_action}--\lean{cubic_braiding_removes_cage}):
+\begin{enumerate}
+  \item \textbf{Quasi-static lensing and growth:} Expanding the second-order static action with scalar mass $M$ yields exact closed-form solutions
+  \begin{equation}
+    \Sigma = \frac{F_*}{F}, \qquad
+    \mu = \frac{F_*}{F}\bigg[1 + \frac{F_\phi^2 k^2}{(2 F K_X + 3 F_\phi^2) k^2 + 2 F M^2}\bigg],
+    \label{eq:qs-sigma-mu}
+  \end{equation}
+  so lensing measures $D = 1/\Sigma - 1$ directly for every $k$, $K_X$, and $M$; no-ghost stability implies $\mu \ge \Sigma$; and for $K_X \ge 0$, $M^2 \ge 0$, $\Sigma \le \mu \le \tfrac{4}{3}\Sigma$, recovering the exact Brans--Dicke and $f(R)$ ($\mu F = \tfrac{4}{3}$) limits (\lean{qs_growth_bounds}, \lean{qs_brans_dicke_and_fR_limits}). Substituting $D = 1/\Sigma - 1$ turns~\eqref{eq:linear-cage} into a direct consistency test on $(H(z),\Sigma(z),\mu(z))$.
+  \item \textbf{Gravitational-wave standard sirens:} Canonical rescaling $\chi = a\sqrt{F}\,h$ (\lean{gw_tensor_canonical_rescaling}, \lean{gw_siren_distance_ratio}) gives $d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}} = \sqrt{F_{\mathrm{obs}}/F_{\mathrm{src}}}$, which collapses to $1$ whenever both endpoints are environmentally screened~\cite{DalangLombriser2019}.
+  \item \textbf{Supernova Chandrasekhar sign flip:} If standardized SN~Ia peak luminosity scales as $L \propto G_{\mathrm{WD}}^{n_L} \propto F^{-n_L}$, then $\Delta\mu_{\mathrm{SN}} = \tfrac{5 n_L}{2}\log_{10}(F(z)/F_0)$ (\lean{sn_chandrasekhar_shift_sign_flip}). Because naive Chandrasekhar scaling ($n_L = -3/2$) and stretch-standardized Wright--Li scaling ($n_L \approx +1.46$~\cite{WrightLi2018}) have opposite signs, evolving $G$ neither universally helps nor hurts DESI; mimicking a CPL distance curve from $\LCDM$ solely via unscreened $G_{\mathrm{WD}}(z)$ requires $\dot G/G|_0 = H_0(1-\Om)(1+\weff(0))$ (\lean{sn_candle_mimic_Gdot_zero}).
+  \item \textbf{Cubic braiding destroys the cage:} Adding $G_3(X)\Box\phi$ contributes $\rho_G + p_G = G_{3X}\dot\phi^2(\ddot\phi - 3H\dot\phi)$ (\lean{cubic_braiding_removes_cage}), which is linear in $\ddot\phi$ and takes either sign, allowing apparent phantom crossing even at constant $F$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:lean-ledger} catalogs all $30$ kernel-verified theorems of \lean{CosmicCausalityCage.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete kernel-verified theorem ledger of \lean{GravBootstrap/CosmicCausalityCage.lean} ($2{,}295$ LOC, $30$ flagship theorems, $3$ helper lemmas, $4$ definitions, $0$ \texttt{sorry}, \texttt{\#print axioms} $= [\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$).}
+\label{tab:lean-ledger}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}r>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+\textbf{Thematic Block} & \textbf{Thms} & \textbf{Kernel-Verified Lean~4 Theorem Identifiers} \\
+\midrule
+Minisuperspace action \& linear cage & $7$ &
+\lean{minisuperspace_euler_lagrange_friedmann}, \lean{minisuperspace_noether_identity}, \lean{efold_time_derivatives}, \lean{conformal_friedmann_linear_cage}, \lean{conformal_cage_alphaM_form}, \lean{cage_strict_sufficiency_canonical}, \lean{stability_only_einstein_frame_cage} \\
+Sturm--Liouville \& pointwise rigidity & $6$ &
+\lean{stability_only_sturm_liouville_cage}, \lean{sturm_liouville_scale_invariance}, \lean{no_drift_no_phantom}, \lean{constant_F_phantom_lower_bound}, \lean{interior_min_D_phantom_bound}, \lean{interior_local_min_D_phantom_bound} \\
+Weak-form adjoint IBP bounds & $3$ &
+\lean{weak_form_adjoint_ibp_identity}, \lean{weak_form_sup_D_lower_bound}, \lean{weak_form_unscreened_drift_bound} \\
+Green-function upper envelope & $4$ &
+\lean{ode_comparison_backward_nonneg}, \lean{backward_green_function_pos}, \lean{unscreened_D_upper_envelope}, \lean{unscreened_D_upper_envelope_with_slope} \\
+Quasi-static lensing \& growth & $5$ &
+\lean{qs_euler_lagrange_from_action}, \lean{qs_lensing_exact_inv_F}, \lean{qs_growth_and_slip_exact}, \lean{qs_growth_bounds}, \lean{qs_brans_dicke_and_fR_limits} \\
+GW sirens, SNe \& braiding escape & $5$ &
+\lean{gw_tensor_canonical_rescaling}, \lean{gw_siren_distance_ratio}, \lean{sn_chandrasekhar_shift_sign_flip}, \lean{sn_candle_mimic_Gdot_zero}, \lean{cubic_braiding_removes_cage} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{Confrontation with 72 Official DESI Chains (3,179,738 Rows)}
+\label{sec:phase11}
+
+We evaluate Theorems~\ref{thm:cage-master}--\ref{thm:cage-obs} directly on $72$ SHA-256-manifest-verified official DESI public MCMC chain files spanning $18$ posterior fits and $3{,}179{,}738$ retained rows (\lean{results/phase11_cosmic_cage.json}): $8$ DR1~\cite{DESI2024_DR1} and DR2~\cite{DESI2025_DR2} $w_0 w_a$CDM CPL fits ($467{,}402$ rows), $4$ DR2 non-parametric uniform-bin $w(z)$ fits~\cite{Lodha2025_DESI_ExtDE} ($366{,}325$ rows), and $6$ DR1 full-shape modified-gravity $(\mu_0,\Sigma_0)$ fits~\cite{Ishak2025_DESI_MG} ($2{,}346{,}011$ rows), applying release-specific burn-in provenance and exact rational weight accumulation.
+
+Two sharply contrasting conclusions emerge (Table~\ref{tab:phase11}, Figure~\ref{fig:phase11}):
+\begin{enumerate}
+  \item \textbf{Expansion-only chains leave conformal $F(\phi)R$ alive, but rule out constant $F$ and unscreened SN-only $G$-mimics:} Across all $12$ CPL and binned $w(z)$ posteriors, only $0.0022\%\text{--}0.1254\%$ of weighted mass satisfies $w(z)\ge -1$ through $z=2$ (constant $F$). Likewise, attributing the entire apparent phantom curve in $\LCDM$ solely to unscreened white-dwarf $G_{\mathrm{WD}}(z)$ evolution ($n_L = -3/2$) requires median $|\dot G/G|_0 \sim (3.8\text{--}25.0)\times 10^{-12}\,\mathrm{yr}^{-1}$, violating the MESSENGER Mercury-ranging limit $|\dot G/G| < 4\times 10^{-14}\,\mathrm{yr}^{-1}$~\cite{Genova2018_MESSENGER} (alongside Cassini~\cite{Bertotti2003_Cassini}, LLR~\cite{Hofmann2018_LLR}, helioseismology~\cite{Bonanno2017_Helioseismology}, double-pulsar~\cite{Kramer2021_DoublePulsar,Dong2026_Pulsars}, and BBN~\cite{Alvey2020_BBN} bounds) on $99.89\%\text{--}100.00\%$ of posterior weight. By contrast, when $F(z)$ is allowed to vary smoothly, the sine-quadrature adjoint lower bound on $\sup|F/F_*-1|$ is only $0.25\%\text{--}0.52\%$ (and half that for $U = \sqrt{F_*/F}$), well below current Planck PR4~\cite{Carron2022_PR4Lensing}, ACT~DR6~\cite{Madhavacheril2024_ACTLensing}, DES~Y3+KiDS-1000~\cite{DESKiDS2023}, GW170817~\cite{LIGO2019_GW170817_GR}, and GWTC-3/4.0 dark-siren~\cite{Mancarella2022_GWTC3,LVK2026_O4a_Cosmo} sensitivities.
+  \item \textbf{The DESI~DR1 $(\mu_0,\Sigma_0)$ $\Ode(a)$ time template is $99.57\%\text{--}100.00\%$ illegal in causal conformal $F(\phi)R$:} DESI~DR1~MG~\cite{Ishak2025_DESI_MG} parameterizes modified gravity on a flat dust+$\Lambda$ background via $\mu(a) = 1 + \mu_0\,\Ode(a)/\Ode(0)$ and $\Sigma(a) = 1 + \Sigma_0\,\Ode(a)/\Ode(0)$. Setting $x \equiv E^2(z) \in [1, 1 + 26\Omega_{m0}]$, $b \equiv 1 - \Omega_{m0}$, and $s \equiv \Sigma_0$, the exact lensing relation $\Sigma = F_*/F$ forces $f(x) \equiv F/F_* = x/(x+s)$. Substituting this into Theorem~\ref{thm:cage-master} yields an \emph{exact algebraic closure} for the dimensionless Jordan kinetic energy:
+  \begin{equation}
+    \frac{2 X K_X}{F_* H^2} = -\frac{3 s (x - b)\,E_J(x)}{2 x (x + s)^3}, \qquad
+    E_J(x) \equiv x^2 + (9b + 15s)x + 2s^2 - 3bs,
+    \label{eq:mg-closure}
+  \end{equation}
+  while including the scalar--graviton mixing term replaces $E_J$ by $E_S(x) = x^2 + (9b+6s)x + 2s^2 + 6bs$. For $s > 0$---favored by the CMB lensing anomaly in DESI~DR1~MG---$E_J(x) > 0$ over $z \in [0,2]$, driving the kinetic energy strictly \emph{negative}! Requiring both background closure ($K_X \ge 0$ across $z\in[0,2]$) and quasi-static force ordering ($\Sigma \le \mu \le \tfrac{4}{3}\Sigma$) rejects \textbf{$99.5674\%\text{--}100.0000\%$} of weighted posterior mass across all six official DESI~DR1~MG chains (\textbf{$99.9682\%\text{--}100.0000\%$} across the five CMB-anchored fits, with $0/555{,}464$ rows surviving in Planck Plik; even the weaker stability-only criterion rejects $99.3006\%\text{--}100.0000\%$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact confrontation of Theorems~\ref{thm:cage-master}--\ref{thm:cage-obs} against $72$ SHA-256-verified official DESI~DR1/DR2 chain files ($3{,}179{,}738$ retained rows, \lean{results/phase11_cosmic_cage.json}). Top: DESI~DR1~MG $(\mu_0,\Sigma_0)$ $\Ode(a)$ template illegality. Bottom: DR2 expansion chains (DR1 chains show the same pattern).}
+\label{tab:phase11}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Official DESI~DR1~MG Chain (6 fits, $2{,}346{,}011$ rows)} & \textbf{Rows} & \textbf{$\mu\ge\Sigma$} & \textbf{BG Stable} & \textbf{Illegal (Stab.+Force)} & \textbf{Illegal ($K_X\ge 0$+Force)} \\
+\midrule
+FS+BAO + DES~Y3 + Plik & $316{,}127$ & $48.81\%$ & $16.95\%$ & $99.9682\%$ & $\mathbf{99.9682\%}$ \\
+FS+BAO + NPIPE CamSpec + Lens. & $164{,}176$ & $59.02\%$ & $1.69\%$ & $99.9992\%$ & $\mathbf{99.9992\%}$ \\
+FS+BAO + Plik (no lens.) & $555{,}464$ & $27.99\%$ & $0.03\%$ & $100.0000\%$ & $\mathbf{100.0000\%}$ ($0$ kept) \\
+FS+BAO + Plik + Lens. & $271{,}666$ & $56.23\%$ & $0.93\%$ & $99.9994\%$ & $\mathbf{99.9994\%}$ \\
+FS+BAO + HiLLiPoP + Lens. & $193{,}157$ & $58.70\%$ & $4.58\%$ & $99.9949\%$ & $\mathbf{99.9949\%}$ \\
+FS+BAO + BBN + $n_s10$ & $845{,}421$ & $15.98\%$ & $12.08\%$ & $99.3006\%$ & $\mathbf{99.5674\%}$ \\
+\midrule
+\textbf{Official DESI~DR2 Expansion Chain (CPL / Binned $w(z)$)} & \textbf{Rows} & \textbf{Const.\ $F$ ($z\le 2$)} & \textbf{SN-Only MESS.} & \textbf{Med.\ $\sup|D|$ (sine)} & \textbf{Med.\ $|\dot G/G|_0$ ($\mathrm{yr}^{-1}$)} \\
+\midrule
+DR2 CPL + CMB + Pantheon+ & $70{,}643$ & $0.1254\%$ & $0.0166\%$ & $0.251\%$ & $7.67\times 10^{-12}$ \\
+DR2 CPL + CMB + Union3 & $76{,}106$ & $0.0070\%$ & $0.0000\%$ & $0.307\%$ & $1.51\times 10^{-11}$ \\
+DR2 CPL + CMB + DES~Y5 & $42{,}818$ & $0.0067\%$ & $0.0000\%$ & $0.285\%$ & $1.15\times 10^{-11}$ \\
+DR2 CPL + CMB (no-SN) & $60{,}038$ & $0.0053\%$ & $0.0006\%$ & $0.400\%$ & $2.46\times 10^{-11}$ \\
+DR2 Binned $w(z)$ + CMB + DES~Y5 & $100{,}093$ & $0.0211\%$ & $0.0000\%$ & $0.391\%$ & $4.98\times 10^{-12}$ \\
+DR2 Binned $w(z)$ + CMB + Pantheon+ & $91{,}279$ & $0.0200\%$ & $0.0509\%$ & $0.413\%$ & $3.85\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase11_cosmic_cage.png}
+  \caption{Confrontation of Theorems~\ref{thm:cage-master}--\ref{thm:cage-obs} with $72$ official DESI~DR1/DR2 public chain files ($3{,}179{,}738$ retained rows, \lean{results/phase11_cosmic_cage.json}). Top left: median and $5\text{--}95\%$ lower bounds on $\max|\Sigma(z)-1|$ through $z=2$ under $K_X\ge 0$ (sub-percent). Top right: tiny posterior weight surviving constant $F$ ($w\ge -1$). Bottom left: DESI~DR1 full-shape marginal $\Sigma_0$ intervals. Bottom right: exact closure~\eqref{eq:mg-closure} kills $99.57\%\text{--}100.00\%$ of the DESI~DR1 $(\mu_0,\Sigma_0)$ time template once background positivity and quasi-static force bounds are enforced together.}
+  \label{fig:phase11}
+\end{figure}
+
+%% ============================================================================
+\section{Real-Sky Fits of Causal Conformal \texorpdfstring{$F(\phi)R$}{F(phi)R} Gravity and the Tachyonic Trap}
+\label{sec:phase12}
+
+Because the phenomenological $(\mu_0,\Sigma_0)$ template fails exact conformal closure, testing whether causal conformal $F(\phi)R$ gravity genuinely improves on $\LCDM$ requires fitting explicit, physically reconstructed conformal scalar histories directly to the sky (\lean{results/phase12_true_causal_sky_fit.json}). We assemble a $1{,}620$-entry real-sky Gaussian likelihood from $39$ SHA-256-pinned public files: $13$ DESI~DR2 BAO distances~\cite{DESI2025_DR2}, $1{,}590$ Pantheon+ SNe~Ia ($z_{\mathrm{HD}}>0.01$, full $1{,}701\times 1{,}701$ STAT+SYS submatrix, $M_B$ analytically profiled)~\cite{Scolnic2022_PantheonPlusData,Brout2022_PantheonPlus}, $4$ Planck PR3 primary parameters $(R, \ell_A, \omega_b, \ln 10^{10}A_s)$~\cite{Planck2018_VI}, $9$ Planck PR4 lensing bandpowers with full response windows~\cite{Carron2022_PR4Lensing}, and $4$ eBOSS DR16 $f\sigma_8$ growth measurements~\cite{Alam2021_eBOSS}. Direct CAMB~2.0.5~\cite{Lewis2000_CAMB} validation confirms that our Limber-calibrated Weyl lensing projection matches exact nonlinear CAMB bandpowers to $0.14\%$ max fractional error at the $\LCDM$ optimum ($\chi^2_{\mathrm{lens}} = 8.622$ vs.\ $8.633$) and $0.013\%$ at CPL ($8.233$ vs.\ $8.229$).
+
+We parameterize the conformal coupling as $f(a) = F(a)/F_{\mathrm{ref}} = 1 + a^4[c + d(1-a)]$ (screened; free local normalization) or multiplied by $(1-a)^2$ (unscreened/anchored, enforcing $f(1)=1$, $f_N(1)=0$), prescribe positive kinetic density $q = 2X/(F_{\mathrm{ref}} H_0^2) \in \{q_0 a^2, q_0, q_0[(1-\eta)+\eta a^2]\}$, integrate the exact modified Friedmann equation $(f+f_N/2)(E^2)_N + (f_{NN}-f_N)E^2 = g_N - q$, reconstruct the canonical potential $V_J(\phi)$, and compute the Einstein-frame scalar mass $m_E^2 = V_{E,\varphi\varphi} + \rho_{\mathrm{dust},*} A_{c,\varphi\varphi}$ together with $36$-$k$ scale-dependent linear growth ODEs using~\eqref{eq:qs-sigma-mu}.
+
+\paragraph{Discovery of the Tachyonic Trap.}
+When we optimize background-only high-$k$ conformal models ($F>0, q>0$, without restricting $m_E^2$), the unscreened families appear to rival or even beat CPL (Table~\ref{tab:phase12}): unscreened constant-kinetic achieves $\dchi = -8.81$ ($\chi^2 = 1425.95$), unscreened polynomial achieves $\dchi = -8.35$, and adding a conditional Chandrasekhar white-dwarf shift $\Delta\mu = 3.75\log_{10}(\mu(z)/\mu(0))$ reaches $\dchi = -11.54$. Inspecting the reconstructed scalar potential, however, exposes a fatal instability: \emph{every} high-performing background-only fit is deeply tachyonic, with $\min(m_E^2/H_E^2) = -55.55$ (unscreened constant-kinetic), $-37.06$ (unscreened polynomial), $-344.35$ (screened power), and $-37.52$ (conditional WD high-$k$).
+
+Once we enforce non-tachyonic scalar stability ($m_E^2/H_E^2 \ge 0.02$ across $z\in[0,80]$, verified at $1{,}441$-node doubled resolution), the apparent triumph evaporates (Table~\ref{tab:phase12}, Figure~\ref{fig:phase12}):
+\begin{itemize}
+  \item \textbf{Screened polynomial} achieves only $\dchi = -5.00$ for three extra parameters ($k=8$), losing to $\LCDM$ on both information criteria ($\Delta\mathrm{AIC} = +1.00$, $\Delta\mathrm{BIC} = +17.17$), while pushing $S_8$ \emph{upward} from $0.8121$ ($\LCDM$) to $0.8397$ because $F<F_{\mathrm{ref}}$ enhances both lensing and fifth-force growth.
+  \item \textbf{Unscreened constant-kinetic} drops from $-8.81$ to $\dchi = -4.08$ ($\Delta\mathrm{AIC} = +1.92$, $\Delta\mathrm{BIC} = +18.09$, $S_8 = 0.8152$), sitting hard on the $m_E^2/H_E^2 = 0.02$ stability wall; \textbf{unscreened polynomial} fails outright ($\dchi = +184.21$); and \textbf{conditional WD luminosity} drops from $-11.54$ to $-4.79$ ($\Delta\mathrm{AIC} = +1.21$).
+  \item \textbf{Robustness checks:} Replacing eBOSS growth with six DESI~DR1 ShapeFit bins ($n=1{,}622$) gives the identical verdict (screened polynomial $\dchi = -4.90$, unscreened constant-kinetic $-4.32$ vs.\ CPL $-8.29$), as does substituting the Chen--Huang--Wang distance prior~\cite{ChenHuangWang2019} ($n=1{,}619$: screened $-3.66$, unscreened $-4.31$ vs.\ CPL $-7.03$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Real-sky confrontation of explicit causal conformal $F(\phi)R$ families against $\LCDM$ and CPL on $n = 1{,}620$ entries (DESI~DR2 BAO + Pantheon+ + Planck PR3 primary + PR4 lensing + eBOSS growth, \lean{results/phase12_true_causal_sky_fit.json}). Top: non-tachyonic finite-mass fits ($m_E^2/H_E^2 \ge 0.02$). Bottom: background-only high-$k$ fits illustrating the tachyonic trap.}
+\label{tab:phase12}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Model ($n = 1{,}620$)} & \textbf{$k$} & \textbf{$\chi^2$} & \textbf{$\dchi$} & \textbf{$\Delta\mathrm{AIC}$} & \textbf{$\Delta\mathrm{BIC}$} & \textbf{$H_0$} & \textbf{$\Om$} & \textbf{$S_8$} & \textbf{$\min m_E^2/H_E^2$} \\
+\midrule
+$\LCDM$ (GR baseline) & $5$ & $1434.76$ & $0.00$ & $0.00$ & $0.00$ & $68.29$ & $0.3025$ & $0.8121$ & --- \\
+CPL ($w_0=-0.851, w_a=-0.557$) & $7$ & $1426.03$ & $-8.72$ & $-4.72$ & $+6.06$ & $67.68$ & $0.3103$ & $0.8257$ & --- \\
+DESI $(\mu_0,\Sigma_0)$ template & $7$ & $1433.60$ & $-1.15$ & $+2.85$ & $+13.63$ & $68.34$ & $0.3017$ & $0.8266$ & --- \\
+Screened polynomial ($F(\phi)R$) & $8$ & $1429.76$ & $-5.00$ & $+1.00$ & $+17.17$ & $67.44$ & $0.3096$ & $0.8397$ & $+6.40$ \\
+Screened const.\ kinetic ($F(\phi)R$) & $8$ & $1430.24$ & $-4.51$ & $+1.49$ & $+17.66$ & $67.44$ & $0.3097$ & $0.8380$ & $+5.79$ \\
+Unscreened const.\ kinetic ($F(\phi)R$) & $8$ & $1430.68$ & $-4.08$ & $+1.92$ & $+18.09$ & $67.48$ & $0.3098$ & $0.8152$ & $+0.020$ \\
+Unscreened polynomial ($F(\phi)R$) & $8$ & $1618.96$ & $+184.21$ & $+190.21$ & $+206.38$ & $60.23$ & $0.3827$ & $0.8214$ & $+0.020$ \\
+Cond.\ WD lum.\ (finite mass) & $8$ & $1429.97$ & $-4.79$ & $+1.21$ & $+17.38$ & $67.54$ & $0.3091$ & $0.8144$ & $+0.020$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Background-only high-$k$ diagnostics (no mass-stability constraint --- Tachyonic Trap):}} \\
+Unscreened const.\ kinetic (high-$k$) & $8$ & $1425.95$ & $-8.81$ & $-2.81$ & $+13.36$ & $68.05$ & $0.3060$ & $0.8457$ & $\mathbf{-55.55}$ \\
+Unscreened polynomial (high-$k$) & $8$ & $1426.41$ & $-8.35$ & $-2.35$ & $+13.82$ & $67.78$ & $0.3076$ & $0.8395$ & $\mathbf{-37.06}$ \\
+Cond.\ WD lum.\ (high-$k$) & $8$ & $1423.21$ & $-11.54$ & $-5.54$ & $+10.63$ & $67.63$ & $0.3094$ & $0.8464$ & $\mathbf{-37.52}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase12_true_causal_sky_fit.png}
+  \caption{Real-sky confrontation of non-tachyonic causal conformal $F(\phi)R$ gravity ($n=1{,}620$, \lean{results/phase12_true_causal_sky_fit.json}). Top left: $\dchi$ and $\Delta\mathrm{AIC}$ relative to $\LCDM$ (both causal scalar families lose on AIC). Top right: block-by-block $\dchi$ showing why $F(\phi)R$ fails to match CPL's primary-CMB geometry improvement. Bottom left and right: predicted eBOSS $f\sigma_8(z)$ and Planck PR4 lensing bandpowers ($S_8$ increases to $0.840$ in screened $F(\phi)R$).}
+  \label{fig:phase12}
+\end{figure}
+
+%% ============================================================================
+\section{The Five-Suspect Trial Across Pantheon+, DES~Y5, and No-SNe}
+\label{sec:phase13}
+
+To place conformal gravity head-to-head against every remaining physical and systematic hypothesis on equal footing, we execute a $39$-fit Five-Suspect Trial (\lean{results/phase13_five_suspect_trial.json}: $30$ core fits $+$ $6$ recombination-density $R$ sensitivities $+$ $3$ anchor-profiled diagnostics) across three suites sharing the identical DESI~DR2 BAO, Planck PR3 primary, Planck PR4 lensing, and eBOSS growth core ($30$ data points): (i)~\textbf{Pantheon+} ($1{,}590$ SNe, $n=1{,}620$), (ii)~\textbf{DES~Y5 tag~1.3}~\cite{DES2024_SN5YR} ($1{,}829$ SNe, $n=1{,}859$, $194$ non-DES anchor stars), and (iii)~\textbf{No-SNe} ($n=30$).
+
+Five distinct classes are tested alongside $\LCDM$ and unrestricted CPL~\cite{ChevallierPolarski2001,Linder2003}:
+\begin{enumerate}
+  \item \textbf{Suspect~1 (Non-phantom thawing dark energy):} $w(a) = w_{\mathrm{early}} + w_{\mathrm{rise}}\,a$ with $w_{\mathrm{early}} \ge -1$, $w_{\mathrm{rise}} \ge 0$ (strictly $w(a) \ge -1$ for all $a>0$).
+  \item \textbf{Suspect~2 (Non-tachyonic causal conformal $F(\phi)R$):} Screened polynomial and unscreened constant-kinetic models from Section~\ref{sec:phase12}.
+  \item \textbf{Suspect~3 (Interacting dark energy via pinned CLASS~3.4.5):} Exact synchronous-gauge Einstein--Boltzmann perturbations evolved with CLASS~3.4.5~\cite{Blas2011_CLASS} for (a)~geodesic CDM-proportional vacuum exchange $Q = \dot V = \xi H \rho_c$ ($\xi \le 0$ for positive early $V,\rho_c$~\cite{Martinelli2019_InteractingVacuum}), (b)~vacuum-proportional geodesic exchange $Q = \xi H V$ ($w=-1$, both signs~\cite{Kaeonikhom2023}), and (c)~doom-factor-stable coupled fluid ($w=-0.95$, $c_s^2=1$, $Q_{\mathrm{DE}} = \xi H \rho_{\mathrm{DE}}$, $\xi \ge 0$, avoiding the Valiviita--Majerotto--Maartens instability~\cite{Valiviita2008,Gavela2010}).
+  \item \textbf{Suspect~4 (Low-$z$ SN anchor step $\Delta M$~\cite{Efstathiou2024}):} $\LCDM$ plus a single constant magnitude offset $\Delta M$ applied to non-DES anchor surveys ($\texttt{IDSURVEY}\neq 10$, $194$ rows in DES~Y5; $z_{\mathrm{HD}}<0.1$, $630$ rows in Pantheon+).
+  \item \textbf{Suspect~5 (Linear SN magnitude drift $\alpha z_{\mathrm{HD}}$):} $\LCDM$ plus a single smooth redshift drift in SN magnitudes.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Five-Suspect Trial scorecard across Pantheon+ ($n=1{,}620$), DES~Y5 tag~1.3 ($n=1{,}859$), and No-SNe ($n=30$) using pinned CLASS~3.4.5 Boltzmann perturbations for IDE (\lean{results/phase13_five_suspect_trial.json}). Bold highlights the BIC winner in DES~Y5.}
+\label{tab:phase13}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrr|rrr|rrr|c@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{Pantheon+ ($1{,}590$ SNe)}} & \multicolumn{3}{c|}{\textbf{DES~Y5 tag~1.3 ($1{,}829$ SNe)}} & \multicolumn{3}{c|}{\textbf{No-SNe ($n=30$)}} & \\
+\textbf{Model} & $\dchi$ & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ & $\dchi$ & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ & $\dchi$ & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ & $S_8$ (DES / NoSN) \\
+\midrule
+$\LCDM$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.814 / 0.810$ \\
+Non-phantom CPL & $-0.86$ & $+3.14$ & $+13.92$ & $-4.93$ & $-0.93$ & $+10.13$ & $0.00$ & $+4.00$ & $+6.80$ & $0.811 / 0.810$ \\
+Conformal (screened) & $-5.00$ & $+1.00$ & $+17.17$ & $-15.48$ & $-9.48$ & $+7.10$ & $-2.34$ & $+3.66$ & $+7.87$ & $0.847 / 0.849$ \\
+Conformal (unscreened) & $-4.08$ & $+1.92$ & $+18.09$ & $-14.33$ & $-8.33$ & $+8.25$ & $-3.38$ & $+2.62$ & $+6.82$ & $0.822 / 0.835$ \\
+IDE: $Q = \xi H \rho_c$ & $-0.01$ & $+1.99$ & $+7.38$ & $-0.04$ & $+1.96$ & $+7.49$ & $0.00$ & $+2.00$ & $+3.40$ & $0.812 / 0.810$ \\
+IDE: $Q = \xi H V$ & $-3.66$ & $-1.66$ & $+3.73$ & $-3.53$ & $-1.53$ & $+4.00$ & $-3.75$ & $-1.75$ & $-0.35$ & $0.804 / 0.800$ \\
+IDE: fluid ($w=-0.95$) & $+3.14$ & $+5.14$ & $+10.53$ & $-1.86$ & $+0.14$ & $+5.67$ & $+6.21$ & $+8.21$ & $+9.61$ & $0.808 / 0.807$ \\
+SN anchor step $\Delta M$ & $-2.48$ & $-0.48$ & $+4.91$ & $\mathbf{-13.41}$ & $\mathbf{-11.41}$ & $\mathbf{-5.88}$ & --- & --- & --- & $0.811 / \text{---}$ \\
+SN linear drift $\alpha z$ & $-2.21$ & $-0.21$ & $+5.18$ & $-8.83$ & $-6.83$ & $-1.30$ & --- & --- & --- & $0.810 / \text{---}$ \\
+\midrule
+Unrestricted CPL (ref.) & $-8.72$ & $-4.72$ & $+6.06$ & $-18.85$ & $-14.85$ & $-3.80$ & $-7.82$ & $-3.82$ & $-1.02$ & $0.831 / 0.840$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The trial verdict (Table~\ref{tab:phase13}, Figure~\ref{fig:phase13}) splits the apparent anomaly cleanly into two distinct pieces:
+\begin{enumerate}
+  \item \textbf{In DES~Y5 tag~1.3, a single low-$z$ anchor step $\Delta M = +43.5 \pm 11.7\text{ mmag}$ wins BIC outright ($\Delta\mathrm{BIC} = -5.88$ vs.\ CPL's $-3.80$)} with $\dchi = -13.41$ (or $-13.97$ for a $z_{\mathrm{HD}}<0.1$ cut affecting $197$ stars, $\Delta M = +44.2\pm 11.7\text{ mmag}$). Moreover, when the anchor step is profiled simultaneously inside CPL, CPL's residual improvement in DES~Y5 collapses from $-18.85$ to $-5.77$---smaller than Pantheon+'s anchor-profiled CPL gain ($-6.50$)!
+  \item \textbf{None of the tested causal dark-energy theories explain DES~Y5 without failing BIC or raising $S_8$:} Non-phantom CPL fails across all three suites ($\dchi = -0.86, -4.93, 0.00$). Causal non-tachyonic $F(\phi)R$ loses on BIC in every suite and inflates $S_8$ to $0.840\text{--}0.849$. Among CLASS-verified IDE models, CDM-proportional exchange stalls at $\xi \approx 0$ ($\dchi \approx 0$; confirmed under early-recombination $R$ sensitivity), the stable $w=-0.95$ fluid degrades the fit, and only vacuum-proportional exchange ($Q = \xi H V$, $\xi \approx -0.0147$) survives with a modest, SN-independent $\dchi = -3.53\text{ to }-3.75$ while mildly lowering $S_8$ to $0.800\text{--}0.804$.
+  \item \textbf{A residual SN-free BAO+CMB preference ($\dchi = -7.82$) remains}, completely untouched by SN nuisance parameters. Both parts---the DES low-$z$ step and the SN-free BAO+CMB core---demand direct forensic dissection.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{plots/phase13_five_suspect_trial.png}
+  \caption{Five-Suspect Trial across Pantheon+ ($1{,}590$ SNe), DES~Y5 tag~1.3 ($1{,}829$ SNe), and No-SNe ($30$ points) sharing the identical DESI~DR2 BAO, Planck PR3/PR4, and eBOSS core (\lean{results/phase13_five_suspect_trial.json}). Filled circles show $\dchi$ and open squares show $\Delta\mathrm{AIC}$ relative to $\LCDM$. The single low-$z$ SN anchor step captures $-13.41$ of DES~Y5's $-18.85$ CPL gain and beats CPL on BIC, while vacuum-proportional IDE ($Q = \xi H V$) provides a modest SN-independent $-3.53\text{ to }-3.75$.}
+  \label{fig:phase13}
+\end{figure}
+
+%% ============================================================================
+\section{DES Recalibration Forensics (Tag~1.3 vs.\ Dovekie) and the BAO+CMB Core}
+\label{sec:phase14}
+
+Following Efstathiou's critique~\cite{Efstathiou2024} and Vincenzi et al.'s response~\cite{Vincenzi2025}, Popovic et al.~\cite{Popovic2025_Dovekie} released the recalibrated DES~Y5 \textbf{Dovekie} catalog ($1{,}820$ SNe, $197$ non-DES anchor stars). We perform a strict one-to-one audit between DES~Y5 tag~1.3, Dovekie, and Pantheon+, alongside an independent primary-CMB and BAO-bin ablation of the SN-free core (\lean{results/phase14_des_forensics_and_bao_core.json}).
+
+\subsection{Exact Tag~1.3 to Dovekie Supernova Evolution}
+
+Matching by identical case-insensitive CID, survey code, and $|\Delta z_{\mathrm{HEL}}| \le 0.001$ pairs $1{,}718$ identical light curves between tag~1.3 and Dovekie ($1{,}532$ DES, $114$ Foundation, $29$ CfA3K, $19$ CfA4p2, $13$ CfA3S, $8$ CSP, $3$ CfA4p3). Evaluating all three SN releases inside the identical Phase~13 likelihood (Table~\ref{tab:phase14}, Figure~\ref{fig:phase14}) shows a clean monotonic retreat:
+\begin{itemize}
+  \item \textbf{CPL significance drops from $3.94\sigma$ to $3.02\sigma$:} Tag~1.3 ($\dchi = -18.85$, $p=8.1\times 10^{-5}$, $3.94\sigma$) softens in Dovekie to $\dchi = -11.96$ ($p=2.5\times 10^{-3}$, $3.02\sigma$), approaching Pantheon+ ($\dchi = -8.72$, $2.49\sigma$).
+  \item \textbf{A $+35.6\pm 12.2\text{ mmag}$ ($2.91\sigma$) low-$z$ anchor step persists in Dovekie:} The fitted non-DES step decreases by $-7.97\text{ mmag}$ from $+43.52\text{ mmag}$ ($3.66\sigma$, tag~1.3) to $+35.56\text{ mmag}$ ($2.91\sigma$, Dovekie; $1\sigma$ interval $[23.3, 47.8]\text{ mmag}$). Exact stepwise decomposition attributes $-6.32\text{ mmag}$ to revised distances/redshifts (dominated by Foundation $-8.6\text{ mmag}$, CfA3S $-29.3\text{ mmag}$, CfA4p2 $-18.3\text{ mmag}$ relative to DES), $-1.11\text{ mmag}$ to revised covariance, $-0.77\text{ mmag}$ to sample membership, and $+0.24\text{ mmag}$ to cosmological refit.
+  \item \textbf{Profiling the anchor collapses Dovekie CPL to $1.58\sigma$:} Including the single low-$z$ anchor offset inside both $\LCDM$ and CPL reduces Dovekie's CPL gain to $\dchi = -4.34$ ($p=0.114$, $1.58\sigma$)---lower than both tag~1.3 ($-5.77$) and Pantheon+ ($-6.50$).
+\end{itemize}
+
+\subsection{Dissecting the SN-Free BAO+CMB Core: PR3, PR4, Direct ACT~DR6, and \texorpdfstring{$z=0.706$}{z=0.706}}
+
+Turning to the SN-free core, flat-$\LCDM$ DESI~DR2 BAO shape alone prefers $\Om = 0.2975^{+0.0088}_{-0.0085}$ ($\chi^2 = 10.27$, $H_0 r_d = 10{,}154\,\mathrm{km\,s}^{-1}$). Comparing against flat-$\LCDM$ CMB matter densities shows only a $1.55\sigma$ difference against Planck PR3 ($\Delta\Om = +0.0188$), falling to \textbf{$1.07\sigma$} against Planck PR4 HiLLiPoP+LoLLiPoP~\cite{Tristram2024_PR4} ($\Delta\Om = +0.0119$), versus $2.57\sigma$ for ACT~DR6+$\tau$ ($\Delta\Om = +0.0389$; $1.77\sigma$ via direct spectral profile cost).
+
+We evaluate BAO + primary CMB across Planck PR3, Planck PR4, ACT+$\tau$, and---crucially---a \textbf{direct uncompressed $135$-band ACT~DR6 TT/TE/EE power-spectrum likelihood}~\cite{Louis2025_ACT_DR6} ($600 \le \ell \le 6500$, full window matrices and covariance, zero external $\tau$ likelihood, evolved directly via CAMB~2.0.5):
+\begin{itemize}
+  \item \textbf{Primary-CMB dependence (Table~\ref{tab:phase14}):} On BAO + primary CMB alone, CPL $\dchi$ softens from $-8.07$ ($2.37\sigma$) with Planck PR3 to \textbf{$-6.08$} ($1.98\sigma$) with Planck PR4, and \textbf{$-5.79$} ($p=0.055$, \textbf{$1.92\sigma$}) with direct $135$-band ACT~DR6 spectra ($\chi^2 = 164.86 \to 159.06$; narrowing the $\tau\in[0.02,0.11]$ and gain $[0.97,1.03]$ boxes changes this trivially to $165.08 \to 159.33$, $\dchi = -5.75$). In direct ACT+BAO, spatial curvature $\Omega_k = +0.0037$ absorbs $\dchi = -2.77$, while free $r_d$ absorbs $-0.96$ and free $\sum m_\nu$ absorbs $-1.02$.
+  \item \textbf{Single-bin BAO leverage at $z = 0.706$:} Leave-one-bin-out ablation of the $13$-point DESI~DR2 BAO vector inside the Phase~13 SN-free core ($\dchi = -7.82$) reveals extreme concentration: omitting any of the six bins at $z = 0.295, 0.51, 0.934, 1.321, 1.484, 2.33$ leaves $\dchi \in [-8.96, -6.92]$, whereas omitting the \textbf{single LRG bin at $z = 0.706$ nearly halves the preference from $-7.82$ to $-4.19$} ($1.54\sigma$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase~14 forensic summary (\lean{results/phase14_des_forensics_and_bao_core.json}). Top: SN release evolution (Pantheon+, DES~Y5 tag~1.3, Dovekie). Middle: SN-free BAO+primary CMB across PR3, PR4, ACT+$\tau$, and direct $135$-band ACT~DR6 spectra. Bottom: DESI~DR2 BAO leave-one-bin-out ablation in the Phase~13 SN-free core.}
+\label{tab:phase14}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{SN Release ($+30$ shared core)} & \textbf{$N_{\mathrm{SN}}$ ($N_{\mathrm{anc}}$)} & \textbf{CPL $\dchi$ ($\sigma$)} & \textbf{Anchor Step $\Delta M$ (mmag)} & \textbf{Step $\dchi$ ($\sigma$)} & \textbf{CPL w/ Anchor $\dchi$ ($\sigma$)} \\
+\midrule
+Pantheon+ & $1{,}590$ ($630$) & $-8.72$ ($2.49\sigma$) & $+16.6 \pm 10.5$ & $-2.48$ ($1.58\sigma$) & $-6.50$ ($2.07\sigma$) \\
+DES~Y5 tag~1.3 & $1{,}829$ ($194$) & $-18.85$ ($3.94\sigma$) & $+43.5 \pm 11.7$ & $-13.41$ ($3.66\sigma$) & $-5.77$ ($1.91\sigma$) \\
+DES~Y5 Dovekie & $1{,}820$ ($197$) & $-11.96$ ($3.02\sigma$) & $+35.6 \pm 12.2$ & $-8.47$ ($2.91\sigma$) & $\mathbf{-4.34}$ ($\mathbf{1.58\sigma}$) \\
+\midrule
+\textbf{SN-Free BAO + Primary CMB} & \textbf{$\Delta\Om$ ($\sigma$)} & \textbf{CPL $\dchi$ ($\sigma$)} & \textbf{Free $r_d$ $\dchi$} & \textbf{$\Omega_k$ $\dchi$} & \textbf{$N_{\mathrm{eff}}$ / $\sum m_\nu$ $\dchi$} \\
+\midrule
+DESI~DR2 BAO + Planck PR3 (comp.) & $+0.0188$ ($1.55\sigma$) & $-8.07$ ($2.37\sigma$) & $-2.52$ & $+2.65$ & $+0.49$ / $+3.51$ \\
+DESI~DR2 BAO + Planck PR4 (comp.) & $+0.0119$ ($1.07\sigma$) & $-6.08$ ($1.98\sigma$) & $-1.57$ & $-0.77$ & $-0.74$ / $-2.04$ \\
+DESI~DR2 BAO + ACT+$\tau$ (comp.) & $+0.0389$ ($2.57\sigma$) & $-10.71$ ($2.83\sigma$) & $-3.84$ & --- & --- \\
+DESI~DR2 BAO + \textbf{Direct ACT~DR6} ($135$ bands) & $+0.0382$ ($1.77\sigma$) & $\mathbf{-5.79}$ ($\mathbf{1.92\sigma}$) & $-0.96$ & $-2.77$ & $-0.02$ / $-1.02$ \\
+\midrule
+\textbf{Phase~13 SN-Free Core Ablation} & \textbf{All ($n=30$)} & \textbf{Omit $z=0.51$} & \textbf{Omit $z=0.706$} & \textbf{Omit $z=0.934$} & \textbf{Omit $z=2.33$} \\
+\midrule
+CPL $\dchi$ vs.\ $\LCDM$ & $-7.82$ & $-7.79$ & $\mathbf{-4.19}$ & $-6.92$ & $-8.96$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase14_des_forensics_and_bao_core.png}
+  \caption{DES recalibration forensics and SN-free BAO+CMB core audit (\lean{results/phase14_des_forensics_and_bao_core.json}). Top left: profiled low-$z$ magnitude step across Pantheon+, tag~1.3, and Dovekie. Top right: exact tag~1.3$\to$Dovekie step decomposition ($-6.32\text{ mmag}$ from revised distances/redshifts). Bottom left: flat-$\LCDM$ $\Om$ consistency across DESI~BAO, Planck PR3/PR4, and ACT+$\tau$. Bottom right: SN-free BAO+CMB fit gains across PR3, PR4, and direct $135$-band ACT~DR6 spectra.}
+  \label{fig:phase14}
+\end{figure}
+
+%% ============================================================================
+\section{The Dovekie Smoking Gun, Bias-Correction Root Cause, and the Union3 Caveat}
+\label{sec:phase15-16}
+
+Why does a $+35.6 \pm 12.2\text{ mmag}$ ($2.91\sigma$) low-$z$ anchor step survive even after the Dovekie photometric recalibration? We answer this question in two stages: first isolating the exact catalog column responsible on identical supernovae (\lean{results/phase15_dovekie_smoking_gun.json}), and second auditing the full-catalog bias-correction behavior and Union3 (\lean{results/phase16_biascor_root_cause.json}).
+
+\subsection{Eliminating Single-Survey, Local-Void, and Sky-Dipole Hypotheses}
+
+Retrieving transient sky coordinates for all $1{,}820$ Dovekie supernovae from three official \texttt{HEAD.FITS} archives ($0$ missing coordinates) eliminates every competing astrophysical or single-survey explanation (Figure~\ref{fig:phase15}):
+\begin{enumerate}
+  \item \textbf{All six nearby anchor surveys are mutually homogeneous:} Fitting separate intercepts to CSP ($+19.5\text{ mmag}$, $n=8$), CfA3S ($+14.8\text{ mmag}$, $n=16$), CfA3K ($+43.9\text{ mmag}$, $n=31$), CfA4p2 ($+27.4\text{ mmag}$, $n=22$), CfA4p3 ($+20.5\text{ mmag}$, $n=3$), and Foundation ($+38.8\text{ mmag}$, $n=117$) improves $\chi^2$ by only $0.90$ for $5$ extra degrees of freedom ($p = 0.970$, $\Delta\mathrm{AIC} = +9.10$). Dropping Foundation entirely still leaves an offset of $+35.5 \pm 16.2\text{ mmag}$ ($\dchi = -4.77$); dropping any other survey leaves $+31.8\text{ to }+38.6\text{ mmag}$.
+  \item \textbf{No low-$z$ sky dipole in Dovekie:} Across all $201$ Dovekie stars at $z_{\mathrm{HD}} < 0.1$, a three-component dipole yields only $\dchi = 1.76$ ($p = 0.624$, amplitude $16.3\text{ mmag}$), ruling out a directional bulk-flow or hemispheric calibration artifact (whereas Pantheon+'s larger $630$-star $z<0.1$ sample exhibits a $p < 0.05$ dipole in the full low-$z$ set, dropping below threshold on matched events).
+  \item \textbf{A local underdense void has the wrong sign:} Fitting a smooth Hubble-flow transition centered at $z=0.05$ (width $0.015$) requires a \emph{negative} local expansion shift $\delta H_0/H_0 = -2.02\%$ (an overdensity, $+44.2\text{ mmag}$ fainter locally), opposite to a local underdense void ($\delta H_0 > 0$). Similarly, host-mass, color, and stretch interactions with the anchor indicator show no significant split.
+\end{enumerate}
+
+\subsection{The 340-Star Smoking Gun and Full-Covariance Bias-Column Swap}
+
+Cross-matching Dovekie ($1{,}820$ SNe) against Pantheon+ ($1{,}590$ SNe) by exact CID or unambiguous sky position, peak date, and $|\Delta z_{\mathrm{HEL}}| \le 0.001$ identifies \textbf{$340$ identical supernova explosions} observed by both pipelines: $191$ nearby non-DES anchor stars and $149$ distant DES stars (plus $2$ conflicting-redshift DES objects, CIDs \texttt{1304442} with $\Delta z_{\mathrm{HEL}}=0.0074$ and \texttt{1306980} with $\Delta z_{\mathrm{HEL}}=0.0021$, transparently flagged and verified not to change any conclusion).
+
+Because each catalog computes its standardized distance modulus via the Tripp relation $\mu = m_B + \alpha x_1 - \beta c + \gamma G_{\mathrm{host}} - \Delta\mu_{\mathrm{bias}} - M_B$ (verified by linear regression replay to $0.17\text{ mmag}$ RMS in Dovekie and $0.04\text{ mmag}$ RMS in Pantheon+), taking the low-minus-high double difference of (Dovekie $-$ Pantheon+) across the exact same $340$ explosions cancels arbitrary zero points and isolates the source of the discrepancy term by term (Table~\ref{tab:phase15-16}, Figure~\ref{fig:phase15}):
+\begin{itemize}
+  \item \textbf{Raw low-minus-high contrast:} $+39.14\text{ mmag}$ equal-weight ($+38.87\text{ mmag}$ $z$-adjusted; $+39.54\text{ mmag}$ minimax-weighted).
+  \item \textbf{Exact Tripp decomposition:} Peak apparent magnitude $m_B$ contributes \textbf{$-3.85\text{ mmag}$} (wrong sign!), stretch standardization $+4.23\text{ mmag}$, color standardization $-11.69\text{ mmag}$, and host-mass step $+7.21\text{ mmag}$ (all four non-bias terms sum to $-4.10\text{ mmag}$). The subtracted catalog bias correction (\texttt{biasCor\_mu} in Dovekie vs.\ \texttt{biasCor\_m\_b} in Pantheon+) alone contributes \textbf{$+43.24\text{ mmag}$} (exact rational $12{,}306{,}739 / 284{,}590\text{ mmag}$; $+43.84\text{ mmag}$ including the $2$ discrepant-$z$ stars; $+33.61\text{ mmag}$ minimax-weighted).
+  \item \textbf{Full-covariance bias-column swap:} Swapping the published bias-correction columns between Dovekie and Pantheon+ on the $340$ shared stars and refitting each catalog with its full marginal covariance cuts Dovekie's matched inner step in half from \textbf{$77.35 \pm 17.33\text{ mmag}$} ($\dchi = -19.93$) to \textbf{$38.22 \pm 17.33\text{ mmag}$} ($\dchi = -4.87$), while simultaneously \emph{creating} a $+54.36 \pm 18.83\text{ mmag}$ ($\dchi = -8.33$) step inside Pantheon+ (up from $19.29 \pm 18.83\text{ mmag}$, $\dchi = -1.05$)!
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase15_dovekie_smoking_gun.png}
+  \caption{The Dovekie smoking gun across all $1{,}820$ located supernovae (\lean{results/phase15_dovekie_smoking_gun.json}). Top left: all six independent nearby anchor surveys agree with the common $+35.6\text{ mmag}$ offset ($p=0.970$). Top right: $\chi^2$ gain as the low-$z$ step boundary scans $z \in [0.05, 0.20]$. Bottom left: exact Tripp decomposition on $340$ shared Dovekie--Pantheon+ explosions ($+39.14\text{ mmag}$ raw contrast $= +43.24\text{ mmag}$ bias correction vs.\ $-3.85\text{ mmag}$ peak magnitude $m_B$). Bottom right: null $201$-star low-$z$ dipole in Dovekie ($p=0.624$).}
+  \label{fig:phase15}
+\end{figure}
+
+\subsection{Bias-Correction Root Cause, Full-Catalog Sign Reversal, and the Union3 Caveat}
+
+Inspecting $56$ SHA-256-verified catalog and covariance files in Phase~16 (\lean{results/phase16_biascor_root_cause.json}) clarifies \emph{both} why the $340$-star bias gap arises and why extrapolating from the $340$-star subset to the entire Hubble diagram requires extreme caution (Table~\ref{tab:phase15-16}, Figure~\ref{fig:phase16}):
+\begin{enumerate}
+  \item \textbf{Stratification of the $340$-star gap:} On the $191$ shared nearby stars, Dovekie's mean recorded \texttt{biasCor\_mu} is $-59.05\text{ mmag}$ versus $-7.71\text{ mmag}$ in Pantheon+ ($\Delta = -51.34\text{ mmag}$, exact rational $-49{,}032/955$, uniformly negative across all six nearby surveys from $-44.8$ to $-64.5\text{ mmag}$). On the $149$ shared distant DES stars, the difference is only $-8.10\text{ mmag}$ ($-16.04$ vs.\ $-7.95\text{ mmag}$, exact rational $-12{,}067/1{,}490$). Pooled linear covariate regression shows that differences in mean color, stretch, and host mass account for $+0.08$, $+0.10$, and $-1.31\text{ mmag}$ respectively---virtually zero---leaving $+28.06 \pm 14.29\text{ mmag}$ as a stratum group intercept plus $+16.31\text{ mmag}$ along redshift (or $+44.26 \pm 4.86\text{ mmag}$ without redshift). Projecting Dovekie's individual systematic covariance blocks onto the matched contrast confirms that dust/intrinsic-scatter modeling (\texttt{BS21}) carries an unsigned RMS scale of $9.52\text{ mmag}$, an order of magnitude larger than spectroscopic efficiency (\texttt{EFF\_ZSPEC}, $0.63\text{ mmag}$) and mass-step location (\texttt{MASSLOC}, $0.27\text{ mmag}$), echoing the independent simulation findings of Vincenzi et al.~\cite{Vincenzi2025}, Camilleri et al.~\cite{Camilleri2026_Unite}, and Holme \& Appleby~\cite{HolmeAppleby2026}.
+  \item \textbf{CRITICAL full-catalog sign reversal ($-6.31\text{ mmag}$):} When we evaluate the unweighted \texttt{biasCor} curve across \emph{all} $1{,}820$ Dovekie and $1{,}590$ Pantheon+ light curves, the near-minus-distant contrast \textbf{reverses sign to $-6.31\text{ mmag}$} (Dovekie: $-58.99\text{ mmag}$ near vs.\ $-68.48\text{ mmag}$ distant; Pantheon+: $-8.85\text{ mmag}$ near vs.\ $-12.03\text{ mmag}$ distant). Why? The $149$ distant DES stars shared with Pantheon+ are bright, spectroscopically confirmed events ($\langle\texttt{biasCor\_mu}\rangle = +7.56\text{ mmag}$ at $z\in[0.45,0.70]$), whereas the $1{,}470$ faint photometrically classified DES supernovae absent from Pantheon+ carry massive negative Malmquist/selection corrections: \textbf{$-87.91\text{ mmag}$} ($n=719$) at $z\in[0.45,0.70]$ and \textbf{$-81.62\text{ mmag}$} ($n=253$) at $z\in[0.70,1.10]$ (making the full Dovekie bin means $-84.21$ and $-81.03\text{ mmag}$)! Thus, the low-$z$ simulation offset ($-51.34\text{ mmag}$) is unmistakable on shared objects, but the full DES~Y5 Hubble diagram mixes that low-$z$ baseline with deep high-$z$ photometric selection corrections.
+  \item \textbf{Independent Union3 and Union3.1 caveat:} Replaying Rubin et al.'s $22$-node Union3~\cite{Rubin2023_Union3} and Hoyt et al.'s Union3.1~\cite{Hoyt2026_Union31} spline-node likelihoods inside our exact Phase~13 framework yields $\dchi = \mathbf{-14.45}$ ($3.38\sigma$) for CPL in Union3 ($w_0=-0.695, w_a=-0.992$) and $\dchi = \mathbf{-11.06}$ ($2.88\sigma$) in Union3.1 ($w_0=-0.760, w_a=-0.829$). A strict $z<0.1$ step (moving only the $z=0.05$ node) absorbs just $-0.37$ in Union3 ($-0.96$ in Union3.1), though shifting both $z=0.05$ and $z=0.10$ nodes absorbs $-6.81$ ($+40.7\pm 15.6\text{ mmag}$) in Union3 and $-8.03$ ($+41.1\pm 14.5\text{ mmag}$) in Union3.1. Because compressed spline nodes cannot isolate individual low-$z$ survey calibrations, Union3/Union3.1 remains an open, independent challenge.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase~15--16 paired $340$-star decomposition, full-covariance bias swap, full-catalog reversal, and Union3/Union3.1 audit (\lean{results/phase15_dovekie_smoking_gun.json}, \lean{results/phase16_biascor_root_cause.json}).}
+\label{tab:phase15-16}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Paired 340-Star Decomposition (Dovekie $-$ Pantheon+, Low $-$ High)} & \textbf{Equal Weight} & \textbf{Minimax Weight} & \textbf{Stratum Means (\texttt{biasCor})} & \textbf{D $-$ P (mmag)} \\
+\midrule
+Raw observed contrast & $+39.14\text{ mmag}$ & $+39.54\text{ mmag}$ & Shared near ($n=191$) & $-51.34$ ($-49032/955$) \\
+Subtracted catalog bias (\texttt{biasCor}) & $\mathbf{+43.24\text{ mmag}}$ & $\mathbf{+33.61\text{ mmag}}$ & Shared distant ($n=149$) & $-8.10$ ($-12067/1490$) \\
+Peak magnitude ($m_B$) & $-3.85\text{ mmag}$ & $-4.51\text{ mmag}$ & Full catalog near ($201$ vs.\ $630$) & $-50.13$ \\
+Stretch $+$ Color $+$ Host step & $-0.26\text{ mmag}$ & $+10.44\text{ mmag}$ & Full catalog dist.\ ($1{,}619$ vs.\ $960$) & $-56.45$ ($\Rightarrow \mathbf{-6.31}$ net) \\
+\midrule
+\textbf{Full-Cov Bias Swap (340 Shared Stars)} & \textbf{Published Step} & \textbf{Pub.\ $\dchi$} & \textbf{Swapped-Bias Step} & \textbf{Swap $\dchi$} \\
+\midrule
+Dovekie ($n=340+30$ core) & $77.35 \pm 17.33\text{ mmag}$ & $-19.93$ & $\mathbf{38.22 \pm 17.33\text{ mmag}}$ & $-4.87$ \\
+Pantheon+ ($n=340+30$ core) & $19.29 \pm 18.83\text{ mmag}$ & $-1.05$ & $\mathbf{54.36 \pm 18.83\text{ mmag}}$ & $-8.33$ \\
+\midrule
+\textbf{Independent Union Releases ($22$ Spline Nodes $+ 30$ Core)} & \textbf{CPL $\dchi$ ($\sigma$)} & \textbf{Step $z<0.1$ $\dchi$} & \textbf{Step $z\le 0.1$ $\dchi$} & \textbf{CPL $+$ Step $z\le 0.1$} \\
+\midrule
+Union3~\cite{Rubin2023_Union3} & $\mathbf{-14.45}$ ($3.38\sigma$) & $-0.37$ & $-6.81$ ($+40.7\text{ mmag}$) & $-15.25$ \\
+Union3.1~\cite{Hoyt2026_Union31} & $\mathbf{-11.06}$ ($2.88\sigma$) & $-0.96$ & $-8.03$ ($+41.1\text{ mmag}$) & $-13.30$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase16_biascor_root_cause.png}
+  \caption{Root-cause audit of catalog bias corrections and Union3 sensitivity (\lean{results/phase16_biascor_root_cause.json}). Top left: mean Dovekie$-$Pantheon+ \texttt{biasCor} across all six nearby surveys ($\approx -51\text{ mmag}$) versus distant DES redshift bins. Top right: full-catalog vs.\ matched-subset \texttt{biasCor} vs.\ redshift, exposing the $-84/-81\text{ mmag}$ faint photometric DES dip at $z=0.45\text{--}1.1$ that reverses the unpaired contrast to $-6.31\text{ mmag}$. Bottom left: linear covariate accounting ($0.08\text{ mmag}$ color, $0.10\text{ mmag}$ stretch, $-1.31\text{ mmag}$ host mass). Bottom right: Union3 joint $\dchi = -14.45$.}
+  \label{fig:phase16}
+\end{figure}
+
+%% ============================================================================
+\section{The ZTF~DR2 Tiebreaker and Anchor-Free Cosmology}
+\label{sec:phase17}
+
+Can an entirely independent low-$z$ supernova survey replace the legacy CfA/CSP/Foundation anchor and break the tie? We audit the complete Zwicky Transient Facility (ZTF) SN~Ia DR2 public release~\cite{Rigault2024_ZTF_DR2} ($3{,}628$ supernovae; $45$ SHA-256-verified files, \lean{results/phase17_ztf_dr2_tiebreaker.json}). Applying both public quality and coverage flags ($2{,}666$ stars), $0 < z_{\mathrm{HEL}} < 0.06$ ($992$ stars), and removing $22$ peculiar subtypes and $14$ missing-$x_0$ entries yields $956$ normal/untyped cosmological SNe~Ia spanning $z_{\mathrm{HEL}} \in [0.0150, 0.0600]$ ($901$ \texttt{snia-cosmo}, $55$ \texttt{snia}).
+
+Three decisive empirical results emerge (Table~\ref{tab:phase17}, Figure~\ref{fig:phase17}):
+\begin{enumerate}
+  \item \textbf{Zero direct tie to Dovekie and only two overlaps with Pantheon+:} Coordinate, peak-epoch ($\le 7$ days), and redshift ($|\Delta z_{\mathrm{HEL}}| \le 0.005$) matching finds \textbf{$0$ shared supernovae with Dovekie} (the two closest sky candidates are separated by $955$ and $6{,}208$ days!) and only \textbf{$2$ shared supernovae with Pantheon+} (\texttt{2018fop} and \texttt{2018aye}, giving a conditional two-star common-Tripp offset of $+217.2 \pm 60.3\text{ mmag}$ fit-only SE and an intercept-free relative distance difference of $+46.8\text{ mmag}$). Without scene-modeling cross-calibration~\cite{Lacroix2026_ZTF_SMP}, ZTF~DR2 cannot fix the absolute magnitude offset relative to high-$z$ DES.
+  \item \textbf{Anchor-free high-$z$ DES+BAO+PR4 reduces evolving dark energy to $< 1\sigma$:} Dropping the $201$ legacy low-$z$ anchor stars from Dovekie leaves $1{,}619$ pure-DES supernovae ($z > 0.1$). Combined with DESI~DR2 BAO and Planck PR4, CPL improves over $\LCDM$ by only \textbf{$\dchi = -1.89$} ($p = 0.389$, \textbf{$0.86\sigma$}, vs.\ $-9.75$ with the legacy anchor); under ACT~DR6+$\tau$, anchor-free CPL drops from $-12.17$ to \textbf{$-3.80$} ($1.44\sigma$).
+  \item \textbf{Strong internal ZTF~DR2 radial slope ($-31.94 \pm 6.28\text{ mmag}/0.01\,z$) and CMB-frame dipole:} Regressing ZTF~DR2 Tripp residuals against heliocentric/CMB redshift and sky direction uncovers a highly significant internal radial trend of \textbf{$-31.94 \pm 6.28\text{ mmag}$ per $0.01\,z$} (HC3 SE; diagonal SE $5.45\text{ mmag}$, $\dchi = 34.35$) plus a $67.1\text{ mmag}$ CMB-frame dipole ($p = 1.4\times 10^{-5}$ under diagonal errors; bulk-velocity-only fit leaves a residual constant dipole with $\dchi = 8.35$, $p=0.039$). This trend persists identically across pre-October~2019 observations ($-27.13 \pm 8.52$), host-galaxy spectroscopic redshifts ($-28.06 \pm 6.72$), normal-only subtypes ($-25.61 \pm 6.32$), $z \ge 0.025$ ($-30.16 \pm 7.76$), heliocentric frame ($-30.09 \pm 6.32$), and alternate SALT2-T21 ($-31.41 \pm 6.37$) and SALT3 ($-32.31 \pm 6.32$) light-curve fits. This independently corroborates the ZTF collaboration's calibration and selection-bias warning~\cite{Rigault2026_ZTF_Comment} against naive ZTF~DR2 $H_0$ claims~\cite{Karchev2026_ECH0EZ}. While adding ZTF~DR2 with a free intercept but \emph{unmodeled} internal slope spuriously pulls CPL to $\dchi = -5.64$ (PR4) / $-8.82$ (ACT+$\tau$), marginalizing ZTF's internal radial slope collapses the incremental gain to just \textbf{$+0.12$} (PR4: $-1.89 \to -2.01$) and \textbf{$+0.18$} (ACT+$\tau$: $-3.80 \to -3.99$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase~17 ZTF~DR2 tiebreaker (\lean{results/phase17_ztf_dr2_tiebreaker.json}). Top: internal ZTF~DR2 radial slope and dipole stability across cuts and light-curve fitters. Bottom: joint DESI~DR2 BAO + high-$z$ Dovekie ($1{,}619$ DES SNe) + CMB fits with no anchor, legacy anchor, or ZTF~DR2.}
+\label{tab:phase17}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{ZTF~DR2 Internal Subset / Light-Curve Fitter} & \textbf{$N$} & \textbf{Slope (mmag/$0.01z$)} & \textbf{HC3 SE} & \textbf{Slope $\dchi$} & \textbf{Dipole (mmag)} \\
+\midrule
+All selected ($0.015 < z < 0.060$, CMB frame) & $956$ & $\mathbf{-31.94}$ & $6.28$ & $34.35$ & $67.1$ \\
+Before October~2019 (pre-calibration step) & $454$ & $-27.13$ & $8.52$ & $11.83$ & $71.2$ \\
+Host-galaxy spectroscopic redshifts only & $743$ & $-28.06$ & $6.72$ & $23.81$ & $82.1$ \\
+Normal \texttt{snia-cosmo} subtype only & $782$ & $-25.61$ & $6.32$ & $18.58$ & $81.7$ \\
+$z \ge 0.025$ cut & $876$ & $-30.16$ & $7.76$ & $21.29$ & $73.3$ \\
+Alternate SALT2-T21 / SALT3 light-curve fits & $934 / 947$ & $-31.41 / -32.31$ & $6.37 / 6.32$ & $32.58 / 34.87$ & $67.0 / 66.4$ \\
+\midrule
+\textbf{Joint Scenario (DESI~DR2 BAO + High-$z$ DES)} & \textbf{$N_{\mathrm{tot}}$} & \textbf{PR4 CPL $\dchi$} & \textbf{PR4 $(w_0,w_a)$} & \textbf{ACT+$\tau$ CPL $\dchi$} & \textbf{ACT+$\tau$ $(w_0,w_a)$} \\
+\midrule
+High-$z$ DES only (no low-$z$ anchor) & $1{,}635$ & $\mathbf{-1.89}$ ($0.86\sigma$) & $(-0.894, -0.376)$ & $\mathbf{-3.80}$ ($1.44\sigma$) & $(-0.845, -0.607)$ \\
+Full Dovekie (with $201$ legacy low-$z$ anchor) & $1{,}836$ & $-9.75$ ($2.67\sigma$) & $(-0.832, -0.563)$ & $-12.17$ ($3.05\sigma$) & $(-0.803, -0.748)$ \\
+High-$z$ DES + ZTF (free intercept, no slope) & $2{,}591$ & $-5.64$ ($1.89\sigma$) & $(-0.788, -0.698)$ & $-8.82$ ($2.51\sigma$) & $(-0.721, -1.014)$ \\
+High-$z$ DES + ZTF (free intercept + slope) & $2{,}591$ & $\mathbf{-2.01}$ ($+0.12$) & $(-0.889, -0.392)$ & $\mathbf{-3.99}$ ($+0.18$) & $(-0.839, -0.627)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{plots/phase17_ztf_dr2_tiebreaker.png}
+  \caption{ZTF~DR2 tiebreaker audit ($3{,}628$ release stars, $956$ selected, \lean{results/phase17_ztf_dr2_tiebreaker.json}). Top left: $0$ shared explosions with Dovekie and $2$ with Pantheon+. Top right: severe internal ZTF radial Hubble-residual slope ($-31.94\pm 6.28\text{ mmag}/0.01\,z$) persisting before October~2019. Bottom left: $67\text{--}82\text{ mmag}$ CMB-frame dipole across cuts. Bottom right: joint CPL $\dchi$ showing that anchor-free high-$z$ DES+BAO+PR4 sits at $-1.89$ ($<1\sigma$), and adding slope-marginalized ZTF changes it by only $+0.12$ ($+0.18$ for ACT+$\tau$).}
+  \label{fig:phase17}
+\end{figure}
+
+%% ============================================================================
+\section{Conclusions and Falsifiable Observational Roadmap}
+\label{sec:conclusions}
+
+Combining machine-verified Lean~4 formalization (\lean{CosmicCausalityCage.lean}: $2{,}295$ LOC, $30$ flagship theorems, $0$ \texttt{sorry}, standard axioms only; $41/41$ symbolic checks) with direct Boltzmann likelihood replays and SHA-256-verified multi-survey forensics across more than $3.18$ million DESI MCMC rows and $7{,}000+$ Type~Ia supernovae yields a unified, sober verdict on the DESI apparent phantom signal:
+\begin{enumerate}
+  \item \textbf{Causal conformal $F(\phi)R$ gravity is caged and disfavored by real sky data:} While sub-percent Planck-mass excursions satisfy the background cage on expansion histories alone, exact closure rules out $99.57\%\text{--}100.00\%$ of the DESI~DR1 $(\mu_0,\Sigma_0)$ $\Ode(a)$ time-template posterior. In direct real-sky fits, background-only $F(\phi)R$ mimics CPL only via a severe tachyonic instability ($\min m_E^2/H_E^2 = -55.5$ to $-37.1$); imposing non-tachyonic mass causes $F(\phi)R$ to lose to $\LCDM$ on both AIC and BIC while pushing $S_8$ upward to $0.840\text{--}0.849$.
+  \item \textbf{Interacting vacuum energy ($Q = \xi H V$) is the cleanest surviving mild physical extension:} In our $39$-fit CLASS~3.4.5 Five-Suspect Trial, non-phantom CPL and CDM-proportional exchange fail, whereas geodesic vacuum exchange achieves a consistent, SN-independent $\dchi = -3.53\text{ to }-3.75$ ($\xi \approx -0.0147$) while slightly lowering $S_8$ to $0.800\text{--}0.804$.
+  \item \textbf{The headline DES~Y5 phantom preference is heavily concentrated in the low-$z$ anchor offset:} Even after the Dovekie recalibration ($3.94\sigma \to 3.02\sigma$), a homogeneous ($p=0.970$), dipole-free ($p=0.624$) $+35.6\pm 12.2\text{ mmag}$ offset separates the six nearby legacy anchor surveys from DES. On $340$ shared explosions with Pantheon+, the subtracted catalog bias correction alone accounts for $+43.24\text{ mmag}$ (confirmed by full-covariance bias swapping), while dropping the legacy anchor entirely reduces high-$z$ DES+BAO+PR4 CPL to $\dchi = -1.89$ ($0.86\sigma$). Meanwhile, the SN-free BAO+CMB core softens to $1.98\sigma$ (PR4) and $1.92\sigma$ (direct $135$-band ACT~DR6) and loses nearly half its strength ($-7.82 \to -4.19$) without the single DESI bin at $z=0.706$.
+  \item \textbf{Two concrete open problems define the falsifiable roadmap:} First, independent Union3 ($\dchi = -14.45$) and Union3.1 ($\dchi = -11.06$) cannot be dismissed by a $z<0.1$ node shift alone, and the full-catalog Dovekie bias contrast reverses to $-6.31\text{ mmag}$ due to faint $z=0.45\text{--}1.1$ photometric DES supernovae. Controlled end-to-end BBC/UNITY simulation cross-audits, scene-modeled ZTF~DR2 cross-calibration~\cite{Lacroix2026_ZTF_SMP}, Rubin~LSST single-camera low-to-high-$z$ Hubble diagrams, and DESI~DR3 measurements at $z \approx 0.7$ will decisively settle whether any genuine post-$\LCDM$ physics remains once low-$z$ anchoring and high-$z$ photometric selection functions are unified under one instrument.
+\end{enumerate}
+
+\FloatBarrier
+{\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

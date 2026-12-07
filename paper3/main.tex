@@ -1,0 +1,795 @@
+\documentclass[10pt,a4paper]{article}
+
+% Standard arXiv-safe packages only
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Standard float-packing parameters so tables & figures stay cleanly inside their sections
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Graceful line breaks in dense prose and long Lean identifiers (moving-argument safe)
+\emergencystretch=2.2em
+\ExplSyntaxOn
+\NewDocumentCommand{\lean}{m}
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_to_str:n { #1 } }
+    \regex_replace_all:nnN { _ } { \c{textunderscore}\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { / } { /\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { \. } { .\c{allowbreak} } \l_tmpa_tl
+    \mode_if_math:TF
+      { \text{\ttfamily\small \l_tmpa_tl} }
+      { {\ttfamily\small \l_tmpa_tl} }
+  }
+\ExplSyntaxOff
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\lqg}{\ell_{\mathrm{QG}}}
+\newcommand{\Mqg}{M_{\mathrm{QG}}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\EE}{\mathsf{E}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\ii}{\mathrm{i}}
+
+\title{\textbf{The Quantum Gravity Frontier in Lean~4: Extremal Kerr Horizon Singularities, Stacked GWTC-5.0 Ringdown Bounds, Universal All-$D \ge 6$ Unconditional Gravity, 1-Loop $\mathcal{N}=8$ Obstructions, and the $D=10$ String-Theory Corner}}
+
+\author{
+  Valentino Dore\thanks{Independent researcher. The complete standalone MIT-licensed Lean~4.36 library (\texttt{GravBootstrap}, $27$ modules, $55{,}074$ LOC, $1{,}580$ theorems and lemmas, $7{,}306$ \texttt{lake build} jobs green, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}), exact-arithmetic verification scripts, and SHA-256-pinned data pipelines are publicly archived at \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}, extending Paper~\#1~\cite{Dore2026_Paper1}. Portions of the formal proof engineering, symbolic cross-checks, and literature verification were carried out with multi-model AI research tooling; every theorem claimed as machine-verified is independently checked by the Lean~4.36 kernel over \texttt{[propext, Classical.choice, Quot.sound]}.}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We extend our machine-verified Lean~4 Quantum Gravity bootstrap library \lean{GravBootstrap}~\cite{Dore2026_Paper1} to $27$ modules totaling $55{,}074$ lines of Lean~4.36 and Mathlib ($1{,}580$ theorems and lemmas, $7{,}306$ \texttt{lake build} jobs green, zero \texttt{sorry}, zero custom axioms, and zero \lean{native_decide}) and resolve four central frontiers of gravitational effective field theory (EFT), black-hole phenomenology, and string-amplitude uniqueness:
+\begin{enumerate}
+  \item \textbf{First-principles Schwarzschild tidal Love-number ODEs and the near-extremal Kerr horizon tidal singularity} (\lean{TidalLoveAndExtremalKerr.lean}, $1{,}811$ LOC, $18$ flagship theorems): We eliminate the final Schwarzschild literature bridge by solving the static $\ell=2$ pure-GR and pure-$R^4$ ($\xi_1,\xi_2,\xi_3$) Regge--Wheeler, Zerilli, and parity-mixing ODEs directly inside Lean~4, extracting exact $k_2^+ = \frac{1008}{25}\frac{\xi_1}{R^6}$, $k_2^- = -\frac{432}{25}\frac{\xi_1}{R^6} + \frac{96}{5}\frac{\xi_2}{R^6}$, and $k_2^{\mathrm{mix}} = -\frac{96}{5}\frac{\xi_3}{R^6}$ end-to-end into the causality cone (\lean{end_to_end_ode_to_love_cone}). Solving the near-horizon extremal Kerr (NHEK) $\mathrm{AdS}_2$ and $s=+2$ Teukolsky radial ODEs and combining them with the Horowitz--Kolanowski--Remmen--Santos~\cite{HorowitzKolanowskiSantos2022,HorowitzKolanowskiRemmenSantos2023} and Cano--David~\cite{CanoDavid2024} shifts, we prove that \emph{every} nontrivial causal 4D pure-$R^4$ UV completion---even with maximal CP violation $\xi_3^2 = 4\xi_1\xi_2$, as well as Type~II, Heterotic/Type~I, and Bosonic string theories---forces \emph{both} NHEK scaling exponents below $2$ ($\gamma_{\mathrm{dom}} \le \gamma_{\mathrm{sub}} < 2$), generating a horizon tidal singularity amplified at Cygnus~X-1 ($a/M > 0.9985$, $\epsilon = 0.05475$) by $4.27\times$ ($\gamma=3/2$), $18.26\times$ ($\gamma=1$), and $10.71\times$ linear ($19.79\times$ exact indicial) at $u_1 = 10^{-4}$.
+  \item \textbf{World-record stacked GWTC-5.0 $1/M^6$ quantum-gravity ringdown bound and full-catalog spin census} (\lean{results/phase17_lvk_gwtc_siege.json}): Using exact row-by-row marginalization over all $31$ official LVK GWTC-5.0 \texttt{pSEOBNRv5PHM} black-hole ringdown events ($546{,}895$ joint posterior rows, Zenodo~\cite{LVK2026_GWTC5_Zenodo}) plus a SHA-256-pinned audit of all $391$ GWTC-1--5.0 confident detections ($280$ remnants with official final spin), we exploit $1/M^6$ light-black-hole leverage---led by \lean{GW230927_153832} ($36.59\,M_\odot$, $100\%$ inside our Lean-4 Bernstein band $[0.5,0.8]$, $26.3\times$ mass and $27.2\times$ spin-weighted $1/M^6$ leverage over GW250114, beating GW250114 alone $28.53$ vs.\ $37.59\,\mathrm{km}$). Stacking all $31$ black holes yields the tightest gravitational-wave pure-$R^4$ bound to date: $\lqg < 27.46\,\mathrm{km}$ ($90\%$ flat-$\xi_1$) and $\lqg < \mathbf{23.76\,\mathrm{km}}$ ($90\%$ flat-$\ell$) / $\mathbf{25.39\,\mathrm{km}}$ ($95\%$ flat-$\ell$) in 1D $q_1^+$---tightening Maenaut et al.~\cite{Maenaut2024} ($35.0\,\mathrm{km}$) by $27.4\%$ ($6.9\times$ in $\xi_1$) and GW250114 alone by $6.58\times$ in $\xi_1$---while 2D $(\delta f_{220}, \delta\tau_{220})$ stacking reaches $\mathbf{21.35\,\mathrm{km}}$ ($q_1^-$) and $\mathbf{21.31\,\mathrm{km}}$ ($q_2^-$) at $90\%$ flat-$\ell$ ($10.23\times$ tighter in $\xi_1$ than GW250114 in $q_1^-$), remaining cleanly perturbative ($u_1 \le 0.0172 \ll 1$). The joint GWTC-5.0 population sign census gives $P(\delta f_{220} \le 0) = 9.79\%$ ($+1.35\sigma$, GR-consistent), and the $391$-event spin census identifies \lean{GW190403_051519} ($\chi_f = 0.910$) as the highest-spin LVK remnant, still $7.6\times$ less extremal in $\epsilon$ than Cygnus~X-1.
+  \item \textbf{Universal all-$D \ge 6$ unconditional infinite-tower gravity bounds and the first formal 1-loop 4D $\mathcal{N}=8$ graviton dispersion obstruction} (module \lean{SharpUnconditionalAndLoops.lean}, $6{,}454$ LOC, $28$ flagship theorems): Proving the universal all-$D \ge 4$ Gegenbauer product formula directly inside Lean~4 for both even and odd $D$ via the Sturm--Liouville ODE, we obtain the \emph{first-ever} unconditional $D=6$ gravity bound ($g_0 \le \frac{64\sqrt{2}-72}{3} \approx 6.170 < \frac{56}{9}$), exact single-shell floors through $D=11$ ($4.6355$, $4.1252$, $3.8706$, $3.7180$, $3.6164$), the universal rational bound $g_0 \le \frac{28}{9}\frac{D-4}{D-5}$, and a structural no-go theorem proving $B(D) > \frac{28}{9} > 3$ for every positive-shell certificate. At one loop in 4D $\mathcal{N}=8$ supergravity, we formalize the exact 3-box cancellation, closed-form Feynman angular integral matching 4D unitarity, non-differentiability of the forward Weinberg logarithm (\lean{weinbergReal_forward_nonpolynomial}, proving no local contact coupling runs at 1-loop), linear IR divergence $\operatorname{Im} f^{(1)} \to +\infty$, and exponential blow-up $\|e^{-W}\|/R^N \to +\infty$ under Weinberg stripping.
+  \item \textbf{The $D=10$ string-theory corner siege} (\lean{StringCornerSiege.lean}, $6{,}162$ LOC, $10$ flagship theorems; \lean{results/phase10_string_corner.json}): Using pure-integer Bernstein trees, we prove the continuum degree-$24$ + finite-interior-crossing bound $g_3/g_0 \le \frac{1220794113}{1000000000}$ and prove that the finite interior row $(31/32, 1/512)$ is strictly required at the scalar gap $(m^2=1, J=0)$; construct $18$ charged gravity-island walls bending below Virasoro--Shapiro at $x = 3.60$ ($r \le 1.1831$); formally certify an adversarial finite-grid counterexample at $(m^2=50, J=0)$ with continuum slack $< -3$; and analyze the crossing-symmetric satellite $f_{\mathrm{sat}}(3/16)$ at $g_3/g_0 = 1.2166755 > \zeta(3)$, proving all $13$ top Regge trajectories inside Lean~4, all $180{,}300$ exact waves through $n=600$, a Tur\'an all-level theorem for $-1 \le c \le 0$, and a multi-satellite floor $1.2180534$ ($0.22\%$ gap), while stating honestly that all-level intermediate-spin positivity for $c > 0$ remains open and that conditional six-point separability ($g_3 = g_0^2/2$~\cite{BermanCaronHuot2026}) isolates $c = 0$.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction, Priority Audit, and Lean~4 Architecture}
+\label{sec:intro}
+
+Non-perturbative S-matrix dispersion relations---combining analyticity, crossing symmetry, partial-wave unitarity, and Regge boundedness---impose sharp geometric constraints on the Wilson coefficients of gravitational effective field theories (EFTs)~\cite{CaronHuot2021,Bern2021,CaronHuot2022,Chiang2022,HaringZhiboedov2022,HaringZhiboedov2024,deRham2020,deRhamTolleyZhang2022}. In Paper~\#1~\cite{Dore2026_Paper1}, we introduced \lean{GravBootstrap}, the first machine-verified Lean~4 formalization of gravitational S-matrix bootstrap bounds ($23$ modules, $38{,}352$ LOC, $1{,}200$ theorems and lemmas), establishing unconditional infinite-tower bounds in $D \ge 7$ and IR-regulated scalar/spinning $D=4$, zero-Bessel 4D no-go theorems, curved-spacetime GR and Weak Gravity Conjecture (WGC) derivations directly from the 4D Einstein--Hilbert--Maxwell action~\cite{CheungLiuRemmen2018,GoonPenco2019}, the kernel-certified 4D $R^3/R^4$ world record $r \le 723649/1000000$, spinning Kerr ringdown cones on GW250114, and cosmological positivity confrontations against official DESI DR1/DR2 MCMC chains.
+
+Paper~\#1 explicitly identified four open theoretical, formal, and observational frontiers~\cite{Dore2026_Paper1}:
+\begin{itemize}
+  \item \emph{Eliminating the final Schwarzschild literature bridge and confronting near-extremal Kerr horizons:} While the perturbed Schwarzschild background metric, horizon, temperature, and shadow were derived from the action in Lean~4, static tidal Love numbers remained linearized literature inputs, and the near-extremal Kerr horizon tidal singularity discovered by Horowitz, Kolanowski, Remmen, and Santos~\cite{HorowitzKolanowskiSantos2022,HorowitzKolanowskiRemmenSantos2023} and Cano and David~\cite{CanoDavid2024} had not been linked inside a theorem prover to 4D S-matrix positivity.
+  \item \emph{Scaling from single-event GW250114 spectroscopy to the entire public LVK catalog:} Because pure-$R^4$ quasinormal mode (QNM) shifts scale as $\xi_1 / M^6$, a single loud massive remnant like GW250114 ($63.1\,M_\odot$) leaves over an order of magnitude of $\xi_1$ sensitivity untouched relative to lighter GWTC-4.0/5.0 black holes.
+  \item \emph{Closing the $D = 6$ unconditional gravity gap and testing 4D graviton-loop IR running:} Unconditional infinite-tower bounds stopped at $D \ge 7$ ($g_0 \le 14/3$) because the $D=7$ Gegenbauer addition identity relied on odd-dimensional polynomial integration by parts, while the interplay between 1-loop massless 4D graviton cuts and fixed-$t$ dispersion relations had never been formalized in a proof assistant.
+  \item \emph{Probing the $D = 10$ string-theory corner beyond degree $16$:} Moving from the degree-$16$ rigid-rotor corner to continuum degree-$24$ + finite-interior-crossing bounds, charged gravity walls, adversarial finite-grid counterexamples, and analytic Virasoro--Shapiro satellites tests whether four-point dispersion relations alone isolate string theory.
+\end{itemize}
+
+This work resolves all four frontiers simultaneously, expanding \lean{GravBootstrap} to \textbf{$27$ modules, $55{,}074$ LOC, and $1{,}580$ kernel-verified theorems and lemmas} ($7{,}306$ \texttt{lake build} jobs green, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, audited via \texttt{\#print axioms} to depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}). Every numerical claim in Sections~\ref{sec:love-kerr}--\ref{sec:string-corner} is read directly from verified Lean~4 modules, exact-arithmetic JSON outputs, or SHA-256-pinned public LVK/GWOSC/Zenodo datasets.
+
+\subsection{Explicit Priority Audit and Scope Disclaimers}
+\label{sec:priority}
+
+To separate credited prior discoveries from our new formal, exact-arithmetic, and data-analysis contributions with complete transparency, Table~\ref{tab:priority} presents an explicit priority audit across all four pillars.
+
+\begin{table}[htbp]
+\centering
+\caption{Priority and scope audit distinguishing credited prior literature from the new machine-verified, exact-arithmetic, and observational contributions established in this paper.}
+\label{tab:priority}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+\textbf{Pillar} & \textbf{Prior Literature (Credited)} & \textbf{This Work (Verified Contribution)} \\
+\midrule
+1.\ Tidal Love ODEs \& near-extremal Kerr horizon singularity &
+Pure-GR vanishing Love numbers~\cite{BinningtonPoisson2009,DamourNagar2009,KolSmolkin2012,Hui2021,Charalambous2021a,Charalambous2021b}; EFT Schwarzschild Love numbers~\cite{Cardoso2018,DeLuca2022,Cano2025}; extremal Kerr tidal singularities \& NHEK shifts~\cite{HorowitzKolanowskiSantos2022,HorowitzKolanowskiRemmenSantos2023,CanoDavid2024}; Cygnus~X-1 / GRS~1915+105 spins~\cite{Thorne1974,McClintock2006,Reid2014,MillerJones2021,Zhao2021}. &
+First-principles Lean~4 ODE proofs solving static $\ell=2$ pure-GR and pure-$R^4$ ($\xi_1,\xi_2,\xi_3$) Regge--Wheeler, Zerilli, and parity-mixing equations end-to-end into the 4D S-matrix Love cone; Lean~4 NHEK $\mathrm{AdS}_2$ + Teukolsky ODE proofs showing \emph{every} nontrivial causal 4D pure-$R^4$ theory (including maximal CP violation and Type~II/Heterotic/Bosonic strings) forces $\gamma_\pm < 2$; exact Cygnus~X-1 amplification bounds (\lean{TidalLoveAndExtremalKerr.lean}). \\
+\addlinespace
+2.\ Stacked GWTC-5.0 $1/M^6$ ringdown siege \& spin census &
+Spinning-Kerr EFT QNMs~\cite{Cano2021,Cano2024_Kerr}; GWTC-3/4/5 \& GW250114 TGR releases~\cite{LVK2021_GWTC3,LVK2025_GW250114,LVK2026_GWTC4_I,LVK2026_GWTC4_III,LVK2026_GWTC5_Intro,LVK2026_GWTC5_TGR,LVK2026_GWTC5_Zenodo}; prior EFT ringdown bounds~\cite{Silva2022,Maenaut2024} and GW250114 Love limits~\cite{AndresCarcasona2025}. &
+First SHA-256-pinned, exact row-by-row $1/M^6$ stacked causality siege across all $31$ official GWTC-5.0 \texttt{pSEOBNRv5PHM} black holes ($546{,}895$ rows): world-record pure-$R^4$ bounds $\lqg < 27.46\,\mathrm{km}$ (90\% flat-$\xi_1$) / $23.76\,\mathrm{km}$ (90\% flat-$\ell$) / $25.39\,\mathrm{km}$ (95\% flat-$\ell$) in 1D $q_1^+$, and $21.35/21.31\,\mathrm{km}$ in 2D $q_1^-/q_2^-$; population sign census; full $391$-detection ($280$-remnant) extremal-spin scan vs.\ Cygnus~X-1. \\
+\addlinespace
+3.\ Universal all-$D \ge 6$ gravity \& 1-loop 4D $\mathcal{N}=8$ obstruction &
+Smeared $D \ge 5$ bootstrap~\cite{CaronHuot2021,Bern2021}; $D \ge 7$ ($14/3$) and IR-regulated 4D Lean~4 bounds~\cite{Dore2026_Paper1}; Weinberg soft exponent~\cite{Weinberg1965}; 1-loop 4D $\mathcal{N}=8$ 3-box amplitude and unitarity cut~\cite{GreenSchwarzBrink1982,Bern1998}; Lean~4 free QFT~\cite{Douglas2026}. &
+First Lean~4 proof of the universal all-$D \ge 4$ Gegenbauer product formula (even \& odd $D$ via Sturm--Liouville ODE); \emph{first-ever} unconditional $D=6$ bound ($6.170 < 56/9$), exact floors through $D=11$, rational $(28/9)(D-4)/(D-5)$, and positive-shell no-go $B(D) > 28/9 > 3$; first formal 1-loop 4D $\mathcal{N}=8$ graviton dispersion obstruction (zero 1-loop contact running, linear $\operatorname{Im}f^{(1)}$ blow-up, exponential Weinberg-stripping blow-up; \lean{SharpUnconditionalAndLoops.lean}). \\
+\addlinespace
+4.\ $D = 10$ string-theory corner siege &
+$D=10$ dispersive bootstrap~\cite{CaronHuot2021,Bern2021,BermanElvang2024,Ruckman2025,Xu2026}; string unitarity and deformed Virasoro--Shapiro families~\cite{ArkaniHamedEberhardt2022,CheungRemmen2023,HaringZhiboedov2024,ArkaniHamedCheung2023,CheungHillmanRemmen2024a,CheungHillmanRemmen2024b}; 6-point maximal-SUSY separability~\cite{GreenVanhove2006,WangYin2015,BermanCaronHuot2026}. &
+Pure-kernel Lean~4 continuum degree-$24$ + interior-crossing bound $g_3/g_0 \le 1220794113/1000000000$ and necessity proof of the finite row $(31/32,1/512)$; $18$ charged gravity-island walls bending below VS ($1.1831$ at $x=3.60$); Lean-certified adversarial finite-grid counterexample at $(m^2=50, J=0)$ ($\text{slack} < -3$); analytic satellite $f_{\mathrm{sat}}(3/16)$ ($1.2166755 > \zeta(3)$) with Lean-proved top $13$ Regge trajectories, $180{,}300$ exact waves through $n=600$, Tur\'an all-level theorem ($-1 \le c \le 0$), and multi-satellite floor $1.2180534$ ($0.22\%$ gap; \lean{StringCornerSiege.lean}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We state five explicit scope boundaries up front so that every theorem is read at its exact mathematical strength:
+\begin{enumerate}
+  \item \textbf{Perturbative EFT validity vs.\ Planck-scale horizons:} For Planck-scale UV completions ($\xi_1 \sim \ell_{\mathrm{Pl}}^6$), $u_1 = \xi_1/R_g^6 \sim 10^{-230}$ for stellar-mass black holes, so near-extremal Kerr tidal amplification is unobservably tiny unless an IR/kilometer-scale EFT cutoff ($\lqg \sim 0.1\text{--}25\,\mathrm{km}$) or a microscopic/primordial black hole with $R_g \sim \lqg$ is realized.
+  \item \textbf{GWTC-5.0 single-mode \texttt{pSEOBNRv5PHM} assumptions:} Our stacked $1/M^6$ bounds assume that the LVK \texttt{pSEOBNRv5PHM} single-mode $(\delta f_{220}, \delta\tau_{220})$ posterior traces a single pure-$R^4$ parity eigenbranch ($q_1^\pm$ or $q_2^\pm$) using Cano et al.'s~\cite{Cano2024_Kerr} spin polynomials validated through $\chi \in [0.5, 0.8]$. We explicitly test restriction to the Lean-4 Bernstein band $[0.5,0.8]$, bandwidth perturbations, leave-one-out removal of the lightest black hole, and perturbative validity ($u_1 \le 0.0172$).
+  \item \textbf{1-loop $\mathcal{N}=8$ literature inputs:} In Section~\ref{sec:allD-loops}, the three-box representation of the 1-loop 4D $\mathcal{N}=8$ amplitude and its two-particle unitarity cut are imported from~\cite{GreenSchwarzBrink1982,Bern1998}; Lean~4 formally proves their mutual normalization match, $1/\varepsilon^2$ and $\pi^2$ cancellation, non-polynomial $\mu$-running, linear IR divergence, and Weinberg-stripping blow-up.
+  \item \textbf{Positive-shell vs.\ sign-changing functionals:} The universal all-$D \ge 6$ single-shell theorem is optimal within positive mixtures of Beta shells ($B(D) > 28/9 > 3$). Reaching $g_0 < 3$ in $D \ge 10$ requires sign-changing weights (numerical LP optimum $2.98$ in $D=10$, $2.86$ in $D=11$), which are explicitly marked as numerical benchmarks rather than formal theorems.
+  \item \textbf{Open status of all-level $c > 0$ satellite unitarity and string uniqueness:} For $f_{\mathrm{sat}}(c)$ at $c = 3/16$ in $D=10$, exact partial-wave positivity is certified for all $180{,}300$ waves at $n \le 600$, all $13$ top Regge trajectories at all $n$ (in Lean~4), and all low spins $J(J+7) \le 2n/3$ for $n \ge 80$. Intermediate spins at $n > 600$ remain formally open, and we make \emph{no} claim that four-point dispersion relations alone uniquely select string theory; conditional exclusion of $c \neq 0$ enters only at six points via $g_3 = g_0^2/2$~\cite{BermanCaronHuot2026}.
+\end{enumerate}
+
+\subsection{Lean~4.36 Library Expansion Ledger}
+\label{sec:lean-ledger}
+
+All three new quantum-gravity modules introduced in this paper compile cleanly under \lean{leanprover/lean4:v4.36.0} and \texttt{mathlib} \texttt{v4.36.0} alongside the $24$ existing modules of \lean{GravBootstrap} (including the $2{,}295$-LOC companion cosmology module \lean{CosmicCausalityCage.lean}), bringing the complete verified library to $27$ modules, $55{,}074$ LOC, $2{,}829$ declarations, and $1{,}580$ theorems and lemmas ($7{,}306$ \texttt{lake build} jobs, exit~$0$). Table~\ref{tab:new-lean} summarizes the three new modules and their flagship kernel-verified theorems.
+
+\begin{table}[htbp]
+\centering
+\caption{New Lean~4.36 modules in \lean{GravBootstrap} formalized for this paper ($14{,}427$ new LOC; complete library: $27$ modules, $55{,}074$ LOC, $1{,}580$ theorems/lemmas, $7{,}306$ \texttt{lake build} jobs green, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).}
+\label{tab:new-lean}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}rr>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+\textbf{New Module} & \textbf{LOC} & \textbf{Thms} & \textbf{Flagship Kernel-Verified Theorems} \\
+\midrule
+\lean{TidalLoveAndExtremalKerr.lean} & $1{,}811$ & $32$ ($18$) &
+\lean{gr_static_love_numbers_vanish}, \lean{r4_odd_rw_solves_perturbed_ode}, \lean{r4_even_zerilli_solves_perturbed_ode}, \lean{r4_parity_mixing_solves_coupled_odes}, \lean{r4_love_numbers_extracted_from_ode_asymptotics}, \lean{end_to_end_ode_to_love_cone}, \lean{nhek_radial_ode_rpow_solution}, \lean{causal_r4_extremal_kerr_tidal_verdict}, \lean{string_theory_extremal_kerr_singular}, \lean{cygnus_x1_extremal_kerr_amplification} \\
+\addlinespace
+\lean{SharpUnconditionalAndLoops.lean} & $6{,}454$ & $134$ ($28$) &
+\lean{gegenbauerPoly_ode_allD}, \lean{gegenbauerP_product_formula_allD}, \lean{abs_gegenbauerP_le_one_allD}, \lean{unconditional_tower_g0_bound_D6_exact}--\lean{D11_exact}, \lean{single_shell_floor_strictly_above_three}, \lean{n8_one_loop_box_sum_cancellation}, \lean{n8_one_loop_mu_running_nonpolynomial}, \lean{weinbergReal_forward_nonpolynomial}, \lean{feynman_param_angular_integral}, \lean{n8_one_loop_unitarity_absorptive_divergence}, \lean{n8_weinberg_stripping_destroys_polynomial_boundedness} \\
+\addlinespace
+\lean{StringCornerSiege.lean} & $6{,}162$ & $181$ ($10$) &
+\lean{gegenbauerP_taylor_alternating}, \lean{phase10FullDualNorm_nonneg}, \lean{g3_upper_deg24_interior_D10}, \lean{phase10_finite_row_strictly_needed_at_scalar_gap}, \lean{phase5_finite_grid_dual_counterexample}, \lean{satAmplitude_crossing_symmetric}, \lean{sat_ratio_beats_zeta3_and_below_bound}, \lean{sat_low_levels_unitary_D10}, \lean{sat_all_13_regge_trajectories_pos}, \lean{sat_leading_and_first_daughter_exact} \\
+\midrule
+\textbf{Total new (3 modules)} & $\mathbf{14{,}427}$ & $\mathbf{347}$ & Full library: $27$ modules, $55{,}074$ LOC, $1{,}580$ theorems/lemmas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{Pillar 1: Static Schwarzschild Tidal Love-Number ODEs and the Near-Extremal Kerr Horizon Singularity}
+\label{sec:love-kerr}
+
+We consider the four-dimensional pure-gravity EFT action through dimension eight,
+\begin{equation}
+  S = \frac{1}{16\pi G} \int \dd^4 x \sqrt{-g} \left[
+    R + \lambda_{\mathrm{ev}} R_{\mu\nu}{}^{\rho\sigma} R_{\rho\sigma}{}^{\alpha\beta} R_{\alpha\beta}{}^{\mu\nu}
+    + \xi_1 \cC^2 + \xi_2 \tilde{\cC}^2 + \xi_3 \cC \tilde{\cC}
+  \right],
+  \label{eq:4d-eft-action}
+\end{equation}
+where $\cC = R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma}$ and $\tilde{\cC} = R_{\mu\nu\rho\sigma} \tilde{R}^{\mu\nu\rho\sigma}$ are the parity-even and parity-odd quadratic Weyl invariants. In the 4D spinning S-matrix normalization of~\cite{CaronHuot2022,Dore2026_Paper1}, causal UV completions (\lean{Gravity4DSpectrum}) enforce the universal pure-$R^4$ positivity cone
+\begin{equation}
+  \xi_1 \ge 0, \qquad \xi_2 \ge 0, \qquad \xi_3^2 \le 4\xi_1\xi_2,
+  \label{eq:r4-positivity-cone}
+\end{equation}
+with $\xi_1 = \alpha_4/4 = \lqg^6 \ge 0$ and dimensionless black-hole EFT couplings $u_i \equiv \xi_i / R_g^6$ for gravitational radius $R_g = G M / c^2$ (hence Schwarzschild radius $r_s = 2 R_g$; we denote $R \equiv R_g$ inside radial ODE expressions).
+
+\subsection{\texorpdfstring{First-Principles Static $\ell = 2$ Schwarzschild Love-Number ODEs in Lean~4}{First-Principles Static l=2 Schwarzschild Love-Number ODEs in Lean 4}}
+\label{sec:love-odes}
+
+In pure general relativity ($\xi_1=\xi_2=\xi_3=0$), static tidal perturbations of a Schwarzschild black hole possess vanishing quadrupolar Love numbers~\cite{BinningtonPoisson2009,DamourNagar2009,KolSmolkin2012,Hui2021,Charalambous2021a,Charalambous2021b}. In higher-derivative gravity~\eqref{eq:4d-eft-action}, non-vanishing polar ($k_2^+$), axial ($k_2^-$), and parity-mixing ($k_2^{\mathrm{mix}}$) Love numbers are induced at linear order in $\xi_i / R^6$~\cite{Cardoso2018,DeLuca2022,Cano2025}. In \lean{GravBootstrap/TidalLoveAndExtremalKerr.lean} ($1{,}811$ LOC, $18$ flagship theorems; symbolic cross-check in \lean{results/phase10_love_extremal_kerr.json}), we eliminate the final Schwarzschild literature bridge from Paper~\#1 by solving the static ($\omega = 0$, $\ell = 2$) master ODEs directly inside Lean~4 using Mathlib's \texttt{HasDerivAt} and \texttt{Filter.Tendsto}.
+
+Let $f(r) = 1 - 2R/r$ denote the Schwarzschild metric function. On the pure-GR background, the static $\ell = 2$ odd (Regge--Wheeler) and even (Zerilli) master variables satisfy
+\begin{equation}
+  f(r)\,\frac{\dd}{\dd r}\!\left(f(r)\frac{\dd\Psi_\pm}{\dd r}\right) - V_\pm^{\mathrm{GR}}(r)\Psi_\pm = 0,
+\end{equation}
+with potentials $V_-^{\mathrm{GR}}(r) = f(r)\frac{6r - 6R}{r^3}$ and $V_+^{\mathrm{GR}}(r) = f(r)\frac{24r^3 + 36Rr^2 + 36R^2 r + 18R^3}{r^3(2r+3R)^2}$. Lean~4 proves directly (\lean{gr_static_rw_solves_ode}, \lean{gr_static_metric_H0_h0_and_zerilli_solve_odes}) that the unique horizon-regular growing modes are exact closed rational functions,
+\begin{equation}
+  \Psi_-^{(0)}(r) = r^3, \qquad \Psi_+^{(0)}(r) = \frac{r^3(2r + R)}{2r + 3R} \qquad\text{with}\qquad \Psi_\pm^{(0)}(2R) = 8 R^3,
+\end{equation}
+having strictly zero decaying $r^{-2}$ tidal response as $r \to \infty$, while the linearly independent decaying branch carries a $\log(1 - 2R/r) \to -\infty$ logarithmic singularity at the horizon (\lean{gr_static_rw_singular_branch_blows_up}). Hence \lean{gr_static_love_numbers_vanish} establishes $k_2^{\mathrm{GR},+} = k_2^{\mathrm{GR},-} = k_2^{\mathrm{GR},\mathrm{mix}} = 0$ purely from differential calculus.
+
+Coupling directly to the action-derived perturbed Schwarzschild background metric components \lean{CurvedSpacetimeGR.schwarzschildDeltaA} and \lean{CurvedSpacetimeGR.schwarzschildDeltaB} (where $\xi_1$ modifies the background Schwarzschild geometry while $\xi_2$ and $\xi_3$ vanish on the spherical background because $\tilde{\cC}_{\mathrm{Schw}} = 0$), we expand $\Psi_\pm(r) = \Psi_\pm^{(0)}(r) + \sum_i \xi_i \delta\Psi_\pm^{(i)}(r)$ to first order in $\xi_1, \xi_2, \xi_3$. Inside Lean~4, we prove for \emph{all} $r > 2R > 0$ (\lean{r4_odd_rw_solves_perturbed_ode}, \lean{r4_even_zerilli_solves_perturbed_ode}, \lean{r4_parity_mixing_solves_coupled_odes}) that the exact first-order perturbed Regge--Wheeler ($\xi_1,\xi_2$), Zerilli ($\xi_1$), and parity-mixing ($\xi_3$) ODEs are solved identically by the explicit horizon-regular rational functions:
+\begin{align}
+  \delta\Psi_-^{(\xi_1)}(r) &= -\frac{192\,(39130 R^4 - 23205 R^3 r + 540 R^2 r^2 + 315 R r^3 + 189 r^4)}{175\, R\, r^6}, \\
+  \delta\Psi_-^{(\xi_2)}(r) &= \frac{384\,(60 R^2 + 35 R r + 21 r^2)}{35\, R\, r^4}, \\
+  \delta\Psi_+^{(\xi_1)}(r) &= \frac{32}{25\, R\, r^8 (3R + 2r)^2} \Big(
+    -32400 R^8 - 98400 R^7 r + 111600 R^6 r^2 + 86700 R^5 r^3 \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad
+    - 38428 R^4 r^4 - 18837 R^3 r^5 + 11124 R^2 r^6 + 5544 R r^7 + 1512 r^8 \Big), \\
+  \delta\Psi_-^{(\xi_3,\,+\to -)}(r) &= -\frac{64}{35\, R\, r^8 (3R + 2r)} \Big(
+    -46200 R^7 + 24570 R^6 r + 36540 R^5 r^2 - 7070 R^4 r^3 \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad
+    - 8685 R^3 r^4 + 1350 R^2 r^5 + 798 R r^6 + 252 r^7 \Big), \\
+  \delta\Psi_+^{(\xi_3,\,-\to +)}(r) &= -\frac{32}{35\, R\, r^6 (3R + 2r)} \Big(
+    36300 R^5 + 10325 R^4 r - 18234 R^3 r^2 \nonumber\\
+  &\qquad\qquad\qquad\quad
+    + 2070 R^2 r^3 + 1092 R r^4 + 504 r^5 \Big).
+\end{align}
+Every perturbation is finite at the event horizon $r = 2R$ (\lean{r4_tidal_solutions_regular_at_horizon}), taking exact rational values
+\begin{equation}
+  \begin{aligned}
+    \delta\Psi_-^{(\xi_1)}(2R) &= -\frac{1272}{175 R^3}, &\qquad
+    \delta\Psi_-^{(\xi_2)}(2R) &= \frac{5136}{35 R^3}, &\qquad
+    \delta\Psi_+^{(\xi_1)}(2R) &= \frac{26818}{175 R^3}, \\
+    \delta\Psi_-^{(\xi_3)}(2R) &= -\frac{2861}{35 R^3}, &\qquad
+    \delta\Psi_+^{(\xi_3)}(2R) &= -\frac{2441}{35 R^3}.
+  \end{aligned}
+\end{equation}
+Evaluating the exact $r \to \infty$ asymptotics $r^2 \delta\Psi_\pm(r)$ via Mathlib's \texttt{Filter.Tendsto} (\lean{r4_love_numbers_extracted_from_ode_asymptotics}) proves exact equality with the quadrupolar Love numbers---including polar--axial reciprocity $k_2^{+\to -} = k_2^{-\to +}$ (verified independently against Cano's modified Teukolsky equation~\cite{Cano2025}):
+\begin{equation}
+  k_2^+ = \frac{1008}{25}\,\frac{\xi_1}{R^6}, \qquad
+  k_2^- = -\frac{432}{25}\,\frac{\xi_1}{R^6} + \frac{96}{5}\,\frac{\xi_2}{R^6}, \qquad
+  k_2^{\mathrm{mix}} = -\frac{96}{5}\,\frac{\xi_3}{R^6}.
+  \label{eq:love-exact}
+\end{equation}
+
+\begin{theorem}[End-to-End Zero-Bridge ODE-to-Love Causality Cone; \lean{end_to_end_ode_to_love_cone}]
+\label{thm:ode-love-cone}
+For any causal 4D gravitational UV completion \lean{S : Gravity4DSpectrum M} and any Schwarzschild black hole of gravitational radius $R > 0$, the static $\ell = 2$ quadrupolar Love numbers~\eqref{eq:love-exact} extracted directly from the horizon-regular solutions of the perturbed Regge--Wheeler, Zerilli, and parity-mixing ODEs satisfy
+\begin{equation}
+  \begin{aligned}
+    k_2^+ &= \frac{1008}{25}\,\frac{\xi_1}{R^6} \ge 0, \qquad\qquad
+    7 k_2^- + 3 k_2^+ = \frac{672}{5}\,\frac{\xi_2}{R^6} \ge 0, \\
+    40 k_2^+ (7 k_2^- + 3 k_2^+) &- 147 (k_2^{\mathrm{mix}})^2
+      = \frac{1354752}{25}\,\frac{4\xi_1\xi_2 - \xi_3^2}{R^{12}} \ge 0.
+  \end{aligned}
+  \label{eq:love-cone}
+\end{equation}
+In particular, any future measurement of $k_2^+ < 0$ or $7k_2^- + 3k_2^+ < 0$ (the acausal red region of Figure~\ref{fig:extremal-kerr}a) falsifies every causal pure-$R^4$ UV completion.
+\end{theorem}
+
+\subsection{\texorpdfstring{NHEK Radial ODEs and the Causal Pure-$R^4$ Extremal Kerr Singularity Theorem}{NHEK Radial ODEs and the Causal Pure-R4 Extremal Kerr Singularity Theorem}}
+\label{sec:nhek-singularity}
+
+Horowitz, Kolanowski, Remmen, and Santos (HKRS)~\cite{HorowitzKolanowskiSantos2022,HorowitzKolanowskiRemmenSantos2023} and Cano and David~\cite{CanoDavid2024} made the striking discovery that higher-curvature EFT operators modify the near-horizon scaling exponents of static axisymmetric ($\omega = 0, m = 0$) tidal perturbations on the near-horizon extremal Kerr (NHEK) $\mathrm{AdS}_2 \times S^2$ geometry, turning the smooth extremal Kerr horizon into a curvature singularity whenever the $\ell = 2$ scaling exponent drops below $\gamma = 2$.
+
+In \lean{TidalLoveAndExtremalKerr.lean}, we formalize both the $\mathrm{AdS}_2$ metric-perturbation ODE and the static axisymmetric $s = +2$ Teukolsky Weyl-curvature ODE directly via \lean{Real.hasDerivAt_rpow_const} (\lean{nhek_radial_ode_rpow_solution}):
+\begin{equation}
+  \frac{\dd}{\dd\rho}\!\left(\rho^2 \frac{\dd\Phi}{\dd\rho}\right) - \big(\ell(\ell+1) + \delta\lambda\big)\Phi = 0, \qquad
+  \rho^{-2}\frac{\dd}{\dd\rho}\!\left(\rho^6 \frac{\dd R_{+2}}{\dd\rho}\right) - \big(\ell(\ell+1) - 6 + \delta\lambda\big)\rho^2 R_{+2} = 0,
+\end{equation}
+solved identically on $\rho > 0$ by $\Phi(\rho) = \rho^\gamma$ and $R_{+2}(\rho) = \rho^{\gamma - 2}$ under the exact indicial equation
+\begin{equation}
+  \gamma(\gamma + 1) = \ell(\ell + 1) + \delta\lambda
+  \quad\Longrightarrow\quad
+  \gamma(\ell) = -\frac{1}{2} + \sqrt{\left(\ell + \frac{1}{2}\right)^2 + \delta\lambda}.
+  \label{eq:indicial}
+\end{equation}
+In an infalling orthonormal frame crossing the horizon at $\rho = (r - r_+)/r_+ \to 0^+$, the transverse tidal Weyl curvature scales as $C_\perp(\rho) \propto (1 - \gamma)\rho^{\gamma - 2}$. In pure GR ($\delta\lambda = 0$), $\gamma(2) = 2$ gives finite horizon tidal forces ($C_\perp \propto \rho^0$). By \lean{nhek_scaling_exponent_singularity} and \lean{extremal_kerr_tidal_divergence_criterion}, \emph{any} strictly negative eigenvalue shift $\delta\lambda \in (-25/4, 0)$ at $\ell = 2$ forces $\gamma(2) < 2$ and $\rho^{\gamma(2)-2} \to +\infty$ as $\rho \to 0^+$ (with non-vanishing Bondi--Sachs prefactor $1 - \gamma < 0$ throughout $\delta\lambda \in (-2, 0)$). On a slightly sub-extremal Kerr black hole with extremality parameter $\epsilon = \sqrt{1 - (a/M)^2} > 0$, the divergence is cut off at $\rho \sim \epsilon$ (equivalently at the Hawking temperature $4\pi M T_H = 2\epsilon/(1+\epsilon)$), amplifying the horizon tidal curvature by $\mathcal{A}(\chi, \gamma) = \epsilon^{\gamma(2)-2} = (1 - \chi^2)^{(\gamma(2)-2)/2}$.
+
+For the cubic and quartic EFT operators in~\eqref{eq:4d-eft-action}, the exact $\ell = 2, m = 0$ eigenvalue shift matrix from HKRS~\cite{HorowitzKolanowskiRemmenSantos2023} and Cano--David~\cite{CanoDavid2024} (\lean{hkrs_published_coefficients_exact}) is:
+\begin{align}
+  \delta\lambda_{\mathrm{ev}}^{(R^3)} &= \frac{120}{7}\, u_{\mathrm{ev}} \qquad\Big(\delta\gamma_{\mathrm{ev}} = \frac{24}{7}\, u_{\mathrm{ev}}\Big), \\
+  \delta\Lambda^{(R^4)} &=
+  \begin{pmatrix}
+    \delta\lambda_{11} & \delta\lambda_{12} \\
+    \delta\lambda_{12} & \delta\lambda_{22}
+  \end{pmatrix},
+  \qquad \delta\lambda_{12} = 672\, u_3,
+\end{align}
+where the diagonal shifts are exact linear combinations of $u_1 = \xi_1/R^6$ and $u_2 = \xi_2/R^6$:
+\begin{align}
+  \delta\lambda_{11} &= -\frac{9}{4}(8576 + 3045\pi)\, u_1 - \frac{189}{4}(384 + 145\pi)\, u_2 \approx -40819.84\, u_1 - 39667.84\, u_2, \\
+  \delta\lambda_{22} &= -21(32 + 45\pi)\, u_1 - 3(736 + 315\pi)\, u_2 \approx -3640.81\, u_1 - 5176.81\, u_2.
+\end{align}
+At linear order, $\delta\gamma = \delta\lambda / 5$, giving $\delta\gamma_{\mathrm{dom}} \approx -8163.97\,u_1 - 7933.57\,u_2$, $\delta\gamma_{\mathrm{sub}} \approx -728.16\,u_1 - 1035.36\,u_2$, and $\delta\gamma_{12} = \frac{672}{5} u_3 = 134.4\,u_3$.
+
+\begin{theorem}[Causal 4D Pure-$R^4$ Extremal Kerr Tidal Singularity Verdict; \lean{causal_r4_extremal_kerr_tidal_verdict}]
+\label{thm:extremal-kerr-singularity}
+Let \lean{S : Gravity4DSpectrum M} be any nontrivial causal 4D pure-$R^4$ UV completion ($\xi_1 \ge 0$, $\xi_2 \ge 0$, $\xi_1 + \xi_2 > 0$, and arbitrary CP-violating coupling $|\xi_3| \le 2\sqrt{\xi_1\xi_2}$). Then the $2 \times 2$ NHEK $\ell = 2, m = 0$ shift matrix $\delta\Lambda^{(R^4)}$ is strictly negative definite:
+\begin{equation}
+  \operatorname{Tr}\big(\delta\Lambda^{(R^4)}\big) < 0 \qquad\text{and}\qquad
+  \det\big(\delta\Lambda^{(R^4)}\big) = \delta\lambda_{11}\delta\lambda_{22} - (672\, u_3)^2 > 0.
+\end{equation}
+Consequently, \emph{both} perturbed NHEK scaling exponents satisfy $\gamma_{\mathrm{dom}} \le \gamma_{\mathrm{sub}} < 2$, and \emph{every} nontrivial causal 4D pure-$R^4$ UV completion generates a genuine extremal Kerr horizon tidal singularity.
+\end{theorem}
+
+\begin{proof}[Proof sketch (verified in Lean~4)]
+Writing $\delta\lambda_{11} = -a_1 u_1 - a_2 u_2$ and $\delta\lambda_{22} = -b_1 u_1 - b_2 u_2$, Mathlib's rigorous rational lower bound $\pi > 3.1415$ certifies $a_1 > 40819$, $a_2 > 39667$, $b_1 > 3640$, $b_2 > 5176$. Since $u_1, u_2 \ge 0$ and $u_1 + u_2 > 0$, $\operatorname{Tr}(\delta\Lambda^{(R^4)}) = -(a_1+b_1)u_1 - (a_2+b_2)u_2 < 0$ immediately. For the determinant, S-matrix causality~\eqref{eq:r4-positivity-cone} implies $u_3^2 \le 4 u_1 u_2$, so
+\begin{equation}
+  \det\big(\delta\Lambda^{(R^4)}\big) \ge a_1 b_1 u_1^2 + a_2 b_2 u_2^2 + \big(a_1 b_2 + a_2 b_1 - 4\cdot 672^2\big) u_1 u_2 > 0,
+\end{equation}
+where the cross-term margin $a_1 b_2 + a_2 b_1 - 4\cdot 672^2 \approx 3.5393 \times 10^8$ overwhelms the maximal CP-violating term $4\cdot 672^2 = 1{,}806{,}336$ by nearly a factor of $200$. Thus both real eigenvalues of $\delta\Lambda^{(R^4)}$ are strictly negative, forcing $\gamma_{\mathrm{dom}} \le \gamma_{\mathrm{sub}} < 2$.
+\end{proof}
+
+Lean~4 also proves two immediate physical corollaries:
+\begin{itemize}
+  \item \textbf{Cubic-$R^3$ Standard Model vs.\ bosonic dichotomy} (\lean{r3_standard_model_vs_bosonic_kerr_verdict}): Because $\delta\lambda_{\mathrm{ev}} = \frac{120}{7} u_{\mathrm{ev}}$ has a \emph{positive} coefficient, boson-dominated 1-loop completions ($u_{\mathrm{ev}} > 0$) smooth the extremal horizon ($\gamma > 2$), whereas fermion-dominated completions such as the Standard Model ($u_{\mathrm{ev}} < 0$) drive $\gamma < 2$ and are singular~\cite{HorowitzKolanowskiRemmenSantos2023}.
+  \item \textbf{Universal string-theory horizon singularity} (\lean{string_theory_extremal_kerr_singular}): All three canonical string compactifications---Type~II superstring ($\xi_1/\alpha'^3 = \xi_2/\alpha'^3 = \frac{\zeta(3)}{256} \approx 0.004696$), Heterotic/Type~I ($\xi_1/\alpha'^3 = \xi_2/\alpha'^3 \approx 0.006649$), and Bosonic string ($\xi_1/\alpha'^3 \approx 0.055477$, $\xi_2/\alpha'^3 \approx 0.008602$)---produce strictly negative shifts in both polarizations (Table~\ref{tab:kerr-benchmarks}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact string-theory NHEK shifts (top) and astrophysical near-extremal black-hole tidal amplifications (bottom) verified in \lean{TidalLoveAndExtremalKerr.lean} and \lean{results/phase10_love_extremal_kerr.json}. Benchmark $u_1 = 10^{-4}$ corresponds to $k_2^+ = 4.032\times 10^{-3}$, linear $\delta\gamma = -0.8164$, and exact indicial $\gamma = 0.9724$.}
+\label{tab:kerr-benchmarks}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{String Theory Benchmark} & $\xi_1/\alpha'^3$ & $\xi_2/\alpha'^3$ & $\xi_2/\xi_1$ & $\delta\gamma_{\mathrm{dom}}/(\alpha'^3/R^6)$ & $\delta\gamma_{\mathrm{sub}}/(\alpha'^3/R^6)$ & \textbf{Horizon Verdict} \\
+\midrule
+Type~II superstring & $0.004696$ & $0.004696$ & $1.000$ & $-75.59$ & $-8.28$ & Singular ($\gamma_\pm < 2$) \\
+Heterotic / Type~I string & $0.006649$ & $0.006649$ & $1.000$ & $-107.03$ & $-11.73$ & Singular ($\gamma_\pm < 2$) \\
+Bosonic string & $0.055477$ & $0.008602$ & $0.155$ & $-521.15$ & $-49.30$ & Singular ($\gamma_\pm < 2$) \\
+\bottomrule
+\end{tabular}}
+
+\vspace{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Black Hole / Probe} & $M\,[M_\odot]$ & $a/M$ & $\epsilon = \sqrt{1-\chi^2}$ & $\mathcal{A}(\gamma\!=\!1.5)$ & $\mathcal{A}(\gamma\!=\!1.0)$ & $\mathcal{A}_{\mathrm{lin}}(u_1\!=\!10^{-4})$ & $\mathcal{A}_{\mathrm{ex}}(u_1\!=\!10^{-4})$ \\
+\midrule
+Cygnus~X-1~\cite{MillerJones2021,Zhao2021} & $21.2$ & $>0.9985$ & $0.05475$ & $\mathbf{4.27\times}$ & $\mathbf{18.26\times}$ & $\mathbf{10.71\times}$ & $\mathbf{19.79\times}$ \\
+Thorne accretion limit~\cite{Thorne1974} & $10.0$ & $0.9980$ & $0.06321$ & $3.98\times$ & $15.82\times$ & $9.53\times$ & $17.07\times$ \\
+GRS~1915+105~\cite{McClintock2006,Reid2014} & $12.4$ & $>0.9800$ & $0.19900$ & $2.24\times$ & $5.03\times$ & $3.74\times$ & $5.25\times$ \\
+MCG--6--30--15 (AGN) & $2\times 10^6$ & $>0.9800$ & $0.19900$ & $2.24\times$ & $5.03\times$ & $3.74\times$ & $5.25\times$ \\
+Near-extremal ($1-\chi=10^{-4}$) & $10.0$ & $0.9999$ & $0.01414$ & $8.41\times$ & $70.71\times$ & $32.35\times$ & $79.53\times$ \\
+Ultra-extremal ($1-\chi=10^{-6}$) & $10.0$ & $0.999999$ & $0.00141$ & $26.59\times$ & $707.11\times$ & $211.99\times$ & $847.38\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Inside Lean~4, \lean{cygnus_x1_extremal_kerr_amplification} proves exact rational bounds for \textbf{Cygnus~X-1} ($M = 21.2\,M_\odot$, $R_g = 31.30\,\mathrm{km}$, $a/M > 0.9985$ at $3\sigma$~\cite{MillerJones2021,Zhao2021}, exact rational $\epsilon^2 = 1 - (1997/2000)^2 = \frac{11991}{4000000}$, $\epsilon = 0.054752$, Hawking parameter $4\pi M T_H = 0.05191$): at $\gamma = 3/2$ the horizon tidal amplification is $4.27\times$ ($4.39\times$ in $T_H$ scaling), at $\gamma = 1$ it reaches $18.26\times$ ($19.26\times$ in $T_H$), and at the perturbative benchmark $u_1 = 10^{-4}$ (where the Schwarzschild Love number is only $k_2^+ = 4.032\times 10^{-3}$) the horizon tidal curvature is amplified by $10.71\times$ in the linear $\delta\gamma$ approximation and $19.79\times$ under the exact indicial root~\eqref{eq:indicial} ($\gamma = 0.9724$). Figure~\ref{fig:extremal-kerr} displays the complete Pillar~1 progression from the ODE-derived Love-number causality cone through NHEK tidal divergence to astrophysical high-spin amplification.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{plots/phase10_extremal_kerr.png}
+  \caption{Pillar~1 summary (\lean{TidalLoveAndExtremalKerr.lean}, \lean{results/phase10_love_extremal_kerr.json}). \textbf{(a)}~Schwarzschild $\ell=2$ Love-number causality cone~\eqref{eq:love-cone} extracted directly from the perturbed Regge--Wheeler/Zerilli ODEs in Lean~4, separating the causal 4D $R^4$ wedge (teal) from the acausal region (red), with Type~II/Heterotic and Bosonic string rays marked. \textbf{(b)}~Near-horizon tidal curvature $\rho^{\gamma(2)-2}$ on NHEK: pure GR ($\gamma=2$) is flat and bosonic $R^3$ ($\gamma > 2$) vanishes at the horizon, whereas every causal pure-$R^4$ completion forces $\gamma < 2$ and diverges as $\rho \to 0^+$. \textbf{(c)}~Astrophysical horizon tidal amplification $\epsilon^{\gamma-2}$ versus extremality gap $1 - a/M$, contrasting GRS~1915+105 / MCG--6--30--15 ($\epsilon < 0.199$), Thorne's limit ($0.998$), and Cygnus~X-1 ($a/M > 0.9985$, $\epsilon < 0.0548$, $10.7\times$ linear / $19.8\times$ exact indicial at $u_1 = 10^{-4}$).}
+  \label{fig:extremal-kerr}
+\end{figure}
+
+%% ============================================================================
+\section{\texorpdfstring{Pillar 2: World-Record Stacked GWTC-5.0 $1/M^6$ Quantum-Gravity Bound and Full-Catalog Spin Census}{Pillar 2: World-Record Stacked GWTC-5.0 1/M6 Quantum-Gravity Bound and Full-Catalog Spin Census}}
+\label{sec:gwtc5}
+
+Paper~\#1~\cite{Dore2026_Paper1} formalized all eight Cano et al.~\cite{Cano2024_Kerr} spinning-Kerr pure-$R^4$ QNM response channels in \lean{SpinningKerr.lean} and proved via continuous-spin Bernstein certificates that \emph{both} $+$ and $-$ $(2,2,0)$ quasinormal frequency shifts are strictly negative ($\delta f_{220} \le 0$) across the entire binary-black-hole remnant spin band $\chi \in [0.5, 0.8]$ for every causal UV completion ($\xi_1, \xi_2 \ge 0$). Confronting GW250114 alone ($M_{f,\mathrm{src}} = 63.09\,M_\odot$, $\chi_f = 0.6784$, $\mathrm{SNR}\approx 80$~\cite{LVK2025_GW250114}) yielded $\lqg < 37.59\,\mathrm{km}$ ($90\%$ flat-$\xi_1$). However, because pure-$R^4$ QNM deviations scale steeply with remnant mass as
+\begin{equation}
+  \delta f_{220}^{(b)}(M_{f,\mathrm{src}}, \chi_f; \xi) = \frac{\xi}{R_g(M_{f,\mathrm{src}})^6}\, c_f^{(b)}(\chi_f), \qquad
+  \delta\tau_{220}^{(b)}(M_{f,\mathrm{src}}, \chi_f; \xi) = \frac{\xi}{R_g(M_{f,\mathrm{src}})^6}\, c_\tau^{(b)}(\chi_f),
+  \label{eq:qnm-1-over-M6}
+\end{equation}
+with $R_g(M) = G M / c^2 = 1.476625\,\mathrm{km}\,(M/M_\odot)$, a $36.6\,M_\odot$ black hole carries more than $25\times$ the $1/M^6$ coupling leverage of GW250114.
+
+\subsection{SHA-256-Pinned GWTC-5.0 Provenance and Exact Marginalized Stacking}
+\label{sec:gwtc5-method}
+
+In \lean{results/phase17_lvk_gwtc_siege.json}, we execute the first complete, SHA-256-pinned $1/M^6$ stacked causality test across the entire official LVK GWTC-5.0 \texttt{pSEOBNRv5PHM} Tests of General Relativity data release~\cite{LVK2026_GWTC5_Zenodo,LVK2026_GWTC5_TGR}:
+\begin{itemize}
+  \item \textbf{Ringdown TGR catalog:} All $31$ official GWTC-5.0 \texttt{pSEOBNRv5PHM} black-hole events spanning O1--O4b ($10$ from GWTC-1/2.1/3, $7$ from GWTC-4.0, $14$ from GWTC-5.0 including GW250114), totaling \textbf{$546{,}895$ joint posterior rows} (\texttt{GWTC5\_pSEOB.tar.gz}, $711.3\,\mathrm{MB}$, MD5 \texttt{2a3f8ec08a52a9c277c45859ec547e47}, SHA-256 \texttt{ee1d6448...284685}), cross-checked against the official GWTC-4.0 (\texttt{LIGO-P2600130-v1}~\cite{LVK2026_GWTC4_III}) and GWTC-3 (\texttt{LIGO-P2100456-v2}~\cite{LVK2021_GWTC3}) combined releases. Exactly $504{,}560 / 546{,}895 = 92.26\%$ of all posterior rows lie inside our Lean-4 Bernstein-certified spin band $\chi_f \in [0.5, 0.8]$. Following the official LVK \texttt{pSEOBNR\_main\_figure.ipynb} selection verbatim, the two wide-prior O3b events \lean{GW191109_010717} ($19{,}977$ rows, known glitch contamination, unphysical median $\delta f_{220} = +1.06$) and \lean{GW200208_130117} ($18{,}775$ rows, wide prior $[-0.8, 4.0]$) are audited separately and excluded from the stack.
+  \item \textbf{Full GWOSC + PESummary spin catalog:} All \textbf{$391$ confident GWTC-1--5.0 detections} ($1$ GWTC-1, $54$ GWTC-2.1, $35$ GWTC-3, $140$ GWTC-4.1, $161$ GWTC-5.0~\cite{LVK2026_GWTC5_Intro}), yielding \textbf{$280$ binary black hole remnants} with official final spins from GWOSC plus the official GWTC-4.1 (Zenodo \texttt{20275769}) and GWTC-5.0 (Zenodo \texttt{20348005}) \texttt{PESummaryTable.hdf5} releases.
+\end{itemize}
+
+For each event $k \in \{1, \dots, 31\}$ and each pure-$R^4$ parity eigenbranch $b \in \{q_1^+, q_1^-, q_2^+, q_2^-\}$ (with $\xi_1 = \alpha_4/4 = \lqg^6 \ge 0$ for $q_1^\pm$ and $\xi_2 = \lqg^6 \ge 0$ for $q_2^\pm$; Cano et al.'s convention is $\ell_{\mathrm{Cano}} = \alpha_4^{1/6} = 4^{1/6}\lqg \approx 1.2599\,\lqg$), we evaluate the exact marginalized likelihood over all $N_k$ joint posterior draws $(M_{f,\mathrm{src}}^{(i)}, \chi_f^{(i)}, \delta f_{220}^{(i)}, \delta\tau_{220}^{(i)})$ without subsampling:
+\begin{equation}
+  \mathcal{L}_k^{(b)}(\xi) \propto \frac{1}{N_k} \sum_{i=1}^{N_k} K_{h_k}\!\Big(\delta f_{220}^{(i)} - \delta f_{220}^{(b)}\big(M_{f,\mathrm{src}}^{(i)}, \chi_f^{(i)}; \xi\big)\Big),
+  \qquad
+  \log \mathcal{L}_{\mathrm{tot}}^{(b)}(\xi) = \sum_{k=1}^{31} \log \mathcal{L}_k^{(b)}(\xi),
+  \label{eq:exact-kde-stack}
+\end{equation}
+and analogously via a 2D covariance-whitened Gaussian kernel for $(\Delta f_i(\xi), \Delta\tau_i(\xi))$, dividing out the uniform \texttt{pSEOBNRv5PHM} prior on $(\delta f_{220}, \delta\tau_{220})$. Because $\dd\xi = 6\lqg^5\,\dd\lqg$, a flat-$\xi$ prior gives more weight to larger $\lqg$ than a flat-$\lqg$ prior; we report \emph{both} Bayesian priors alongside prior-independent profile-likelihood bounds ($\Delta\log\mathcal{L}$ thresholds). All GR Kerr $(2,2,0)$ base frequencies are computed via the \texttt{qnm} package (v0.4.4, cubic-spline error $< 3\times 10^{-6}$).
+
+\subsection{\texorpdfstring{Light-Black-Hole Leverage and World-Record Stacked Bounds}{Light-Black-Hole Leverage and World-Record Stacked Bounds}}
+\label{sec:gwtc5-bounds}
+
+Table~\ref{tab:light-bhs} lists the lightest events in the 31-black-hole GWTC-5.0 TGR catalog alongside the high-SNR benchmark GW250114 and classic GW150914. The decisive engine of the $1/M^6$ bound is \textbf{\lean{GW230927_153832}} ($M_{f,\mathrm{src}} = 36.59\,M_\odot$, $\chi_f = 0.6870$, $100.0\%$ of its $15{,}109$ rows inside the Lean-4 Bernstein band $[0.5,0.8]$): its median mass gives $(M_{f,\mathrm{GW250114}}/M_{f,\mathrm{GW230927}})^6 = 26.27\times$ ($25.72\times$ using the PESummary median $62.87\,M_\odot$), and its full spin-weighted response ratio is $27.16\times$ larger than GW250114. By itself, \lean{GW230927_153832} achieves $\lqg < 28.53\,\mathrm{km}$ ($90\%$ flat-$\xi_1$) / $25.11\,\mathrm{km}$ ($90\%$ flat-$\ell$), decisively beating GW250114 alone ($37.59$ / $30.57\,\mathrm{km}$). Next in leverage are \lean{GW241006_015333} ($42.94\,M_\odot$, $13.12\times$), \lean{GW170104_101158} ($47.58\,M_\odot$, $5.24\times$), and \lean{GW241129_021832} ($50.14\,M_\odot$, $4.91\times$).
+
+\begin{table}[htbp]
+\centering
+\caption{Top $1/M^6$-leverage light black holes in the official 31-event LVK GWTC-5.0 \texttt{pSEOBNRv5PHM} catalog compared against GW150914 and GW250114 (\lean{results/phase17_lvk_gwtc_siege.json}). Leverage is $|S_1^+(M_f,\chi_f)| / |S_1^+(\mathrm{GW250114})|$.}
+\label{tab:light-bhs}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Event} & \textbf{Era} & $M_{f,\mathrm{src}}\,[M_\odot]$ & $\chi_f$ & \textbf{In $[0.5,0.8]$} & \textbf{Rows} & $\delta f_{220}$ med & \textbf{Lev.\ vs.\ 250114} & $\lqg^{90\%}\,[{\rm km}]$ ($\xi / \ell$) \\
+\midrule
+\texttt{GW230927\_153832} & GWTC-4.0 & $\mathbf{36.59}$ & $0.6870$ & $100.0\%$ & $15{,}109$ & $-0.0126$ & $\mathbf{27.16\times}$ & $\mathbf{28.53} / \mathbf{25.11}$ \\
+\texttt{GW241006\_015333} & GWTC-5.0 & $42.94$ & $0.7341$ & $94.9\%$ & $20{,}000$ & $+0.0820$ & $13.12\times$ & $32.98 / 26.61$ \\
+\texttt{GW170104\_101158} & GWTC-1--3 & $47.58$ & $0.6605$ & $99.1\%$ & $16{,}619$ & $-0.0169$ & $5.24\times$ & $41.93 / 34.93$ \\
+\texttt{GW241129\_021832} & GWTC-5.0 & $50.14$ & $0.7233$ & $95.4\%$ & $17{,}641$ & $-0.0297$ & $4.91\times$ & $43.58 / 38.04$ \\
+\texttt{GW190630\_185205} & GWTC-1--3 & $55.35$ & $0.6933$ & $99.7\%$ & $17{,}303$ & $-0.0630$ & $2.34\times$ & $50.81 / 44.21$ \\
+\texttt{GW240615\_113620} & GWTC-5.0 & $56.16$ & $0.6293$ & $99.9\%$ & $11{,}059$ & $-0.0499$ & $1.76\times$ & $49.02 / 44.63$ \\
+\midrule
+\texttt{GW150914\_095045} & GWTC-1--3 & $61.51$ & $0.6747$ & $99.9\%$ & $17{,}032$ & $+0.0192$ & $1.17\times$ & $45.11 / 38.68$ \\
+\texttt{GW250114\_082203} & GWTC-5.0 & $63.09$ & $0.6784$ & $100.0\%$ & $17{,}742$ & $+0.0165$ & $1.00\times$ & $37.59 / 30.57$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:gwtc5-stacked} reports our complete stacked pure-$R^4$ bounds across eras, priors, likelihood dimensionality, and all four parity eigenbranches ($q_1^+, q_1^-, q_2^+, q_2^-$). Our headline results establish a new world record for gravitational-wave tests of dimension-eight quantum gravity:
+\begin{itemize}
+  \item \textbf{Chronological progression (1D $q_1^+$, $90\%$ flat-$\xi_1$):} Silva et al.~\cite{Silva2022} ($51.3\,\mathrm{km}$) $\to$ GWTC-3 10-event stack ($37.49\,\mathrm{km}$) $\to$ GWTC-4.0 17-event stack ($28.37\,\mathrm{km}$) $\to$ \textbf{GWTC-5.0 all-31 stack: $\lqg < 27.46\,\mathrm{km}$} ($\Mqg = \hbar c / \lqg > 7.19\times 10^{-12}\,\mathrm{eV}$; $95\%$: $28.29\,\mathrm{km}$; profile likelihood $90\%$: $27.56\,\mathrm{km}$; Cano $\alpha_4^{1/6}$ convention $90\%$: $34.60\,\mathrm{km}$). This tightens the coupling $\xi_1 = \lqg^6$ by \textbf{$6.58\times$} relative to GW250114 alone ($37.59\,\mathrm{km}$).
+  \item \textbf{Matched flat-$\ell$ prior comparison against Maenaut et al.~\cite{Maenaut2024}:} Under a flat-$\ell$ prior in 1D $q_1^+$, stacking all $31$ GWTC-5.0 events gives $\lqg < \mathbf{23.76\,\mathrm{km}}$ ($90\%$, $\Mqg > 8.31\times 10^{-12}\,\mathrm{eV}$) and $\mathbf{25.39\,\mathrm{km}}$ ($95\%$). Against the previous spinning-Kerr ringdown record of Maenaut et al.~\cite{Maenaut2024} ($35.0\,\mathrm{km}$ at $95\%$ flat-$\ell$), our $95\%$ bound is \textbf{$27.4\%$ tighter in $\lqg$}---corresponding to a \textbf{$6.86\times$ ($\approx 6.9\times$) tightening in $\xi_1 = \lqg^6$} (and $10.22\times$ at $90\%$ flat-$\ell$).
+  \item \textbf{2D $(\delta f_{220}, \delta\tau_{220})$ joint ringdown stacking:} Incorporating the damping-time shift $\delta\tau_{220}$ tightens the axial-dominated branches dramatically, reaching $\lqg < \mathbf{21.35\,\mathrm{km}}$ ($90\%$ flat-$\ell$; $27.01\,\mathrm{km}$ at $90\%$ flat-$\xi_1$, \textbf{$10.23\times$ tighter in $\xi_1$} than GW250114 alone!) for $q_1^-$ and $\lqg < \mathbf{21.31\,\mathrm{km}}$ ($90\%$ flat-$\ell$; $26.42\,\mathrm{km}$ at $90\%$ flat-$\xi_1$, $8.17\times$ tighter in $\xi_2$ than GW250114 alone) for $q_2^-$.
+  \item \textbf{Perturbative validity and systematic robustness:} Even at the lightest black hole in the catalog (\lean{GW230927_153832}, $R_g = 54.03\,\mathrm{km}$), the $90\%$ stacked bound corresponds to $u_1 = (\lqg/R_g)^6 \le \mathbf{0.0172} \ll 1$ (and $u_1 \le 6.7\times 10^{-4}$ at GW250114; $u_2 \le 0.0137$ in 2D $q_2^-$), confirming that the linear-in-$\xi_i$ EFT expansion is strictly perturbative across all $31$ events. Table~\ref{tab:gwtc5-robustness} documents all seven systematic robustness tests together with the resulting Type~II, Heterotic/Type~I, and Bosonic string-length bounds $\ell_s$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete stacked $1/M^6$ pure-$R^4$ quantum-gravity bounds $\lqg = \xi^{1/6}\,[\mathrm{km}]$ across catalog eras, 1D $(\delta f_{220})$ vs.\ 2D $(\delta f_{220}, \delta\tau_{220})$ likelihoods, priors, and all four parity eigenbranches (\lean{results/phase17_lvk_gwtc_siege.json}).}
+\label{tab:gwtc5-stacked}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Channel / Likelihood} & \textbf{Subset} & \textbf{Flat-$\xi$ 90\%} & \textbf{Flat-$\xi$ 95\%} & \textbf{Flat-$\ell$ 90\%} & \textbf{Flat-$\ell$ 95\%} & \textbf{Prof.\ 90\%} & $\Mqg^{90\%}(\xi / \ell)\,[10^{-12}\,\mathrm{eV}]$ \\
+\midrule
+1D $q_1^+$ ($\delta f_{220}$) & GW250114 alone & $37.59$ & $38.79$ & $30.57$ & $33.35$ & $36.12$ & $5.25 / 6.46$ \\
+1D $q_1^+$ ($\delta f_{220}$) & GW230927 alone & $28.53$ & $29.39$ & $25.11$ & $26.64$ & $28.70$ & $6.92 / 7.86$ \\
+1D $q_1^+$ ($\delta f_{220}$) & GWTC-3 (10 ev.) & $37.49$ & $38.62$ & $32.05$ & $34.44$ & $37.49$ & $5.26 / 6.16$ \\
+1D $q_1^+$ ($\delta f_{220}$) & GWTC-4.0 (17 ev.) & $28.37$ & $29.21$ & $24.96$ & $26.49$ & $28.55$ & $6.96 / 7.91$ \\
+1D $q_1^+$ ($\delta f_{220}$) & GWTC-5.0 (30, no 250114) & $27.69$ & $28.51$ & $24.13$ & $25.71$ & $27.85$ & $7.13 / 8.18$ \\
+\textbf{1D $q_1^+$ ($\delta f_{220}$)} & \textbf{GWTC-5.0 ALL 31} & $\mathbf{27.46}$ & $\mathbf{28.29}$ & $\mathbf{23.76}$ & $\mathbf{25.39}$ & $\mathbf{27.56}$ & $\mathbf{7.19 / 8.31}$ \\
+\midrule
+1D $q_1^-$ ($\delta f_{220}$) & GWTC-5.0 ALL 31 & $31.33$ & $32.31$ & $26.89$ & $28.81$ & $31.30$ & $6.30 / 7.34$ \\
+1D $q_2^+$ ($\delta f_{220}$) & GWTC-5.0 ALL 31 & $28.47$ & $29.35$ & $24.49$ & $26.23$ & $28.48$ & $6.93 / 8.06$ \\
+1D $q_2^-$ ($\delta f_{220}$) & GWTC-5.0 ALL 31 & $27.95$ & $28.78$ & $24.27$ & $25.90$ & $28.10$ & $7.06 / 8.13$ \\
+\midrule
+2D $q_1^+$ ($\delta f, \delta\tau$) & GWTC-5.0 ALL 31 & $27.90$ & $28.71$ & $24.36$ & $25.98$ & $28.17$ & $7.07 / 8.10$ \\
+\textbf{2D $q_1^-$ ($\delta f, \delta\tau$)} & \textbf{GWTC-5.0 ALL 31} & $\mathbf{27.01}$ & $28.26$ & $\mathbf{21.35}$ & $23.40$ & $25.17$ & $\mathbf{7.31 / 9.24}$ \\
+2D $q_2^+$ ($\delta f, \delta\tau$) & GWTC-5.0 ALL 31 & $28.36$ & $29.31$ & $23.59$ & $25.47$ & $27.60$ & $6.96 / 8.37$ \\
+\textbf{2D $q_2^-$ ($\delta f, \delta\tau$)} & \textbf{GWTC-5.0 ALL 31} & $\mathbf{26.42}$ & $27.45$ & $\mathbf{21.31}$ & $23.24$ & $25.04$ & $\mathbf{7.47 / 9.26}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Systematic robustness checks on the 31-event 1D $q_1^+$ stacked bound (left) and implied string-length upper bounds $\ell_s = \sqrt{\alpha'}$ (right, from \lean{results/phase17_lvk_gwtc_siege.json}).}
+\label{tab:gwtc5-robustness}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{\hspace{14pt}}lrrrr@{}}
+\toprule
+\textbf{Systematic Check (1D $q_1^+$)} & \textbf{Flat-$\xi$ 90\%} & \textbf{Flat-$\ell$ 90\%} & \textbf{Prof.\ 90\%} & \textbf{String Benchmark ($+$ / $-$)} & $\ell_s^{90\%}(\alpha'^3)$ & $\ell_s^{95\%}(\alpha'^3)$ & $\ell_s^{90\%}(\ell_s)$ & $M_s^{90\%}\,[10^{-12}\,\mathrm{eV}]$ \\
+\midrule
+Baseline (all 31 events) & $27.46$ & $23.76$ & $27.56$ & Type~II ($+$ branch) & $60.81$ & $62.67$ & $52.48$ & $3.25 / 3.76$ \\
+Lean band $\chi_f \in [0.5, 0.8]$ only & $27.52$ & $23.85$ & $27.63$ & Type~II ($-$ branch) & $63.78$ & $65.72$ & $55.20$ & $3.09 / 3.57$ \\
+Adaptive Scott bandwidth & $27.46$ & $23.77$ & $27.56$ & Heterotic/Type~I ($+$) & $57.38$ & $59.15$ & $49.53$ & $3.44 / 3.98$ \\
+Bandwidth $0.75\times$ & $27.38$ & $23.66$ & $27.45$ & Heterotic/Type~I ($-$) & $60.19$ & $62.01$ & $52.09$ & $3.28 / 3.79$ \\
+Bandwidth $1.50\times$ & $27.62$ & $23.87$ & $27.70$ & Bosonic string ($+$) & $43.61$ & $44.93$ & $37.70$ & $4.52 / 5.23$ \\
+Excluding \texttt{GW190910} & $27.46$ & $23.75$ & $27.55$ & Bosonic string ($-$) & $48.50$ & $50.00$ & $41.75$ & $4.07 / 4.73$ \\
+All $40{,}776$ GW250114 rows & $27.46$ & $23.76$ & $27.55$ & \multicolumn{5}{l}{\emph{Note:} $M_s = \hbar c / \ell_s$ listed for flat-$\alpha'^3$ / flat-$\ell_s$ priors.} \\
+Leave-one-out w/o \texttt{GW230927} & $30.75$ & $25.09$ & $29.65$ & \multicolumn{5}{l}{\emph{Beats GW250114 alone by $3.34\times$ in $\xi_1$ even w/o \#1 event.}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Population Causality Sign Census and the 391-Detection Extremal-Spin Gap}
+\label{sec:gwtc5-census}
+
+Because \lean{SpinningKerr.lean} proves $\delta f_{220} \le 0$ for every causal pure-$R^4$ UV completion throughout $\chi \in [0.5, 0.8]$, we also audit the population sign distribution across GWTC-5.0 (Figure~\ref{fig:gwtc5}C). On the official LVK GWTC-5.0 joint \texttt{pSEOBNRv5PHM} posterior ($20{,}000$ samples), $\delta f_{220} = +0.0128^{+0.0140}_{-0.0168}$ ($90\%$ CI), placing $P(\delta f_{220} \le 0) = 9.79\%$ in the causal half-space; the hierarchical hyperparameter mean gives $P(\mu_{\delta f} \le 0) = 14.68\%$, the inverse-variance-weighted 31-event mean is $+0.0125 \pm 0.0093$ ($+1.35\sigma$ above GR), $12/31$ events have negative medians (two-sided binomial $p = 0.281$), and our unconstrained signed $1/M^6$ stack gives $P(\xi_1 \ge 0) = 41.91\%$ ($\Delta\log\mathcal{L}(\mathrm{GR}) = -0.023$). Thus GWTC-5.0 is fully consistent with pure GR ($\xi_1 = 0$) and shows no statistically significant tension with 4D S-matrix causality.
+
+Finally, scanning all \textbf{$391$ confident GWOSC detections ($280$ remnants with official final spin)} maps the entire observed gravitational-wave black-hole population onto our Pillar~1 extremal-Kerr amplification curve $\mathcal{A}(\chi, \gamma)$ (Table~\ref{tab:spin-census} and Figure~\ref{fig:gwtc5}D). Exactly $261/280 = 93.2\%$ of LVK remnants fall inside the Lean-4 Bernstein band $[0.5, 0.8]$ (median $\chi_f = 0.6935$, $90\%$ range $[0.599, 0.795]$), only $12$ exceed $\chi_f = 0.8$, only $2$ exceed $0.85$, and only $1$ exceeds $0.90$: the highest-spin LVK remnant is \textbf{\lean{GW190403_051519}} ($\chi_f = 0.910^{+0.05}_{-0.17}$, $\epsilon = 0.4146$). Comparing $\epsilon_{\mathrm{GW190403}} = 0.4146$ against Cygnus~X-1 ($\epsilon = 0.05475$) reveals a \textbf{$7.6\times$ extremality gap}: whereas current BBH mergers probe $\lqg$ via $1/M^6$ ringdown stacking ($u_1 \lesssim 10^{-2}$), horizon tidal amplification $\mathcal{A}(\chi,\gamma)$ remains an order-of-magnitude domain dominated by X-ray-binary near-extremal black holes (Cygnus~X-1, GRS~1915+105) until next-generation detectors observe high-spin hierarchical mergers with $\chi_f > 0.98$.
+
+\begin{table}[htbp]
+\centering
+\caption{Top-8 highest-spin binary black hole remnants across all $391$ confident GWTC-1--5.0 detections ($280$ remnants with official final spin) contrasted with Cygnus~X-1 (\lean{results/phase17_lvk_gwtc_siege.json}).}
+\label{tab:spin-census}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Event / Object} & \textbf{Catalog} & $M_{f,\mathrm{src}}\,[M_\odot]$ & $\chi_f$ & $\epsilon = \sqrt{1-\chi_f^2}$ & $\mathcal{A}(\gamma\!=\!1.5)$ & $\mathcal{A}(\gamma\!=\!1.0)$ & $u_1$ at 31-ev.\ 90\% \\
+\midrule
+Cygnus~X-1~\cite{MillerJones2021,Zhao2021} & X-ray binary & $21.20$ & $>0.9985$ & $\mathbf{0.0548}$ & $\mathbf{4.27\times}$ & $\mathbf{18.26\times}$ & $4.55\times 10^{-1}$ \\
+\midrule
+\texttt{GW190403\_051519} & GWTC-2.1 & $102.20$ & $\mathbf{0.9100}^{+0.050}_{-0.170}$ & $0.4146$ & $1.55\times$ & $2.41\times$ & $3.63\times 10^{-5}$ \\
+\texttt{GW190517\_055101} & GWTC-2.1 & $60.10$ & $0.8700^{+0.050}_{-0.070}$ & $0.4931$ & $1.42\times$ & $2.03\times$ & $8.78\times 10^{-4}$ \\
+\texttt{GW241113\_163507} & GWTC-5.0 & $31.66$ & $0.8495^{+0.040}_{-0.037}$ & $0.5277$ & $1.38\times$ & $1.90\times$ & $4.11\times 10^{-2}$ \\
+\texttt{GW241011\_233834} & GWTC-5.0 & $24.41$ & $0.8450^{+0.022}_{-0.023}$ & $0.5348$ & $1.37\times$ & $1.87\times$ & $1.95\times 10^{-1}$ \\
+\texttt{GW231123\_135430} & GWTC-4.1 & $226.45$ & $0.8435^{+0.067}_{-0.196}$ & $0.5371$ & $1.36\times$ & $1.86\times$ & $3.07\times 10^{-7}$ \\
+\texttt{GW240515\_005301} & GWTC-5.0 & $53.19$ & $0.8401^{+0.061}_{-0.093}$ & $0.5424$ & $1.36\times$ & $1.84\times$ & $1.83\times 10^{-3}$ \\
+\texttt{GW231028\_153006} & GWTC-4.1 & $143.80$ & $0.8393^{+0.051}_{-0.084}$ & $0.5437$ & $1.36\times$ & $1.84\times$ & $4.68\times 10^{-6}$ \\
+\texttt{GW200208\_222617} & GWTC-3 & $61.00$ & $0.8300^{+0.140}_{-0.260}$ & $0.5578$ & $1.34\times$ & $1.79\times$ & $8.03\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{plots/phase17_lvk_gwtc_siege.png}
+  \caption{Pillar~2 summary (\lean{results/phase17_lvk_gwtc_siege.json}, $31$ official LVK GWTC-5.0 \texttt{pSEOBNRv5PHM} events / $546{,}895$ joint posterior rows + $391$ GWTC-1--5.0 detections / $280$ remnants). \textbf{A.}~Per-event $\delta f_{220}$ medians and $90\%$ CIs versus source-frame remnant mass $M_{f,\mathrm{src}}$, showing the steep $1/M^6$ curve anchored by \texttt{GW230927\_153832} ($36.6\,M_\odot$). \textbf{B.}~Normalized marginalized likelihood $\mathcal{L}(\lqg)/\mathcal{L}_{\max}$ showing chronological tightening from Silva+22 ($51.3\,\mathrm{km}$) and GW250114 alone ($37.6\,\mathrm{km}$) to the 31-event GWTC-5.0 stack ($27.5\,\mathrm{km}$ in 1D $q_1^+$, $27.0\,\mathrm{km}$ in 2D $q_1^-$; $6.6\times$ tighter in $\xi_1$). \textbf{C.}~Population causality sign census across GWTC-3, GWTC-4.0, GW250114, and GWTC-5.0 ($P(\delta f_{220}\le 0) = 9.8\%$ joint, GR-consistent). \textbf{D.}~Full 280-remnant LVK spin histogram overlaid on our Lean-4 horizon tidal amplification curves $\mathcal{A}(\chi,\gamma)$, highlighting the $7.6\times$ extremality gap between \texttt{GW190403} ($\chi_f = 0.910$) and Cygnus~X-1 ($a/M > 0.9985$).}
+  \label{fig:gwtc5}
+\end{figure}
+
+%% ============================================================================
+\section{\texorpdfstring{Pillar 3: Universal All-$D \ge 6$ Unconditional Gravity and the 1-Loop 4D $\mathcal{N}=8$ Dispersion Obstruction}{Pillar 3: Universal All-D >= 6 Unconditional Gravity and the 1-Loop 4D N=8 Dispersion Obstruction}}
+\label{sec:allD-loops}
+
+In units $8\pi G = M = 1$ with $s+t+u=0$, $t = -p^2$, $x = p^2 \in [0,1]$, $z = 1/m^2 \in (0,1]$, $y = zx$, and $X = 1 - 2y$, the four-graviton superamplitude $f(s,t) = \frac{1}{stu} + g_0 + g_2\sigma_2 + g_3\sigma_3 + \cdots$ obeys the two smeared dispersive sum rules (graviton-pole $B_{-2}$ and improved $B_0$~\cite{CaronHuot2021,Dore2026_Paper1}). In \lean{GravBootstrap/SharpUnconditionalAndLoops.lean} ($6{,}454$ LOC, $28$ flagship theorems; verified independently in \lean{theory/shot3_sub3_unconditional_and_1loop.md}), we close both the $D = 6$ unconditional gravity gap and the 1-loop 4D graviton-cut question directly inside Lean~4.
+
+\subsection{\texorpdfstring{Universal All-$D \ge 4$ Gegenbauer Product Formula and First Unconditional $D = 6$ Bound}{Universal All-D >= 4 Gegenbauer Product Formula and First Unconditional D=6 Bound}}
+\label{sec:allD-unconditional}
+
+A key bottleneck of Paper~\#1 was that its unconditional infinite-tower bound ($g_0 \le 14/3$ for $D \ge 7$) proved the Gegenbauer shell-positivity identity only in odd dimension $D = 7$ via elementary integration by parts, leaving even dimensions such as $D = 6, 8, 10$ to inherit only weaker odd-$D$ branching bounds and leaving $D = 6$ completely open.
+
+We overcome this obstruction completely inside Lean~4 by proving the Sturm--Liouville differential equation (\lean{gegenbauerPoly_ode_allD}), uniform bound $|P_J^{(D)}(x)| \le 1$ (\lean{abs_gegenbauerP_le_one_allD}), and Gegenbauer's coincident-point product formula (\lean{gegenbauerP_product_formula_allD}) for \emph{every} integer dimension $D \ge 4$---both even and odd simultaneously! Specifically, we first prove the exact two-term dimension-lifting relation (\lean{gegenbauerP_two_term_lift}) and derivative recurrence (\lean{hasDerivAt_gegenbauerP_succ}) by strong induction on $J$, deduce the Sturm--Liouville ODE $(1-x^2)(P_J^{(D)})'' - (D-2)x (P_J^{(D)})' + J(J+D-3) P_J^{(D)} = 0$, and establish that for every $D \ge 6$ with $\beta = \frac{D-3}{2}$, $\kappa = \beta - 1 = \frac{D-5}{2} > 0$, and $x \sim \mathrm{Beta}(\beta, \beta)$ on $[0,1]$ (density $x^\kappa(1-x)^\kappa / \mathrm{B}(\beta,\beta)$, corresponding to $\psi_0(p) = \frac{2 p^{D-4}(1-p^2)^{(D-5)/2}}{\mathrm{B}(\beta,\beta)}$), the Beta-shell expectation equals a perfect square (\lean{gegenbauerP_beta_shell_eq_allD}):
+\begin{equation}
+  \EE\!\left[P_J^{(D)}(1 - 2zx)\right] = \left[P_J^{(D)}\!\left(\sqrt{1-z}\right)\right]^2 \ge 0 \qquad \forall\, D \ge 6,\; J \in \NN,\; z \in (0, 1].
+  \label{eq:gegenbauer-prod-allD}
+\end{equation}
+For $\psi = C\psi_0$, the two smeared sum rules yield $\int \psi p^{-2}\,\dd p - g_0 \int \psi_0\,\dd p = \langle K \rangle$ with kernel
+\begin{equation}
+  z\, K(m^2, J) = \EE\!\left[C(2-y)\,P_J(X) - z^2\!\left(\frac{2-y}{1-y}\,P_J(X) - \frac{2y^2}{1-y^2}\right)\right].
+  \label{eq:allD-kernel}
+\end{equation}
+Setting $L = 2 + sy$ and $F = \frac{2-y}{1-y} - \frac{2y^2}{1-y^2} = 2 + \frac{y}{1+y}$, we decompose the integrand identically as
+\begin{equation}
+  C(2-y)P_J - z^2\!\left(\frac{2-y}{1-y}P_J - \frac{2y^2}{1-y^2}\right)
+  = (A + BX)P_J + z^2\!\left(\frac{2-y}{1-y} - L\right)(1 - P_J) + z^2(L - F),
+  \label{eq:allD-kernel-decomp}
+\end{equation}
+where $A = \frac{1}{2}(3C - 4z^2 - z^2 s)$ and $B = \frac{1}{2}(C + z^2 s)$.
+
+\begin{theorem}[Universal All-$D \ge 6$ Unconditional Infinite-Tower Gravity Bound]
+\label{thm:allD-unconditional}
+Formalized in \lean{unconditional_g0_bound_exact_floor_allD} and \lean{unconditional_g0_bound_rational_allD}: for every integer dimension $D \ge D_0 \ge 6$ and every genuinely infinite convergent unitary UV tower \lean{T : InfiniteLevelTower D} (zero \texttt{hpos}, zero spin cap, zero Bernstein table), let $e_\beta(D_0) = \EE_{x\sim\mathrm{Beta}(\beta,\beta)}\!\left[\frac{x}{1+x}\right]$ with $\beta = \frac{D_0-3}{2}$. Then
+\begin{equation}
+  0 \le T.g_0 \le B(D_0) \equiv \frac{4}{3}\,\big(2 + e_\beta(D_0)\big)\,\frac{D_0 - 4}{D_0 - 5}
+  < \frac{28}{9}\,\frac{D_0 - 4}{D_0 - 5}.
+  \label{eq:allD-floor}
+\end{equation}
+In particular, Lean~4 formally certifies the first-ever unconditional $D=6$ bound $T.g_0 \le \frac{64\sqrt{2}-72}{3} \approx 6.1699 < \frac{56}{9}$ (\lean{unconditional_tower_g0_bound_D6_exact}) and exact closed-form floors through $D = 11$ (Table~\ref{tab:allD-bounds}).
+\end{theorem}
+
+\begin{proof}[Proof outline (formalized in \lean{SharpUnconditionalAndLoops.lean})]
+Take $s = s(z) \equiv \EE[\frac{x}{1+zx}]/\EE[x] \in (0,1]$ so that $\EE[L-F] = 0$. Since $s \le 1$ and $P_J \le 1$, the middle term in~\eqref{eq:allD-kernel-decomp} is $\frac{y(1-s(1-y))}{1-y}(1-P_J) \ge 0$ pointwise (and integrable at $z=x=1$ because $\kappa = (D-5)/2 > 0$). By the identity $\frac{x}{1+zx} - \frac{x}{1+x} = \frac{(1-z)x^2}{(1+zx)(1+x)}$ and $x \le 1$, we have $s(z) \le s(1) + (1-z)$, so $z^2(4+s(z)) \le h(z) \equiv z^2(5 + s(1) - z)$, which is strictly increasing on $(0,1]$ and attains its maximum $4 + s(1) = 4 + 2e_\beta$ at $z = 1$. Setting $C = C_{D_0} \equiv \frac{2}{3}(2 + e_\beta)$ gives $A \ge 0$ and $B > 0$ for all $z \in (0,1]$. By~\eqref{eq:gegenbauer-prod-allD} and the Gegenbauer ladder $X P_J = \frac{(J+D-3)P_{J+1} + J P_{J-1}}{2J+D-3}$, $\EE[(A+BX)P_J] \ge 0$ for all $J$ (and for all $D \ge D_0$ by positive dimension branching). Thus $K(m^2, J) \ge 0$ identically, yielding $T.g_0 \le C_{D_0}\,\EE[1/x] = C_{D_0}\frac{2(D_0-4)}{D_0-5} = B(D_0)$. For the closed-form rational corollary, choosing instead $s = \sigma(z) \equiv \frac{1}{1+z/2}$ uses the exact tangent identity $\frac{x}{1+zx} = \frac{h}{1+zh} + \frac{x-h}{(1+zh)^2} - \frac{z(x-h)^2}{(1+zx)(1+zh)^2}$ at $h = \EE[x] = \frac{1}{2}$ to give $\EE[L-F] \ge 0$, while $C = \frac{14}{9}$ yields $A = \frac{(1-z)(6z^2 + 21z + 14)}{3(z+2)} \ge 0$ and $T.g_0 \le \frac{28}{9}\frac{D_0-4}{D_0-5}$.
+\end{proof}
+
+\begin{theorem}[Positive-Shell No-Go Above $3$; \lean{single_shell_floor_strictly_above_three}]
+\label{thm:shell-nogo}
+Because $e_\beta(D) \in (\frac{1}{3} - \frac{1}{2D}, \frac{1}{3})$ for every $D \ge 6$ (\lean{eBeta_lt_one_third}, \lean{eBeta_ge_lower}) and $\frac{D-4}{D-5} > 1$, the single-shell floor obeys
+\begin{equation}
+  3 < \frac{28}{9} < B(D) < \frac{28}{9}\,\frac{D-4}{D-5} \qquad \forall\, D \ge 6, \qquad \lim_{D\to\infty} B(D) = \frac{28}{9} \approx 3.1111.
+\end{equation}
+Moreover, for any positive mixture of Beta shells $x = a R$ ($R \sim \mathrm{Beta}(\beta,\beta)$, $a \in (0,1]$) with $\psi = C\psi_0$, the single row $K(z=1, J=0) \ge 0$ forces $C \ge \frac{2+\EE[x/(1+x)]}{2-\EE[x]}$. By Jensen's inequality ($\EE[1/a] \ge 1/\bar{a}$) and concavity of $a \mapsto \EE_R[\frac{aR}{1+aR}] \ge a e_\beta$, the bound is at least $\EE[1/R]\frac{2/\bar{a} + e_\beta}{2 - \bar{a}/2} \ge B(D) > \frac{28}{9} > 3$. Thus no positive-shell mixture can cross $g_0 < 3$ in \emph{any} spacetime dimension.
+\end{theorem}
+
+Table~\ref{tab:allD-bounds} displays the exact closed-form Lean~4 floors $B(D)$, their closed-form rational envelopes $\frac{28}{9}\frac{D-4}{D-5}$, the improvements over Paper~\#1, and the unconstrained numerical LP optima of the full two-rule class (degree-$6$ Chebyshev weights, HiGHS, \emph{numerical ceiling, not a formal theorem}). Two sharp structural facts emerge: (i)~for $D \le 9$, \emph{no} functional of the two-rule class can prove $g_0 < 3$ (the LP optimum is $4.321, 3.604, 3.231$ in $D=7,8,9$, moving only to $3.220$ at degree $8$ in $D=9$); (ii)~in $D = 10$, crossing $g_0 < 3$ requires a near-optimal sign-changing weight ($\psi_0 < 0$ near $p=0$, degree-$10$ LP optimum $2.9838$, only $0.54\%$ below $3$). Furthermore, adding the independent level-$4$ crossing null $X_4' = \big\langle \frac{2\mathcal{J}^2(2\mathcal{J}^2 - (5D-4))}{D(D-2)m^{10}}\big\rangle = 0$ leaves the LP optimum unchanged ($D=7$: $4.3206 \to 4.3206$; $D=10$: $3.0001 \to 3.0001$, multiplier $\sim 10^{-13}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Universal all-$D \ge 6$ unconditional infinite-tower bounds $B(D)$ and rational envelopes $\frac{28}{9}\frac{D-4}{D-5}$ formalized in \lean{SharpUnconditionalAndLoops.lean} ($D=6\text{--}11$ exact closed forms via \lean{BFloor_D6}--\lean{BFloor_D11}; $D=12,\infty$ analytic), compared against Paper~\#1 and the numerical degree-$6$ two-rule LP optima.}
+\label{tab:allD-bounds}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllrrrl@{}}
+\toprule
+$D$ & $e_\beta(D)$ & \textbf{Exact Floor $B(D)$ (Lean~4)} & $B(D)$ & $\frac{28}{9}\frac{D-4}{D-5}$ & \textbf{Paper~\#1} & \textbf{LP opt.\ (num.)} & \textbf{Status} \\
+\midrule
+$6$  & $8\sqrt{2}-11$ & $\frac{64\sqrt{2}-72}{3}$ & $\mathbf{6.1699}$ & $\mathbf{56/9}$ & none & $5.899$ & \textbf{World-first uncond.\ $D=6$} \\
+$7$  & $12\ln 2 - 8$ & $24\ln 2 - 12$ & $4.6355$ & $14/3$ & $51/11$ ($4.6364$) & $4.321$ & Beats $51/11$ \& $14/3$ \\
+$8$  & $121 - \frac{256}{3}\sqrt{2}$ & $\frac{16}{27}(369 - 256\sqrt{2})$ & $4.1252$ & $112/27$ & $51/11$ (from $D\ge 7$) & $3.604$ & Native even-$D$ shell \\
+$9$  & $\frac{167}{2} - 120\ln 2$ & $\frac{285}{2} - 200\ln 2$ & $3.8706$ & $35/9$ & $21/4$ ($5.25$) & $3.231$ & Tightened by $26.3\%$ \\
+$10$ & $\frac{4096\sqrt{2}-5791}{5}$ & $\frac{8}{25}(4096\sqrt{2}-5781)$ & $\mathbf{3.7180}$ & $56/15$ & $4$ & $3.0001$ ($2.984^*$)& Native Type~II $D=10$ \\
+$11$ & $1120\ln 2 - 776$ & $\frac{14}{9}(1120\ln 2 - 774)$ & $3.6164$ & $98/27$ & $4$ (from $D\ge 10$) & $2.865$ & Native M-theory $D=11$ \\
+$12$ & $\frac{370739-262144\sqrt{2}}{35}$ & $\frac{32}{735}(370809-262144\sqrt{2})$ & $3.5439$ & $32/9$ & $4$ & $2.779$ & Analytic all-$D$ \\
+$\infty$ & $1/3$ & $28/9$ & $3.1111$ & $28/9$ & --- & --- & Positive-shell floor $>3$ \\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\tiny $^*$Degree-$10$ numerical LP in $D=10$ reaches $2.9838$ using a sign-changing weight ($\psi_0 < 0$ near $p=0$); not a formal theorem.}
+\end{tabular}}
+\end{table}
+
+\subsection{\texorpdfstring{First Formal 1-Loop 4D $\mathcal{N}=8$ Graviton Dispersion Obstruction in Lean~4}{First Formal 1-Loop 4D N=8 Graviton Dispersion Obstruction in Lean 4}}
+\label{sec:1loop-n8}
+
+Open Frontier~\#1 of Paper~\#1 asked whether massless 4D graviton loops induce a logarithmic running of the local contact coefficient $g_4(\mu)$ inside a fixed-$t$ 4D dispersion relation. Inside \lean{SharpUnconditionalAndLoops.lean} (lines $5655\text{--}6454$, Theorems~L1--L5), we prove that \emph{both} naive expectations fail mathematically in $D = 4$, and formally verify the exact 1-loop $\mathcal{N}=8$ supergravity amplitude, unitarity cut, IR running, and fixed-$t$ dispersion obstruction.
+
+Starting from the dimensional-regularization ($D = 4 - 2\varepsilon$, $\varepsilon < 0$) three-box amplitude~\cite{GreenSchwarzBrink1982} $f^{(1)} = -\ii\,8\pi G\,[I_4(s,t) + I_4(s,u) + I_4(t,u)]$ with $L_x \equiv \ln(-x/\mu^2)$ and $c_\Gamma \to \frac{1}{16\pi^2}$, together with the independent 4D two-particle $\mathcal{N}=8$ unitarity cut~\cite{Bern1998} $\operatorname{Im} f^{(1)}(s,t) = \frac{8\pi G}{4}\int \dd\Phi_2\,(\frac{1}{t_1}+\frac{1}{u_1})(\frac{1}{t_2}+\frac{1}{u_2})$, Lean~4 proves five exact theorems:
+
+\begin{theorem}[1-Loop 4D $\mathcal{N}=8$ Amplitude, Unitarity Match, Zero Contact Running, and Fixed-$t$ Dispersion Obstruction]
+\label{thm:1loop-obstruction}
+With $s + t + u = 0$ and tree superamplitude $f^{(0)} = \frac{1}{stu}$:
+\begin{enumerate}
+  \item \textbf{Three-box $1/\varepsilon^2$ and $\pi^2$ cancellation} (\lean{n8_one_loop_box_sum_cancellation}): Every $1/\varepsilon^2$ double pole and $\pi^2$ term cancels identically across the three boxes, leaving the exact Weinberg soft pole~\cite{Weinberg1965} plus finite double-logarithmic remainder:
+  \begin{equation}
+    \frac{f^{(1)}}{f^{(0)}} = 8\pi G\, c_\Gamma \left\{ \frac{2}{\varepsilon}\,(s L_s + t L_t + u L_u) + 2\,(u L_s L_t + t L_s L_u + s L_t L_u) \right\} + O(\varepsilon).
+    \label{eq:n8-1loop}
+  \end{equation}
+  \item \textbf{Closed-form Feynman angular integral and 4D unitarity match} (\lean{feynman_param_angular_integral}, \lean{unitarity_angular_integral_asymp}): Regulating the 4D collinear singularity by $\frac{1}{t_1} \to -\frac{2}{s}\frac{1}{1+\delta - \hat{n}\cdot\hat{n}_1}$ ($\delta > 0$), Lean~4 evaluates the exact Feynman-parameter integral
+  \begin{align}
+    J(c,\delta) &= \int_0^1 \frac{4\pi\,\dd\alpha}{(1+\delta)^2 - 1 + 2\alpha(1-\alpha)(1-c)}, \\
+    \int_0^1 \frac{\dd\alpha}{a + b\alpha(1-\alpha)} &= \frac{2}{\sqrt{b(b+4a)}}\ln\frac{\sqrt{b+4a}+\sqrt{b}}{\sqrt{b+4a}-\sqrt{b}},
+  \end{align}
+  and proves that as $\delta \to 0^+$ the 4D two-particle unitarity cut $\frac{G}{2\pi s^2}[J(c,\delta) + J(-c,\delta)]$ matches the imaginary part of~\eqref{eq:n8-1loop} with identical sign and normalization ($\Lambda = \ln(2/\delta) \leftrightarrow -1/\varepsilon + \mathrm{const}$):
+  \begin{equation}
+    \operatorname{Im} f^{(1)}(s,t) = G\,\frac{s\Lambda - u\ln(-t/s) - t\ln(-u/s)}{stu} > 0 \qquad (s > 0 > t, u),
+    \label{eq:n8-im}
+  \end{equation}
+  yielding the forward-limit absorptive part $\operatorname{Im} \cM^{(1)} \simeq 8\pi G^2 s^3\,\frac{\Lambda + \ln(|t|/s)}{|t|}$.
+  \item \textbf{Non-polynomial $\mu$-running: no contact operator runs at 1-loop} (\lean{n8_one_loop_mu_running_nonpolynomial}, \lean{weinbergReal_forward_nonpolynomial}): Under $\mu^2 \to \mu^2 e^\ell$, the $1/\varepsilon$ pole in~\eqref{eq:n8-1loop} is strictly $\mu$-invariant (by $s+t+u=0$), while the finite remainder obeys $\partial_{\ln\mu^2} F_{\mathrm{fin}} = 2(s\ln(-s) + t\ln(-t) + u\ln(-u))$. Formalizing the real forward function \lean{weinbergReal}, Lean~4 proves that \lean{weinbergReal s} is not differentiable at $t = 0$ ($\neg\,\mathrm{DifferentiableAt}\,\RR\,(\lean{weinbergReal}\,s)\,0$): the $\mu$-derivative contains $t\ln(-t)$ with unit coefficient and is strictly non-analytic at $t=0$, so \emph{no} local polynomial contact coupling ($g_0, g_2, g_4, \dots$) runs at one loop. What runs is strictly the split between the soft exponential factor and its finite remainder; by dimensional analysis, a logarithm multiplies $g_0$ first at order $G^3$ (three loops) and $\sigma_2^2$ at order $G^7$.
+  \item \textbf{Linear IR divergence of the 4D fixed-$t$ absorptive part} (\lean{n8_one_loop_unitarity_absorptive_divergence}): For every fixed $t \in (-s, 0)$ and $s > 0$, $\operatorname{Im} f^{(1)}(s,t;\Lambda) \to +\infty$ linearly as $\Lambda \to +\infty$ (the infinite Coulomb phase), so every 4D fixed-$t$ dispersive integral over $0 < s' < M^2$ diverges at $O(G)$.
+  \item \textbf{Weinberg stripping destroys polynomial boundedness} (\lean{n8_weinberg_stripping_destroys_polynomial_boundedness}): Multiplying out Weinberg's IR exponent $W = \frac{G}{\pi\varepsilon}(s L_s + t L_t + u L_u)$ does not rescue fixed-$t$ dispersion relations: along every upper-half-plane ray $s = R e^{\ii\theta}$ ($\theta \in (0,\pi)$) at fixed $t < 0$ and $\varepsilon < 0$, $\operatorname{Re}(-W) = \frac{G}{|\varepsilon|} R\sin\theta\,(1 + o(1))$, and Lean~4 proves $\|e^{-W(R e^{\ii\theta}, t)}\| / R^N \to +\infty$ as $R \to +\infty$ for \emph{every} $N \in \NN$. No finite number of subtractions can close the contour at infinity.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:1loop-obstruction} clarifies the exact logical status of all 4D gravitational positivity bounds~\cite{CaronHuot2022,Dore2026_Paper1}: in $D = 4$, fixed-$t$ dispersive bounds are rigorous theorems at leading order in $G M^2$ with an explicit IR regulator. In $D > 4$, by contrast, the 1-loop absorptive part is IR-finite, and \lean{one_loop_ren_split_eq} and \lean{integral_split_loop_cut} formalize the exact branch-cut separation calculus (Theorem~L5) for finite-radius contour functionals $\int \psi \mathcal{P}(p)\,\dd p - \int \psi_0 \mathcal{G}(p)\,\dd p = \langle K \rangle_{m^2 \ge M^2} \ge 0$ on $|s| = M^2$.
+
+%% ============================================================================
+\section{\texorpdfstring{Pillar 4: The $D = 10$ String-Theory Corner Siege}{Pillar 4: The D = 10 String-Theory Corner Siege}}
+\label{sec:string-corner}
+
+A central question of the gravitational S-matrix bootstrap is whether four-point dispersion relations in $D = 10$ uniquely isolate the Type~II closed superstring (Virasoro--Shapiro, VS) amplitude $f_{\mathrm{VS}}(s,t,u) = -\frac{\Gamma(-s)\Gamma(-t)\Gamma(-u)}{\Gamma(1+s)\Gamma(1+t)\Gamma(1+u)}$, which sits at $g_0 = 2\zeta(3) \approx 2.404114$ and $g_3 / g_0 = \zeta(3) \approx 1.2020569$~\cite{CaronHuot2021,Bern2021,BermanElvang2024,CheungHillmanRemmen2024b,Xu2026}. In \lean{GravBootstrap/StringCornerSiege.lean} ($6{,}162$ LOC, $10$ flagship theorems), \lean{results/phase10_string_corner.json}, and \lean{theory/phase12_string_uniqueness_satellite.md}, we execute a four-part siege on the $D = 10$ corner.
+
+\subsection{Pure-Kernel Continuum Degree-24 + Interior-Crossing Bound in Lean~4}
+\label{sec:deg24-bound}
+
+To obtain a continuum outer ceiling on $g_3 / g_0$ valid for \emph{all} continuous masses $m^2 \ge 1$ and \emph{all} even spins $J \in 2\NN$ with zero floating-point trust, we construct an exact rational dual functional combining $64$ forward crossing nulls through degree $24$ (active forward degrees $1\text{--}17, 20, 24$) with a single finite-momentum interior crossing null $C(-h, -k)$ at $(h, k) = (31/32, 1/512)$:
+\begin{equation}
+  U - \left(\frac{3}{2} - \frac{J(J+7)}{4}\right) z^3 + \sum_{(a,b)\in\mathcal{F}_{24}} y_{ab} X_{ab}(z, J) + y_{\mathrm{int}}\, C\!\left(-\tfrac{31}{32}, -\tfrac{1}{512}; z, J\right) \ge 0,
+  \label{eq:deg24-dual}
+\end{equation}
+where $z = 1/m^2 \in (0,1]$, $C = J(J+7)$, and $y_{\mathrm{int}} = -\frac{9145449053948727}{5\times 10^{22}}$. Inside \lean{StringCornerSiege.lean}, we prove a first-principles global alternating Taylor bracket for $P_J^{(10)}(1-2y)$ (\lean{gegenbauerP_taylor_alternating}, \lean{gegenbauer10_taylor11_le}), clear strictly positive denominators, and verify positivity across all $20$ discrete low spins $J = 0, 2, \dots, 38$ plus the three continuous high-spin ($J \ge 40$, $W = 40\cdot 47 = 1880$) rectangles:
+\begin{enumerate}
+  \item $(w/W, W/C) \in [0, 96/W]\times [0,1]$ (low impact parameter $w = Cz \le 96$, using the alternating global Taylor enclosure of order $24/25$);
+  \item $(w/W, W/C) \in [96/W, 1]\times [0,1]$ (intermediate $w \in [96, 1880]$, using $|P_J^{(10)}| \le 1$);
+  \item $(W/w, z) \in [0,1]^2$ (high impact parameter $w \ge W$, multiplied by $(W/w)^{\deg_C}$).
+\end{enumerate}
+All $776$ terminal cells of the 1D and 2D De Casteljau integer Bernstein subdivision trees are certified directly by Lean~4's pure kernel (\texttt{decide +kernel}, zero \texttt{native\_decide}).
+
+\begin{theorem}[$D = 10$ Degree-24 + Interior-Crossing Continuum Bound; \lean{g3_upper_deg24_interior_D10}, \lean{phase10_finite_row_strictly_needed_at_scalar_gap}]
+\label{thm:deg24-D10}
+For every $D = 10$ tree-level crossing-symmetric unitary gravitational amplitude with mass gap $m^2 \ge 1$ obeying forward crossing nulls through degree $24$ and the interior crossing relation at $(s,t) = (-31/32, -1/512)$:
+\begin{equation}
+  \frac{g_3}{g_0} \le \frac{1220794113}{1000000000} = 1.220794113.
+  \label{eq:deg24-ceiling}
+\end{equation}
+Moreover, the finite interior crossing row $(31/32, 1/512)$ is \emph{strictly necessary} for continuum validity at the scalar gap $(m^2 = 1, J = 0)$: the $64$ forward weights alone yield strictly negative slack $-\frac{4409808284911}{10^{20}} < 0$ (forcing a weaker forward-only ceiling $1.220794157099$ with $4{,}896$ terminal cells), whereas adding the interior row lifts the scalar-gap slack to $+\frac{723246621762107}{9975 \times 10^{20}} > 0$ (with $776$ terminal cells).
+\end{theorem}
+
+\subsection{Charged Gravity-Island Walls and the Adversarial Finite-Grid Counterexample}
+\label{sec:charged-walls}
+
+Fixing the gravitational coupling $x \equiv g_0 M^6 / (8\pi G)$, we compute $18$ exact rational charged gravity-island walls $r = g_3/g_0 \le \min(U, \min_i (B_i/x - a_i))$ with strictly positive graviton-pole charges $B_i > 0$ (crossing degree $8$, $5{,}139$ rows, exact continuum gravity basis from~\cite{Dore2026_Paper1}; \lean{results/phase10_string_corner.json}). As shown in Table~\ref{tab:charged-walls} and Figure~\ref{fig:string-corner} (middle-left), the upper envelope stays flat at $1.220794$ through $x = 3.075$, begins curving downward at $x = 3.10$, and \emph{bends strictly below Virasoro--Shapiro} ($\zeta(3) = 1.202057$) at $x = 3.60$ ($r \le 1.183095$) and $x = 3.609$ ($r \le 1.164275$), approaching the absolute gravity ceiling $x_{\max} = 3.609154$.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exact rational slices of the $18$ charged gravity-island walls in $D = 10$ (\lean{results/phase10_string_corner.json}), bending strictly below Virasoro--Shapiro ($\zeta(3) = 1.202057$) for $x \ge 3.551$.}
+\label{tab:charged-walls}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$x = g_0 M^6/(8\pi G)$ & $\le 3.075$ & $3.10$ & $3.25$ & $3.33$ & $3.40$ & $3.50$ & $3.55$ & $\mathbf{3.60}$ & $\mathbf{3.609}$ \\
+\midrule
+Upper wall $r = g_3/g_0$ & $1.220794$ & $1.220720$ & $1.219372$ & $1.218022$ & $1.215963$ & $1.209738$ & $1.202430$ & $\mathbf{1.183095}$ & $\mathbf{1.164275}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Why did the Phase~5 finite-grid dual of~\cite{Dore2026_Paper1} appear to push the $D = 10$ ratio bound down to $1.21975$ using neutral (zero-charge) $B_{-2}$ graviton-pole combinations? We resolve this completely with an analytic impact-space no-go and a Lean-4 adversarial counterexample:
+\begin{itemize}
+  \item \textbf{Neutral $B_{-2}$ impact-space obstruction} (\lean{results/phase10_string_corner.json}): For any signed $B_{-2}$ measure $\dd\mu(q)$ on $0 < q = -t \le 1$ with vanishing pole charge $\int \frac{\dd\mu(q)}{q} = 0$, the fixed-impact-parameter limit $b = 2\sqrt{J(J+7)z}$ leaves $\Phi(b) = \int {}_0F_1(4; -q b^2/4)\,\dd\mu(q) = \int \frac{48 J_3(b\sqrt{q})}{(b\sqrt{q})^3}\,\dd\mu(q)$, which satisfies $\int_0^\infty b\Phi(b)\,\dd b = 6\int \frac{\dd\mu(q)}{q} = 0$~\cite{CaronHuot2021}. Continuum positivity $\Phi(b) \ge 0$ therefore forces $\Phi \equiv 0$ and $\mu = 0$: neutral $B_{-2}$ measures can \emph{never} improve a continuum ratio dual at any finite crossing degree. In Figure~\ref{fig:string-corner} (bottom-left), the Phase~5 neutral dual dips to $\Phi(0.1) = -2.06\times 10^{-3}$ (full slack $-3.30\times 10^{10}$ at $J = 10^8, m^2 = 4\times 10^{18}$).
+  \item \textbf{Lean-verified finite-grid counterexample} (\lean{phase5_finite_grid_dual_counterexample}): Formalizing all $72$ rational multipliers of the Phase~5 finite-grid dual inside \lean{StringCornerSiege.lean} with rigorous alternating Taylor enclosures on the two smeared logarithms (\lean{smearLog_bracket_11_12}), Lean~4 proves that at the valid physical scalar state $(m^2 = 50, J = 0)$ the continuum slack is strictly negative:
+  \begin{align}
+    \text{slack}_{\mathrm{Phase\,5}}(m^2 = 50, J = 0)
+      &\in \left[-\frac{153111307603}{4\times 10^{10}},\; -\frac{1913891345037}{5\times 10^{11}}\right] \nonumber\\
+      &\subset (-3.8278,\, -3.8277) < -3.
+  \end{align}
+  Meanwhile, the published Phase~5 primal witness at $g_3/g_0 = 1.219292$ violates degree-$24$ forward crossing by $31.5\%$ (Figure~\ref{fig:string-corner}, bottom-right). This provides a striking machine-verified demonstration of why uncertified finite-grid bootstrap duals and witnesses cannot be trusted without continuum Bernstein certification.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{plots/phase10_string_corner.png}
+  \caption{Pillar~4 summary (\lean{StringCornerSiege.lean}, \lean{results/phase10_string_corner.json}, \lean{theory/phase12_string_uniqueness_satellite.md}). \textbf{Top:}~$D = 10$ $g_3/g_0$ spectrum from Virasoro--Shapiro ($1.202057$) through the analytic satellite $f_{\mathrm{sat}}(3/16)$ ($1.216676$) and multi-satellite floor ($1.217945$ at $K=5$, raised to $1.218053$ at $K=10$) to the pure-kernel Lean~4 continuum ceiling $1.220794113$ ($0.22\%$ gap), with the falsified Phase~5 witness ($1.219292$) marked. \textbf{Middle-left:}~$18$ charged gravity-island walls bending strictly below VS at $x = 3.60$ ($r \le 1.1831$). \textbf{Middle-right:}~Proved non-negative partial-wave regions for $f_{\mathrm{sat}}(3/16)$ (exact through $n=600$, all $13$ top Regge trajectories in Lean~4, and low-spin $J(J+7)\le 2n/3$) versus the remaining intermediate-spin proof gap. \textbf{Bottom-left:}~Impact-parameter negativity $\Phi(b) < 0$ of the pole-neutral Phase~5 dual. \textbf{Bottom-right:}~Degree-$16\text{--}24$ crossing-null residuals of the Phase~5 finite witness reaching $31.5\%$.}
+  \label{fig:string-corner}
+\end{figure}
+
+\subsection{\texorpdfstring{The Analytic Crossing-Symmetric Satellite $f_{\mathrm{sat}}(c)$, Tur\'an Positivity, and Six-Point Separability}{The Analytic Crossing-Symmetric Satellite f\_sat(c), Turan Positivity, and Six-Point Separability}}
+\label{sec:satellite}
+
+While the Phase~5 discrete witness fails higher-degree crossing, the one-parameter closed-form satellite deformation of Virasoro--Shapiro (the $k=0$ block of the Cheung--Hillman--Remmen family~\cite{CheungRemmen2023,CheungHillmanRemmen2024b})
+\begin{equation}
+  f_{\mathrm{sat}}(s,t,u; c) = f_{\mathrm{VS}}(s,t,u)\left[1 + c\,\frac{stu}{(1+s)(1+t)(1+u)}\right]
+  = f_{\mathrm{VS}} + c\prod_{x\in\{s,t,u\}}\frac{\Gamma(1-x)}{\Gamma(2+x)}
+  \label{eq:fsat}
+\end{equation}
+is \emph{exactly} $S_3$ crossing-symmetric (\lean{satAmplitude_crossing_symmetric}), shares the exact Virasoro--Shapiro spectrum $m^2 = n \in \NN_{\ge 1}$ and massless graviton pole, and has Wilson coefficients $g_0(c) = 2\zeta(3) + c$ and $g_3(c) = 2\zeta(3)^2 + c(2\zeta(3) - 1)$. Writing $S(t) = (t+1)_{n-1}$ and $T(t) = (t+2)_{n-3}$ ($n \ge 3$), the level-$n$ residue obeys an exact \textbf{Tur\'an identity} (\lean{theory/phase12_string_uniqueness_satellite.md}):
+\begin{equation}
+  n!^2 R_n(t; c) = S(t)^2 + c_n S(t-1)S(t+1) = (1 + c_n) S(t)^2 - c_n(n-1) S(t) T(t), \qquad c_n \equiv \frac{n}{n+1}\, c,
+  \label{eq:turan-residue}
+\end{equation}
+equivalently $n!^2 R_n = (1+c_n)(n/2)^4 T^2 (x^2 - a_0^2)(x^2 - a^2)$ with $a_0 = \frac{n-2}{n}$ and $a^2 = a_0^2 + \frac{4 c n(n-1)}{n^2(n+1+cn)}$: the satellite simply displaces one outermost pair of Virasoro--Shapiro zeros outward ($c > 0$) or inward ($c < 0$).
+
+From~\eqref{eq:turan-residue} and the exact $D$-dimensional partial-wave cone $\cP_D$ (closed under products, $x\cdot$, derivatives, dilations $\kappa \ge 1$, and positive translations), we obtain a sharp anatomy of the $D=10$ satellite window:
+\begin{enumerate}
+  \item \textbf{Exact upper edge $c = 3/16$ and ratio separation:} In dimension $D$, the level-$(2,0)$ wave $a_{2,0} \propto \frac{3 - 2(D-2)c}{3(D-1)}$ vanishes at $c_{\max}(D) = \frac{3}{2(D-2)}$, giving $c = 3/16$ in $D = 10$ (where the next binding wave $(3,2)$ does not vanish until $c = 28/57 \approx 0.491$). Table~\ref{tab:multisat} (right) gives the exact $D$-dependent unitarity thresholds $c_{\max}(D)$ and critical dimension $D_{\mathrm{crit}}(c) = 2 + \frac{3}{2c}$ for $c \ge c_0 = 0.09085$ (switching to the $(3,2)$ branch $\frac{12(8+3c)}{4+15c}$ below $c_0$ and approaching $D_{\mathrm{crit}} \to 23$ as $c \to 0$). Inside Lean~4, \lean{zeta3_bounds} and \lean{sat_ratio_beats_zeta3_and_below_bound} prove from first principles:
+  \begin{equation}
+    \zeta(3) < 1.202057 < 1.216675 < \frac{g_3}{g_0}\Big|_{c=3/16} = 1.2166755\dots < \frac{1220794113}{1000000000}.
+    \label{eq:sat-separation}
+  \end{equation}
+  \item \textbf{Complete all-level theorem for $-1 \le c \le 0$:} Assuming open-superstring unitarity $S_m \in \cP_{10}$ (which follows from the no-ghost theorem~\cite{ArkaniHamedEberhardt2022} and is checked exactly through $m \le 120$), $T(x) = \kappa^{-(n-3)}S_{n-2}(\kappa x)$ ($\kappa = \frac{n}{n-2} \ge 1$) implies $S^2, S T \in \cP_{10}$. For $-1 \le c \le 0$, both coefficients $1+c_n > 0$ and $-c_n(n-1) \ge 0$ in~\eqref{eq:turan-residue} are non-negative, proving all-level unitarity $a_{n,J}^{(D)}(c) \ge 0$ for every $n$, $J$, and $D \le 10$ (whereas $c < -1$ produces leading-trajectory ghosts for $n > (|c|-1)^{-1}$).
+  \item \textbf{Certified positivity at $c = 3/16$ and the honest open gap:} At $c = 3/16$, Lean~4 formally verifies exact low-level unitarity ($n=1,2,3$, including the exact $(2,0)$ zero and $(3,2)$ ratio $277/448$; \lean{sat_low_levels_unitary_D10}) and \textbf{all-level strict positivity of the top $13$ Regge daughter trajectories} $J = 2n - 2 - 2k$ ($0 \le k \le 12$, \lean{sat_all_13_regge_trajectories_pos}, \lean{sat_leading_and_first_daughter_exact}). Outside Lean~4, exact rational tridiagonal projection certifies \textbf{all $180{,}300$ partial waves through level $n = 600$} strictly positive (only $(2,0)$ vanishes; minimal ratio $\hat\tau_{3,2} = 7/26$, monotonically increasing in $J$ for all $18 \le n \le 600$ with $\hat\tau_0(n)$ rising from $0.5617$ at $n=18$ to $0.7163$ at $n=600$), and an analytic hemisphere estimate proves positivity for all low spins $J(J+7) \le 2n/3$ at every $n \ge 80$ (\lean{results/phase10_string_corner.json}, net positive margin $\frac{18377}{2560000\,H_{n-1}^4}$). The remaining unproved region is strictly confined to intermediate spins $\sqrt{2n/3} \lesssim J < 2n - 26$ at $n > 600$ (shaded gray in Figure~\ref{fig:string-corner}, middle-right).
+  \item \textbf{Multi-satellite floor ($0.22\%$ gap to the Lean~4 ceiling):} Extending~\eqref{eq:fsat} to multi-satellite sums $f = f_{\mathrm{VS}} + \sum c_{a,b} V_{a,b}$ with $V_{a,b} = \prod_x \frac{\Gamma(a-x)}{\Gamma(b+x)}$ ($a+1 \le b \le \min(2a, K+1)$, exact rational partial waves certified through $n \le 100$; Table~\ref{tab:multisat}) raises the verified primal floor monotonically from $1.2166755$ ($K=1$, $1$ direction) through $1.2179445$ ($K=5$, $9$ directions) to $\mathbf{1.2180534}$ ($K=10$, $30$ directions), narrowing the primal--dual window to $[1.2180534,\; 1.220794113]$---a gap of only $0.00274$ ($0.22\%$).
+  \item \textbf{No five-point kill shot; KLT zero breaking and conditional six-point separability:} Neither five-point factorization nor the vanishing $(2,0)$ state excludes $c = 3/16$ (the $gg \to gX_1$ $SU(8)$-invariant amplitude starts at $J = 2$). While $f_{\mathrm{sat}}(s,-1) = \frac{c}{s(s+1)(1-s)(2-s)} \neq 0$ breaks the KLT hidden zero of $f_{\mathrm{VS}}$ at $t = -1$, hidden zeros do not follow from four-point unitarity and crossing. By contrast, expanding $\log(f_{\mathrm{sat}}/f_{\mathrm{VS}}) = c\sigma_3 - \cdots - \frac{c(c+2)}{2}\sigma_3^2 + \cdots + c(c+2)e_2\sigma_3^2 + \cdots$ shows that $f_{\mathrm{sat}}(c)$ violates the maximal-SUSY six-point parabola by $g_3 - \frac{1}{2} g_0^2 = -c(1 + \frac{c}{2})$! Under either weak-coupling moduli Laplace equations~\cite{GreenVanhove2006,WangYin2015} or the six-point factorization + peculiar-parity separability theorem of Berman, Caron-Huot, Chandra, Elvang, Herderschee, Lin, and Morales~\cite{BermanCaronHuot2026} (whose all-order form requires $\log(stu\, f)$ to be a sum of odd power sums $s^k + t^k + u^k$, selecting $c \in \{0, -2\}$ with $c = -2$ non-unitary), every unitary $f_{\mathrm{sat}}(c \neq 0)$ is excluded, isolating Virasoro--Shapiro ($c = 0$) conditionally at six points.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact multi-satellite $D=10$ primal floors certified through level $n \le 100$ versus the Lean~4 ceiling $1.220794113$ (left), and exact $D$-dimensional one-parameter satellite unitarity windows $c_{\max}(D)$ (right; \lean{theory/phase12_string_uniqueness_satellite.md}).}
+\label{tab:multisat}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrr@{\hspace{18pt}}rll@{}}
+\toprule
+\textbf{Level $K$} & \textbf{Dirs.} & \textbf{Verified $g_3/g_0$ Floor} & \textbf{Gap to Lean~4} & $D$ & $c_{\max}(D) = \frac{3}{2(D-2)}$ & \textbf{Next Binding Threshold} \\
+\midrule
+$1$ & $1$ & $1.2166755$ & $0.337\%$ & $4$ & $3/4$ & $28/9$ at $(3,0)$ \\
+$2$ & $2$ & $1.2176511$ & $0.257\%$ & $5$ & $1/2$ & $76/39$ at $(3,2)$ \\
+$3$ & $4$ & $1.2178917$ & $0.238\%$ & $6$ & $3/8$ & $4/3$ at $(3,2)$ \\
+$5$ & $9$ & $1.2179445$ & $0.233\%$ & $7$ & $3/10$ & $68/69$ at $(3,2)$ \\
+$7$ & $16$ & $1.2179801$ & $0.231\%$ & $8$ & $1/4$ & $16/21$ at $(3,2)$ \\
+$9$ & $25$ & $1.2180329$ & $0.226\%$ & $9$ & $3/14$ & $20/33$ at $(3,2)$ \\
+$\mathbf{10}$ & $\mathbf{30}$ & $\mathbf{1.2180534}$ & $\mathbf{0.224\%}$ & $\mathbf{10}$ & $\mathbf{3/16}$ & $\mathbf{28/57}$ at $(3,2)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%% ============================================================================
+\section{Conclusions and Open Frontiers}
+\label{sec:conclusions}
+
+We have expanded our machine-verified Lean~4 Quantum Gravity bootstrap library \lean{GravBootstrap}~\cite{Dore2026_Paper1} to $27$ modules, $55{,}074$ LOC, and $1{,}580$ kernel-verified theorems and lemmas ($7{,}306$ \texttt{lake build} jobs green, zero \texttt{sorry}, zero custom axioms, and zero \lean{native_decide}), resolving four major theoretical and observational frontiers:
+\begin{enumerate}
+  \item \textbf{End-to-end tidal Love ODEs and causal extremal-Kerr horizon singularities:} Solving the static $\ell=2$ pure-GR and pure-$R^4$ Regge--Wheeler, Zerilli, and parity-mixing ODEs directly inside Lean~4 eliminates the last Schwarzschild literature bridge, while our NHEK ODE and shift-matrix theorems prove that \emph{every} nontrivial causal 4D pure-$R^4$ UV completion---even under maximal CP violation---forces both $\ell=2$ scaling exponents below $2$, amplifying horizon tidal curvature at Cygnus~X-1 by $10.71\times$ linear ($19.79\times$ exact indicial) at $u_1 = 10^{-4}$.
+  \item \textbf{World-record GWTC-5.0 $1/M^6$ quantum-gravity ringdown bound:} Stacking all $31$ official LVK GWTC-5.0 \texttt{pSEOBNRv5PHM} black holes ($546{,}895$ rows) tightens the pure-$R^4$ length scale to $\lqg < 27.46\,\mathrm{km}$ ($90\%$ flat-$\xi_1$) / $23.76\,\mathrm{km}$ ($90\%$ flat-$\ell$) / $25.39\,\mathrm{km}$ ($95\%$ flat-$\ell$) in 1D $q_1^+$ (beating Maenaut et al.~\cite{Maenaut2024} by $27.4\%$ / $6.9\times$ in $\xi_1$ and GW250114 alone by $6.58\times$ in $\xi_1$) and down to $21.35 / 21.31\,\mathrm{km}$ in 2D $q_1^-/q_2^-$, while the $391$-detection spin census quantifies the $7.6\times$ extremality gap between \lean{GW190403_051519} ($\chi_f = 0.910$) and Cygnus~X-1.
+  \item \textbf{Universal all-$D \ge 6$ unconditional gravity and 1-loop 4D $\mathcal{N}=8$ obstruction:} Proving the all-$D \ge 4$ Gegenbauer product formula directly inside Lean~4 yields the first-ever unconditional $D=6$ bound ($6.170 < 56/9$), exact floors through $D=11$, the universal positive-shell no-go $B(D) > 28/9 > 3$, and the first formal 1-loop 4D $\mathcal{N}=8$ graviton dispersion obstruction (zero 1-loop contact running, linear $\operatorname{Im}f^{(1)}$ blow-up, and exponential Weinberg-stripping blow-up).
+  \item \textbf{Sharp $D = 10$ string-theory corner map:} Pure-kernel Bernstein trees certify $g_3/g_0 \le 1.220794113$ with strict necessity of the interior row $(31/32, 1/512)$; $18$ charged gravity walls bend below Virasoro--Shapiro at $x = 3.60$; a Lean-verified counterexample exposes finite-grid dual failure ($\text{slack} < -3$ at $(m^2=50, J=0)$); and the analytic satellite $f_{\mathrm{sat}}(3/16)$ plus multi-satellites narrow the primal-dual gap to $0.22\%$, with conditional six-point separability~\cite{BermanCaronHuot2026} isolating $c = 0$.
+\end{enumerate}
+
+Four sharp open problems naturally follow from this work: (i)~computer-assisted Lean~4 certification of a sign-changing $D = 10$ functional crossing $g_0 < 3$ (targeting the numerical LP optimum $2.98$); (ii)~closing the intermediate-spin ($n > 600$, $\sqrt{2n/3} \lesssim J < 2n - 26$) positivity gap for $f_{\mathrm{sat}}(3/16)$ or establishing an unconditional closed-string multiparticle factorization obstruction via~\cite{ArkaniHamedCheung2023}; (iii)~evaluating finite-radius 1-loop dispersive corrections in $D > 4$ using our formalized branch-cut split; and (iv)~extending stacked LVK $1/M^6$ ringdown tests to simultaneous two-parity Kerr spectroscopy and high-spin O5 / Cosmic Explorer / Einstein Telescope detections approaching the near-extremal horizon regime.
+
+%% ============================================================================
+\appendix
+\section{Cryptographic Provenance and Reproducibility Protocol}
+\label{app:repro}
+
+Every formal proof, numerical table, and astrophysical dataset in this paper is independently reproducible from the public MIT-licensed repository \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}:
+\begin{enumerate}
+  \item \textbf{Lean~4.36 kernel audit:} Running \texttt{lake build} inside \texttt{lean/} compiles all $27$ modules ($55{,}074$ LOC, $1{,}580$ theorems and lemmas, $7{,}306$ jobs, exit code~$0$) with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. Running \texttt{\#print axioms} on every flagship theorem in Table~\ref{tab:new-lean} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \textbf{Exact-arithmetic verification scripts:} Executing \texttt{verify\_shot3.py} ($38/38$ checks, exit~$0$) and \texttt{verify\_phase12\_satellite.py} ($31/31$ checks, exit~$0$) independently reproduces every exact constant, LP optimum, 1-loop cancellation, Tur\'an identity, $n \le 600$ wave table, and multi-satellite certificate in Sections~\ref{sec:allD-loops} and~\ref{sec:string-corner}.
+  \item \textbf{SHA-256-pinned LVK / GWOSC / Zenodo datasets:} Table~\ref{tab:provenance} records the exact public URLs, DOIs/DCC IDs, byte sizes, and cryptographic digests verified automatically by \texttt{python/phase17\_lvk\_gwtc\_siege.py -{}-verify}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographic provenance of every public LVK, GWOSC, and Zenodo dataset audited in Section~\ref{sec:gwtc5} (\lean{results/phase17_lvk_gwtc_siege.json}).}
+\label{tab:provenance}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Dataset} & \textbf{DOI / DCC / Source} & \textbf{File} & \textbf{SHA-256 (prefix) / MD5} & \textbf{Size} \\
+\midrule
+GWTC-5.0 TGR & \texttt{10.5281/zenodo.21454847} & \texttt{GWTC5\_pSEOB.tar.gz} & \texttt{ee1d64487597132f...} (MD5 \texttt{2a3f8ec0...}) & $711.3\,\mathrm{MB}$ \\
+GWTC-4.0 TGR III & \texttt{LIGO-P2600130-v1} & \texttt{GWTC4\_pSEOBNR.tar.gz} & \texttt{946f0ec0052d935f...} & $14.9\,\mathrm{MB}$ \\
+GWTC-3 TGR & \texttt{LIGO-P2100456-v2} & \texttt{GWTC3\_rin.tar.gz} & \texttt{843ad6f019881ba1...} & $113.1\,\mathrm{MB}$ \\
+GWTC-4.1 PE & \texttt{10.5281/zenodo.20275769} & \texttt{GWTC4p1\_PESummaryTable.hdf5} & 88 O4a events (verified) & Official \\
+GWTC-5.0 PE & \texttt{10.5281/zenodo.20348005} & \texttt{GWTC5p0\_PESummaryTable.hdf5} & 104 O4b events (verified) & Official \\
+GWOSC Cumulative & \texttt{gwosc.org/eventapi/json/GWTC/} & \texttt{GWOSC\_GWTC.json} & 391 confident detections & Official \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
