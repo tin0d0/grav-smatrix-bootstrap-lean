@@ -1,0 +1,218 @@
+{
+  "phase": "Phase 8 \u2014 4D Black-Hole Weak Gravity Conjecture from S-Matrix Causality",
+  "conventions": {
+    "metric_signature": "(-, +, +, +)",
+    "riemann_convention": "MTW/Wald: R(S^3) = +6, R_{ab} = +kappa^2 T_{ab}",
+    "kappa_squared": "8*pi*G = 1/M_Pl^2",
+    "lagrangian_weyl_basis": "R/(2*kappa^2) - F^2/4 + a1*(F^2)^2 + a2*(F*Ftilde)^2 + a3*(F^2)*(F*Ftilde) + beta_Weyl*W_{abcd}*F^{ab}*F^{cd} + (1/(2*kappa^2))*(xi1*C^2 + xi2*Ctilde^2 + xi3*C*Ctilde)",
+    "RealWorld4D_dictionary": {
+      "c1": "4*a1 (matches c1_QED = 2*alpha^2/(45*m_e^4))",
+      "c2": "4*a2 (matches c2_QED = 7*alpha^2/(90*m_e^4))",
+      "c3": "4*a3 (CP-odd, obeys c3^2 <= 4*c1*c2)",
+      "xi1": "alpha4/4 (matches bhLovePolar & bhHorizonShift)",
+      "beta_Weyl_from_DH": "beta_Weyl = -c_DH = -2*beta_HMRV; on-shell Delta a_i = -(b_DH/4 + c_DH/2)/M_Pl^2"
+    }
+  },
+  "exact_extremality_shifts_dyonic_RN": {
+    "master_formula": "Delta(Q/M)_ext / (Q/M)_0 = (2*M_Pl^2/(5*r0^2)) * [c1*cos^2(2*theta) + c2*sin^2(2*theta) + c3*cos(2*theta)*sin(2*theta) - (beta_Weyl/M_Pl^2)*cos(2*theta)] + (64/715)*(xi1/r0^6)",
+    "operator_table": {
+      "F2_sq": {
+        "dA_ext": "-(8*cos(4*theta_d) + 8)/(5*kappa**2*r_p**2)",
+        "dQM_over_QM0": "4*(cos(4*theta_d) + 1)/(5*kappa**2*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "8*r_m**2*(cos(4*theta_d) + 1)/(5*kappa**2*r_p)"
+      },
+      "FFtilde_sq": {
+        "dA_ext": "(8*cos(4*theta_d) - 8)/(5*kappa**2*r_p**2)",
+        "dQM_over_QM0": "4*(1 - cos(4*theta_d))/(5*kappa**2*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "8*r_m**2*(1 - cos(4*theta_d))/(5*kappa**2*r_p)"
+      },
+      "F2_FFtilde": {
+        "dA_ext": "-8*sin(4*theta_d)/(5*kappa**2*r_p**2)",
+        "dQM_over_QM0": "4*sin(4*theta_d)/(5*kappa**2*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "8*r_m**2*sin(4*theta_d)/(5*kappa**2*r_p)"
+      },
+      "WeylFF": {
+        "dA_ext": "4*cos(2*theta_d)/(5*r_p**2)",
+        "dQM_over_QM0": "-2*cos(2*theta_d)/(5*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "2*r_m*(3*r_m - 5*r_p)*cos(2*theta_d)/(5*r_p)"
+      },
+      "RiemFF": {
+        "dA_ext": "4*(cos(2*theta_d) - 2)/(5*r_p**2)",
+        "dQM_over_QM0": "2*(2 - cos(2*theta_d))/(5*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "2*r_m*(6*r_m*cos(theta_d)**2 + r_m - 10*r_p*cos(theta_d)**2 + 5*r_p)/(5*r_p)"
+      },
+      "RicFF": {
+        "dA_ext": "-4/(5*r_p**2)",
+        "dQM_over_QM0": "2/(5*r_p**2)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "4*r_m**2/(5*r_p)"
+      },
+      "RF2": {
+        "dA_ext": "0",
+        "dQM_over_QM0": "0",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "0"
+      },
+      "Weyl2_sq": {
+        "dA_ext": "-128/(715*r_p**6)",
+        "dQM_over_QM0": "64/(715*r_p**6)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "8*(367*r_m**4 - 1664*r_m**3*r_p + 2886*r_m**2*r_p**2 - 2288*r_m*r_p**3 + 715*r_p**4)/(715*r_p**7)"
+      },
+      "Riem2_sq": {
+        "dA_ext": "-2208/(715*r_p**6)",
+        "dQM_over_QM0": "1104/(715*r_p**6)",
+        "dS_wald_bracket_over_16pi2_kap2_dr": "8*(1147*r_m**4 - 2964*r_m**3*r_p + 3666*r_m**2*r_p**2 - 2288*r_m*r_p**3 + 715*r_p**4)/(715*r_p**7)"
+      }
+    },
+    "r4_nonextremal_entropy_polynomial": {
+      "P4_expanded": "715*rp^4 - 2288*rp^3*rm + 2886*rp^2*rm^2 - 1664*rp*rm^3 + 367*rm^4",
+      "P4_positive_form": "367*(rp-rm)^4 + 196*rp*(rp-rm)^3 + 96*rp^2*(rp-rm)^2 + 40*rp^3*(rp-rm) + 16*rp^4",
+      "P4_schwarzschild_xi0": 715,
+      "P4_extremal_xi1": 16,
+      "global_real_lower_bound": "22990573/2730275"
+    }
+  },
+  "exact_dyonic_wgc_criterion": {
+    "cp_conserving_iff": "(c1 <= 2*c2 and |beta_Weyl/M_Pl^2| <= c1) or (2*c2 < c1 and (beta_Weyl/M_Pl^2)^2 <= 4*c2*(c1 - c2))",
+    "cp_violating_sufficient": "|gamma| <= c1 and |gamma| <= c2 and c3^2 <= 4*(c1 - |gamma|)*(c2 - |gamma|)",
+    "intermediate_angle_violation_witness": {
+      "c1": 7,
+      "c2": 1,
+      "gamma": 5,
+      "electric_shift": 2,
+      "magnetic_shift": 12,
+      "dyon_45deg_shift": 1,
+      "worst_cos_2theta": "5/12",
+      "worst_shift": "-1/24"
+    }
+  },
+  "real_world_benchmarks": {
+    "spinor_QED_thresholds": {
+      "electric_z_min": "sqrt(6)",
+      "magnetic_z_min": "sqrt(5)",
+      "dyon_45deg_z_min": "sqrt(22/7)",
+      "all_angles_z_min": "sqrt(6)"
+    },
+    "scalar_QED_thresholds": {
+      "electric_z_min": "sqrt(12/7)",
+      "magnetic_z_min": "sqrt(20/7)",
+      "dyon_45deg_z_min": "4",
+      "all_angles_condition": "3*z^4 - 48*z^2 - 2 > 0",
+      "all_angles_z_min_approx": "4.00519147122954",
+      "clean_uniform_multi_species_z2_min": "321/20 (= 16.05; or integer 17)"
+    },
+    "electron": {
+      "label": "Electron (e-)",
+      "mass_MeV": "0.51099895",
+      "z_WGC": "2.04101627910603e+21",
+      "z_over_sqrt6": "8.33241406753953e+20",
+      "Q_electric_MeV_m4": "0.00003471107863416478536680139",
+      "Q_magnetic_MeV_m4": "0.00003471107863416478536680139",
+      "Q_45deg_dyon_MeV_m4": "0.00006074438760978837439190242",
+      "ratio_45deg_to_electric": "1.75",
+      "grav_correction_relative_size": "1.440317751e-42",
+      "strict_dyonic_WGC": true
+    },
+    "muon": {
+      "label": "Muon (mu-)",
+      "mass_MeV": "105.6583755",
+      "z_WGC": "9.87103171538057e+18",
+      "z_over_sqrt6": "4.02983182291869e+18",
+      "Q_electric_MeV_m4": "1.899032616538804049445993e-14",
+      "Q_magnetic_MeV_m4": "1.899032616538804049445993e-14",
+      "Q_45deg_dyon_MeV_m4": "3.323307078942907086530488e-14",
+      "ratio_45deg_to_electric": "1.75",
+      "grav_correction_relative_size": "6.157808174e-38",
+      "strict_dyonic_WGC": true
+    },
+    "tau": {
+      "label": "Tau (tau-)",
+      "mass_MeV": "1776.86",
+      "z_WGC": "5.86966432671167e+17",
+      "z_over_sqrt6": "2.39628042697676e+17",
+      "Q_electric_MeV_m4": "2.374298385674908096889086e-19",
+      "Q_magnetic_MeV_m4": "2.374298385674908096889086e-19",
+      "Q_45deg_dyon_MeV_m4": "4.1550221749310891695559e-19",
+      "ratio_45deg_to_electric": "1.75",
+      "grav_correction_relative_size": "1.741504974e-35",
+      "strict_dyonic_WGC": true
+    },
+    "W_boson": {
+      "label": "SM W+/- boson",
+      "mass_MeV": "80377.0",
+      "z_WGC": "1.29758161607934e+16",
+      "c1_F4_MeV_m4": "9.249994938218717260987446e-25",
+      "c2_F4_MeV_m4": "8.612064252824322967126243e-25",
+      "ratio_45deg_to_electric": "0.9310344827586206896551724",
+      "strict_dyonic_WGC_pure_F4": true
+    },
+    "strings_pure_R4": {
+      "type_II_superstring": {
+        "alpha4_M6": "1.202056903159594285399738",
+        "xi1_M6": "0.3005142257898985713499345",
+        "dQM_times_Mr0_pow6": "0.02689917545531959240055358",
+        "strict_positive": true
+      },
+      "heterotic_string": {
+        "alpha4_M6": "1.702056903159594285399738",
+        "xi1_M6": "0.4255142257898985713499345",
+        "dQM_times_Mr0_pow6": "0.03808798664413078121174239",
+        "strict_positive": true
+      },
+      "bosonic_string_tachyon_sub": {
+        "alpha4_M6": "3.202056903159594285399738",
+        "xi1_M6": "0.8005142257898985713499345",
+        "dQM_times_Mr0_pow6": "0.07165442021056434764530883",
+        "strict_positive": true
+      }
+    },
+    "one_loop_matter_pure_R4": {
+      "real_scalar_s0": {
+        "alpha4_over_G_pi_m4": "11/151200",
+        "xi1_over_G_pi_m4": "11/604800",
+        "dQM_r0_6_over_G_pi_m4": "1/614250",
+        "strict_positive": true
+      },
+      "complex_scalar_s0": {
+        "alpha4_over_G_pi_m4": "11/75600",
+        "xi1_over_G_pi_m4": "11/302400",
+        "dQM_r0_6_over_G_pi_m4": "1/307125",
+        "strict_positive": true
+      },
+      "weyl_fermion_s1_2": {
+        "alpha4_over_G_pi_m4": "47/604800",
+        "xi1_over_G_pi_m4": "47/2419200",
+        "dQM_r0_6_over_G_pi_m4": "47/27027000",
+        "strict_positive": true
+      },
+      "dirac_fermion_s1_2": {
+        "alpha4_over_G_pi_m4": "47/302400",
+        "xi1_over_G_pi_m4": "47/1209600",
+        "dQM_r0_6_over_G_pi_m4": "47/13513500",
+        "strict_positive": true
+      },
+      "proca_vector_s1": {
+        "alpha4_over_G_pi_m4": "1/1400",
+        "xi1_over_G_pi_m4": "1/5600",
+        "dQM_r0_6_over_G_pi_m4": "2/125125",
+        "strict_positive": true
+      },
+      "gravitino_s3_2": {
+        "alpha4_over_G_pi_m4": "5021/302400",
+        "xi1_over_G_pi_m4": "5021/1209600",
+        "dQM_r0_6_over_G_pi_m4": "5021/13513500",
+        "strict_positive": true
+      },
+      "massive_spin2_s2": {
+        "alpha4_over_G_pi_m4": "9257/21600",
+        "xi1_over_G_pi_m4": "9257/86400",
+        "dQM_r0_6_over_G_pi_m4": "9257/965250",
+        "strict_positive": true
+      }
+    }
+  },
+  "verification": {
+    "checks_passed": 64,
+    "checks_total": 64,
+    "runtime_seconds": 24.747,
+    "all_passed": true
+  }
+}

@@ -1,12 +1,36 @@
 \documentclass[11pt,a4paper]{article}
 
 % Standard arXiv-safe packages only
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[section]{placeins}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Standard float-packing parameters so tables & figures stay cleanly inside their sections
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Allow graceful line breaks in dense prose and long Lean identifiers (moving-argument safe)
+\emergencystretch=2.2em
+\ExplSyntaxOn
+\NewDocumentCommand{\lean}{m}
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_to_str:n { #1 } }
+    \regex_replace_all:nnN { _ } { \c{textunderscore}\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { / } { /\c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { \. } { .\c{allowbreak} } \l_tmpa_tl
+    \mode_if_math:TF
+      { \text{\ttfamily\small \l_tmpa_tl} }
+      { {\ttfamily\small \l_tmpa_tl} }
+  }
+\ExplSyntaxOff
 
 % Theorem environments
 \newtheorem{theorem}{Theorem}[section]
@@ -19,7 +43,6 @@
 \newcommand{\Mpl}{M_{\mathrm{Pl}}}
 \newcommand{\leff}{\ell_{\mathrm{cEFT}}}
 \newcommand{\lqeft}{\ell_{\mathrm{qEFT}}}
-\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cM}{\mathcal{M}}
@@ -28,10 +51,10 @@
 \newcommand{\NN}{\mathbb{N}}
 \newcommand{\QQ}{\mathbb{Q}}
 
-\title{\textbf{Machine-Verified Non-Perturbative Quantum Gravity Bounds from the S-Matrix Bootstrap: Unconditional $D=4$ and $D \ge 7$ Theorems, Rigid-Rotor Resolution, and Falsifiable 4D Causality Predictions}}
+\title{\textbf{Machine-Verified Non-Perturbative Quantum Gravity Bounds from the S-Matrix Bootstrap: Unconditional Spinning 4D Theorems, the Black-Hole Weak Gravity Conjecture, Spinning Kerr Ringdowns, and DESI Cosmology}}
 
 \author{
-  Gravitational S-Matrix Bootstrap Formalization Collaboration\thanks{Standalone Lean~4.36 formalization, analytic verification scripts, and exact rational certificates reside in \texttt{research/grav-smatrix-bootstrap/}. Author roster to be finalized prior to arXiv submission.}
+  Valentino Dore\thanks{Standalone Lean~4.36 formalization, analytic verification scripts, and exact rational certificates reside in \texttt{research/grav-smatrix-bootstrap/}. Portions of the formal proof engineering, symbolic cross-checks, and literature verification were carried out with multi-model AI research tooling; every theorem claimed as machine-verified is independently checked by the Lean~4.36 kernel with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}.}
 }
 
 \date{December 2026}
@@ -41,12 +64,13 @@
 \maketitle
 
 \begin{abstract}
-We present the first machine-verified Lean~4 formalization of non-perturbative Quantum Gravity S-matrix bootstrap dispersion bounds, spanning $21{,}271$ lines of Lean~4.36 and Mathlib across $16$ modules ($1{,}043$ declarations, $711$ theorems and lemmas, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}, audited via \texttt{\#print axioms} to depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]}).
-Our results organize into three tightly coupled pillars, accompanied by an explicit priority and scope audit separating prior physics literature from our new formal and exact-arithmetic contributions:
+We present the first machine-verified Lean~4 formalization of non-perturbative Quantum Gravity S-matrix bootstrap dispersion bounds, spanning $29{,}329$ lines of Lean~4.36 and Mathlib across $20$ modules ($1{,}443$ declarations, $953$ theorems and lemmas, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}; \texttt{lake build} $7{,}204$ jobs green, audited via \texttt{\#print axioms} to depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]}).
+Our results unite four tightly coupled pillars, accompanied by an explicit priority and scope audit separating prior physics literature from our new formal and exact-arithmetic contributions:
 \begin{enumerate}
-  \item \textbf{Unconditional infinite-tower quantum gravity bounds in $D \ge 7$ and IR-regulated $D = 4$:} Starting directly from pointwise fixed-$t$ dispersive sum rules for genuinely infinite nonnegative partial-wave towers, we formalize two 100\% elementary kernel-positivity mechanisms with zero external harmonic analysis or \texttt{hpos} assumptions: (i)~a two-step integration-by-parts proof of the $D=7$ intrinsic-sphere Gegenbauer addition identity and positive dimension-restriction branching yielding $0 \le g_0 M^6/(8\pi G) \le 14/3 \approx 4.6667$ for every $D \ge 7$ (including $D=10$ string theory, within $1.94\times$ of Virasoro--Shapiro $2\zeta(3) \approx 2.4041$, with Virasoro--Shapiro formally verified as a non-vacuity witness); and (ii)~an elementary 3D Euclidean ball self-convolution identity (\lean{ball4D_identity}) for Legendre polynomials solving the open $O(p^1)$ logarithmic wavepacket problem in $D=4$ inside Lean~4 (\lean{Unconditional4D.lean}, $4{,}655$ LOC), yielding $0 \le g_0 M^6/(8\pi G) \le \frac{820}{51}\log(M/m_{\mathrm{IR}}) + \frac{82}{51}$ ($\frac{820}{51} \approx 16.0784$, $31\%$ sharper than our earlier conditional $70/3$ bound) for all infinite 4D towers under any IR-regulated graviton pole $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$, proven unavoidable by an elementary 4D hard-cutoff no-go theorem.
-  \item \textbf{String-uniqueness siege, multi-graviton SUSY ceilings, and resolution of the rigid-rotor corner:} We formalize why four- and five-point tree scattering alone cannot isolate string theory (convex-mixture invariance and explicit non-string meromorphic triples surviving the $2\times 2$ mixed spinning $(g, X_1)$ bootstrap through $n=80$), while proving unconditional IR-finite multi-graviton ceilings under the maximal-SUSY six-point parabola $g_3 \ge \frac{1}{2} g_0^2$ ($D=10$: $g_0 \le 2.44296$; $D=4$: $g_0 \le 2.54477$). We further resolve the degree-$16$ ($51$-null) non-integer rigid-rotor corner ($b_* \approx 8.4/M$) by proving two all-level no-go theorems against any pure rigid rotor, decoding the corner into a three-component composite (threshold scalar + Bessel-trough core + exponential Yukawa tail matching the Hankel transform to $0.40\%$), and demonstrating that imposing full finite-$(s,t)$ crossing plus graviton superconvergence bends the trajectory into a linear Regge tail for $J \ge 10$ while lowering $D=10$ $g_3/g_0$ from $1.22079$ to $1.21929$.
-  \item \textbf{Real-world 4D non-supersymmetric gravity, QED, and falsifiable black-hole causality predictions:} Dropping supersymmetry and extra dimensions, we formalize 4D spinning partial-wave unitarity, the all-spin crossing-null cubic-quartic bound $r = (2\pi G)M^2(\alpha_3^2+\tilde\alpha_3^2)/g_4 \le 13/15$ in Lean~4 (sharpened via exact rational Bernstein replay to $r \le 723649/1000000$, improving \cite{Chiang2022} Eq.~(3.13) by $0.000341$), exact 1-loop QED and Standard Model benchmarks, and five contrapositive experimental falsification theorems covering Schwarzschild static tidal Love numbers ($68.56\%$ of $(k_2^+,k_2^-)$ forbidden), $\ell=2$ ringdown isospectrality splits ($81.84\%$ of real shifts and $77.62\%$ of damping shifts forbidden), $R^3$-mandated UV mass cutoffs, vacuum magnetic birefringence ($75.0\%$ forbidden), and horizon/Hawking-temperature/shadow shifts, paired with an honest sensitivity budget across GWTC-3, GW250114, LIGO O5, ET+CE, LISA, ATLAS/CMS, PVLAS, VMB@CERN, HiBEF, LUXE, IXPE, and EHT.
+  \item \textbf{Unconditional infinite-tower quantum gravity bounds in $D \ge 7$, IR-regulated scalar $D=4$, and non-supersymmetric spinning $D=4$:} Starting directly from pointwise fixed-$t$ dispersive sum rules with zero external harmonic analysis or \texttt{hpos} assumptions, we prove (i)~$0 \le g_0 M^6/(8\pi G) \le 14/3 \approx 4.6667$ for every $D \ge 7$ via an elementary two-step integration-by-parts proof of $D=7$ intrinsic-sphere Gegenbauer addition and positive dimension branching; (ii)~$0 \le g_0 M^6/(8\pi G) \le \frac{820}{51}\log(M/m_{\mathrm{IR}}) + \frac{82}{51}$ in IR-regulated $D=4$ via an elementary 3D Euclidean ball self-convolution identity (\lean{ball4D_identity}); and (iii)~via an eight-step contiguous Jacobi carrier identity (\lean{spin4_carrier_legendre_expansion}) reducing spin-$4$ scattering directly to the 3D ball atom, the \emph{first} 100\% elementary, all-spin, all-mass, zero-\texttt{hpos} 4D non-supersymmetric spinning gravity bounds on both $R^4$ and $R^3$ simultaneously: $0 \le (\alpha_4+\alpha_4')M^6 \le \frac{9438}{85}\log(M/m_{\mathrm{IR}}) + \frac{1001}{850}$ and $0 \le \frac{1}{4}(\alpha_3^2+\tilde\alpha_3^2)M^8 \le \frac{6006}{61}\log(M/m_{\mathrm{IR}}) + \frac{637}{610}$ (\lean{Unconditional4DSpinning.lean}).
+  \item \textbf{String-uniqueness siege, multi-graviton SUSY ceilings, and rigid-rotor resolution:} We prove why four- and five-point tree scattering cannot isolate string theory (convex-mixture invariance and continuous non-string meromorphic triples surviving the $2\times 2$ mixed spinning $(g,X_1)$ bootstrap through $n=80$), establish IR-finite multi-graviton ceilings under the six-point SUSY parabola ($D=10$: $g_0 \le 2.44296$; $D=4$: $g_0 \le 2.54477$), and resolve the degree-$16$ ($51$-null) rigid-rotor corner ($b_* \approx 8.4/M$) by proving two pure-rotor no-go theorems and showing that finite-$(s,t)$ crossing plus graviton superconvergence bends the high-spin trajectory into a linear Regge tail ($J \ge 10$) while lowering $D=10$ $g_3/g_0$ from $1.22079$ to $1.21929$.
+  \item \textbf{First Lean~4 formal proof of the Black-Hole Weak Gravity Conjecture (\lean{WGC.lean}) and real-world 4D QED--GR:} We formalize the Goon--Penco / Cheung--Liu--Remmen entropy--extremality equivalence, unconditional pure-$F^4$ and pure-$R^4$ dyonic WGC positivity, all-charge non-extremal Wald entropy positivity $\Delta S_{\mathrm{Wald}}|_{R^4} \ge 0$, the exact necessary-and-sufficient $F^4 + W F^2$ dyonic criterion alongside an honest $R F^2$ violation witness, and real-world 1-loop Spinor QED ($z > \sqrt{6}$), Scalar QED ($z > 4.0052$), $W^\pm$, and arbitrary Dirac+scalar mixtures ($z_i^2 \ge 321/20$), together with an exact rational Bernstein replay ceiling $r \le 723649/1000000$ improving~\cite{Chiang2022} Eq.~(3.13) by $0.000341$.
+  \item \textbf{Falsifiable spinning Kerr, Schwarzschild, vacuum-birefringence, and DESI cosmology predictions confronted with real data:} We formalize all eight Cano et al.~\cite{Cano2024_Kerr} spinning-Kerr causal cones and prove via continuous-spin Bernstein certificates that \emph{both} $+$/$-$ $(2,2,0)$ frequency branches shift strictly downward throughout $\chi \in [0.5, 0.8]$ (\lean{SpinningKerr.lean}); overlaying SHA-256-pinned GW250114 full-signal HDF5 samples ($17{,}742$ post-cut rows at median $\chi = 0.6784$) leaves $418$ rows in either single-parity causal cone, tightening conditional $90\%$ $|\delta f_{220}|$ by $45.2\%$ ($0.03343 \to 0.01833$). In cosmology (\lean{CosmologyPositivity.lean}), we formalize quintessence and causal $P(\phi,X)$ phantom no-gos, shift-symmetric quartic Horndeski + GW170817 wedges ($c_B \le 0$, forbidding $81.25\%\text{--}90.0\%$ of $(c_B,c_M)$), and a constructive conformal $G_4(\phi)R$ phantom-crossing witness ($w = -135/131$ with pressureless dust); overlaying official DESI~DR2~\cite{DESI2025_DR2} and DESI~DR1~MG~\cite{DESI2024_MG} contours shows $100.0\%$ of official $68\%$ and $95\%$ contours violate quintessence/causal $P(\phi,X)$ and shift-symmetric quartic Horndeski positivity, cleanly isolating cubic Galileon $G_3(X)$ and conformal $G_4(\phi)R$ gravity.
 \end{enumerate}
 \end{abstract}
 
@@ -56,73 +80,75 @@ Our results organize into three tightly coupled pillars, accompanied by an expli
 \section{Introduction, Priority Audit, and Scope Caveats}
 \label{sec:intro}
 
-Dispersion relations derived from analyticity, Lorentz invariance, crossing symmetry, unitarity, and Regge boundedness have transformed the study of gravitational effective field theories (EFTs). Beginning with the sharp S-matrix bootstrap bounds of Caron-Huot, Maz\'a\v{c}, Rastelli, and Simmons-Duffin~\cite{CaronHuot2021} and the gravitational EFT islands of Bern, Kosmopoulos, and Zhiboedov~\cite{Bern2021}, subsequent advances established causality constraints on four-dimensional (4D) corrections to Einstein gravity~\cite{CaronHuot2022}, non-projective gravitational EFT bounds~\cite{Chiang2022}, gravitational Regge and maximal-spin bounds~\cite{HaringZhiboedov2022,HaringZhiboedov2024}, Einstein--Maxwell and Weak Gravity Conjecture bounds~\cite{CheungRemmen2014,Henriksson2022,DongJeongPomarol2025}, infrared black-hole causality~\cite{deRham2020,deRhamTolleyZhang2022,deRham2026}, higher-curvature black-hole quasinormal modes (QNMs) and tidal Love numbers~\cite{Cardoso2018,Cano2021,DeLuca2022,Cano2025}, and amplitude-uniqueness and hidden-zero programs for string scattering~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024,CheungHillmanRemmen2024a,CheungHillmanRemmen2024b}.
+Dispersion relations derived from analyticity, Lorentz invariance, crossing symmetry, unitarity, and Regge boundedness have transformed the study of gravitational effective field theories (EFTs). Beginning with the sharp S-matrix bootstrap bounds of Caron-Huot, Maz\'a\v{c}, Rastelli, and Simmons-Duffin~\cite{CaronHuot2021} and the gravitational EFT islands of Bern, Kosmopoulos, and Zhiboedov~\cite{Bern2021}, subsequent advances established causality constraints on four-dimensional (4D) corrections to Einstein gravity~\cite{CaronHuot2022}, non-projective gravitational EFT bounds~\cite{Chiang2022}, gravitational Regge and maximal-spin bounds~\cite{HaringZhiboedov2022,HaringZhiboedov2024}, Einstein--Maxwell and Weak Gravity Conjecture (WGC) bounds~\cite{CheungRemmen2014,CheungLiuRemmen2018,HamadaNoumiShiu2018,CheungLiuRemmen2019,GoonPenco2019,ArkaniHamedHuangLiuRemmen2022,Henriksson2022,DongJeongPomarol2025}, infrared black-hole causality~\cite{deRham2020,deRhamTolleyZhang2022,deRham2026}, higher-curvature Schwarzschild and spinning-Kerr quasinormal modes (QNMs) and tidal Love numbers~\cite{Cardoso2018,Cano2021,DeLuca2022,Cano2024_Kerr,Cano2025}, cosmological scalar and Horndeski positivity bounds~\cite{deRhamMelvilleTolleyZhou2017,MelvilleNoller2019,deRhamMelvilleNoller2021,Ye2024}, and amplitude-uniqueness and hidden-zero programs for string scattering~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024,CheungHillmanRemmen2024a,CheungHillmanRemmen2024b}.
 
-Despite this rapid progress, two foundational gaps have persisted. First, gravitational S-matrix bootstrap bounds rely on subtle chains of partial-wave positivity, crossing-null cancellations, impact-parameter asymptotics, sign conventions across gravity and black-hole perturbation theory, and numerical semidefinite programming (SDP) duals. Small discretization artifacts---such as off-grid dips in impact-parameter $b$ or sign mismatches between EFT actions---can silently invalidate a claimed bound or invert an observational exclusion quadrant. While exact-arithmetic Python certification for $D=10$ dispersive functionals has been explored outside proof assistants~\cite{Ruckman2025}, and constructive free bosonic QFT has recently been formalized in Lean~4~\cite{Douglas2026}, no machine-verified formalization of non-perturbative Quantum Gravity S-matrix bootstrap bounds existed in a theorem prover. Second, understanding the boundary of allowed gravitational EFTs---why four-point amplitudes do not isolate string theory, what spectrum saturates high-degree crossing-null corners, and how 4D non-supersymmetric causality maps onto real gravitational-wave and optical-polarimetry observables---requires combining symbolic exactness, high-precision numerical optimization, and transparent cross-verification.
+Despite this rapid progress, two foundational gaps have persisted. First, gravitational S-matrix bootstrap bounds rely on delicate chains of partial-wave positivity, crossing-null cancellations, impact-parameter asymptotics, sign conventions across gravity and black-hole perturbation theory, and numerical semidefinite programming (SDP) duals. Small discretization artifacts---such as off-grid dips in impact-parameter $b$ or sign mismatches between EFT actions---can silently invalidate a claimed bound or invert an observational exclusion quadrant. While exact-arithmetic Python certification for $D=10$ dispersive functionals has been explored outside proof assistants~\cite{Ruckman2025}, and constructive free bosonic QFT has recently been formalized in Lean~4~\cite{Douglas2026}, no machine-verified formalization of non-perturbative Quantum Gravity S-matrix bootstrap bounds existed in a theorem prover.
+
+This verification imperative is underscored by the broader proliferation of long, intricate, and increasingly AI-assisted quantum gravity derivations. For instance, Chandrasekaran's recent background-independent null-cone algebraic quantization of 4D vacuum general relativity~\cite{Chandrasekaran2026} pursues a distinct canonical-quantization program (orthogonal to S-matrix dispersion bounds and without interactive theorem-prover formalization) whose technical complexity makes human line-by-line refereeing extraordinarily demanding. By contrast, compiling every algebraic identity, partial-wave branching step, integral estimate, and observational implication inside Lean~4's trusted kernel delivers \emph{zero-trust auditability}: any referee or downstream researcher can verify all $29{,}329$ lines mechanically in minutes with \texttt{lake build} and \texttt{\#print axioms}.
 
 \subsection{Explicit Priority and Novelty Audit}
 \label{sec:priority}
 
-Scientific integrity requires drawing an explicit boundary between prior theoretical physics discoveries and the contributions established in this work. Table~\ref{tab:priority} summarizes this division across all major components of our program.
+Scientific integrity requires drawing an explicit boundary between prior theoretical physics discoveries and the contributions established in this work. Table~\ref{tab:priority} summarizes this division across all components of our program.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Priority and scope audit distinguishing credited prior literature from our machine-verified and exact-arithmetic contributions.}
 \label{tab:priority}
-\footnotesize
-\begin{tabular}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.35\textwidth}@{}}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
 \toprule
 \textbf{Component} & \textbf{Prior Literature (Credited)} & \textbf{This Work (Verified Contribution)} \\
 \midrule
 Lean~4 formalization of non-perturbative QG S-matrix bounds &
-Free bosonic QFT in Lean~4~\cite{Douglas2026}; separate non-Lean exact-arithmetic $D=10$ code~\cite{Ruckman2025}. No prior Lean~4 gravitational bootstrap library. &
-\textbf{World first:} $21{,}271$ LOC across $16$ Lean~4 modules ($1{,}043$ declarations, $711$ theorems/lemmas, $0$ \texttt{sorry}, $0$ custom axioms), covering unconditional infinite-tower bounds in both $D \ge 7$ (\lean{UnconditionalGravity.lean}) and IR-regulated $D=4$ (\lean{Unconditional4D.lean}, $4{,}655$ LOC) plus real-world 4D spinning gravity, QED, and black-hole theorems (\lean{RealWorld4D.lean}). \\
+Free bosonic QFT in Lean~4~\cite{Douglas2026}; separate non-Lean exact-arithmetic $D=10$ code~\cite{Ruckman2025}; distinct null-cone canonical QG~\cite{Chandrasekaran2026}. &
+\textbf{World first:} $29{,}329$ LOC across $20$ Lean~4 modules ($1{,}443$ declarations, $953$ theorems/lemmas, $0$ \texttt{sorry}, $0$ custom axioms), covering unconditional $D \ge 7$, IR-regulated scalar and non-SUSY spinning $D=4$, WGC, spinning Kerr, and cosmology positivity. \\
 \addlinespace
-Higher-$D$ gravitational dispersive bounds \& string uniqueness &
-Smeared $D \ge 5$ bounds~\cite{CaronHuot2021,Bern2021}, Regge/maximal-spin bounds~\cite{HaringZhiboedov2022,HaringZhiboedov2024}, hidden zeros \& string uniqueness~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024,CheungHillmanRemmen2024a,CheungHillmanRemmen2024b}, maximal-SUSY $D^6R^4$ relation~\cite{GreenVanhove2006,WangYin2015}. &
-Elementary $2\times$ IBP proof of $D=7$ intrinsic-sphere Gegenbauer addition + $D\ge 7$ branching yielding $g_0 \le 14/3$ in Lean~4; exact $2\times 2$ mixed $(g,X_1)$ non-string meromorphic triples; complete resolution of the $d=16$ rigid-rotor corner under finite-$t$ crossing + gravity. \\
+Higher-$D$ \& 4D spinning unconditional dispersive bounds &
+Smeared $D \ge 5$ bounds~\cite{CaronHuot2021,Bern2021}, 4D spinning dispersion rules~\cite{CaronHuot2022}, Regge/maximal-spin bounds~\cite{HaringZhiboedov2022,HaringZhiboedov2024}, hidden zeros \& string uniqueness~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024,CheungHillmanRemmen2024a,CheungHillmanRemmen2024b}, maximal-SUSY $D^6R^4$~\cite{GreenVanhove2006,WangYin2015}. &
+Elementary $D=7$ IBP addition + $D\ge 7$ branching ($g_0 \le 14/3$); 4D hard-cutoff no-go + elementary 3D ball self-convolution (\lean{ball4D_identity}, $g_0 \le \frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}}+\frac{82}{51}$); \textbf{original 8-step Jacobi carrier identity} (\lean{spin4_carrier_legendre_expansion}) giving the first elementary all-spin/all-mass 4D non-SUSY $R^4$ \& $R^3$ bounds; $2\times 2$ $(g,X_1)$ non-string triples; rigid-rotor resolution. \\
 \addlinespace
-4D non-SUSY $R^3$ vs.\ $R^4$ bootstrap wall &
-4D spinning dispersion rules and bounds~\cite{Bern2021,CaronHuot2022}; numerical bound $r \le 0.72399$ in~\cite{Chiang2022} Eq.~(3.13). &
-All-spin, all-mass Lean~4 theorem $r \le 13/15$ (\lean{gravity_cubic_sharp_13_15}) + exact rational Bernstein replay ceiling $r \le 723649/1000000$ ($3{,}836$ coefficients, tighter than $0.72399$ by $0.000341$, bracketed by a positive moment witness at $0.72146829$). \\
+4D $R^3$ vs.\ $R^4$ wall \& Einstein--Maxwell / Black-Hole WGC &
+Numerical $r \le 0.72399$~\cite{Chiang2022}; EH/KN/DH~\cite{HeisenbergEuler1936,KarplusNeuman1951,DrummondHathrell1980,Bastianelli2012}; photon-graviton \& WGC bounds~\cite{CheungRemmen2014,CheungLiuRemmen2018,HamadaNoumiShiu2018,CheungLiuRemmen2019,GoonPenco2019,ArkaniHamedHuangLiuRemmen2022,Henriksson2022,DongJeongPomarol2025}. &
+All-spin Lean~4 $r \le 13/15$ + exact Bernstein replay $r \le 723649/1000000$; \textbf{world-first Lean~4 Black-Hole WGC proof} (\lean{WGC.lean}: Goon--Penco equivalence, dyonic $F^4+R^4$ WGC, all-charge Wald entropy $\Delta S|_{R^4} \ge 0$, exact $F^4+WF^2$ criterion, real QED/SM verification); $36$-eq EM witness ($1.41\times 10^{-109}$). \\
 \addlinespace
-4D Einstein--Maxwell (QED + GR) bounds &
-Euler--Heisenberg~\cite{HeisenbergEuler1936}, Karplus--Neuman~\cite{KarplusNeuman1951}, Drummond--Hathrell~\cite{DrummondHathrell1980,Bastianelli2012}, WGC \& photon-graviton bounds~\cite{CheungRemmen2014,Henriksson2022,DongJeongPomarol2025}. &
-Exact $36$-constraint mixed-sector compatibility witness ($1.41\times 10^{-109}$ residual), Lean~4 formalization of screened DH, 4th-order mixed arc, exact 1-loop QED--GR matching, and reconciliation of all three EH conventions and the $\beta_{\mathrm{HMRV}} = \frac{1}{2} c$ loop factor. \\
+Black-hole QNMs, Love numbers, Kerr ringdowns \& real GW/EHT data &
+Schwarzschild \& Kerr EFT QNMs/Love~\cite{Cardoso2018,deRham2020,Cano2021,DeLuca2022,Cano2024_Kerr,Cano2025}; IR causality~\cite{deRhamTolleyZhang2022}; GWTC-3/4, GW250114, EHT~\cite{LVK2021_GWTC3,Silva2022,EHT2023_SgrA_VI,Maenaut2024,LVK2025_GW250114,AndresCarcasona2025,LVK2026_GWTC4}. &
+First-principles SymPy sign reconciliation ($\epsilon_1^{\mathrm{CKMS}}=-\xi_1/R_g^6 \le 0$, $\xi_3^2 \le 4\xi_1\xi_2$); 5 Schwarzschild falsification theorems; all 8 Cano et al.\ spinning-Kerr cones + continuous-spin Bernstein proof that both $+$/$-$ 220 modes shift downward on $\chi \in [0.5,0.8]$ (\lean{SpinningKerr.lean}) overlaid on SHA-256-pinned GW250114 HDF5. \\
 \addlinespace
-Black-hole $R^3/R^4$ QNMs, Love numbers \& causal observability &
-EFT black-hole metrics, QNMs, and Love numbers~\cite{Cardoso2018,deRham2020,Cano2021,DeLuca2022,Cano2025}; IR causality~\cite{deRhamTolleyZhang2022}; GWTC-3/GW250114 bounds~\cite{Silva2022,LVK2025_GW250114}. &
-First-principles reduced-action and SymPy Euler--Lagrange sign reconciliation across~\cite{Cardoso2018,deRham2020,Cano2021,Cano2025} (fixing $\epsilon_1^{\mathrm{CKMS}} = -\xi_1/R_g^6 \le 0$ and Lorentzian $\xi_3^2 \le 4\xi_1\xi_2$), formalized as five contrapositive Lean~4 falsification theorems with an honest experimental reach budget. \\
+Cosmological positivity \& DESI DR1/DR2 dark energy &
+Scalar \& Horndeski positivity~\cite{deRhamMelvilleTolleyZhou2017,MelvilleNoller2019,deRhamMelvilleNoller2021}, non-minimal $G_4(\phi)R$~\cite{Ye2024}, DESI~DR2~\cite{DESI2025_DR2} \& DESI~DR1~MG~\cite{DESI2024_MG}. &
+First Lean~4 formalization of scalar/quintessence/$P(\phi,X)$ phantom no-gos, shift-symmetric quartic Horndeski + GW170817 wedges ($c_B \le 0$), and constructive conformal $G_4(\phi)R$ escape ($w=-263/262$) (\lean{CosmologyPositivity.lean}), overlaid on official DESI~DR2 \& MG vector contours. \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-In addition to the $D \ge 7$ unconditional ceiling, our Phase~7 formalization in \lean{Unconditional4D.lean} resolves the $D=4$ all-spin IR-smeared logarithmic wavepacket problem inside Lean~4 via an elementary 3D Euclidean ball self-convolution identity (\lean{ball4D_identity}), proving $0 \le g_0 M^6/(8\pi G) \le \frac{820}{51}\log(M/m_{\mathrm{IR}}) + \frac{82}{51}$ for every infinite 4D tower under any IR-regulated pole $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$ (Section~\ref{sec:unconditional-4d}).
 
 \subsection{Explicit Scope Disclaimers and Non-Claims}
 \label{sec:caveats}
 
 To avoid any overclaiming, we state every technical boundary of our theorems up front:
 \begin{enumerate}
-  \item \textbf{Tree-level / heavy-arc vs.\ 4D graviton-loop IR logarithms:} In $D=4$, massless graviton loops generate logarithmic running of $g_4$ and prevent purely forward graviton-pole-free bounds without infrared smearing~\cite{CaronHuot2022}. While \lean{Unconditional4D.lean} now unconditionally formalizes IR-regulated infinite-tower $D=4$ bounds for Legendre partial waves $P_J$ (maximal-SUSY / scalar-stripped gravity), our elementary positivity lemmas do not extend directly to the non-supersymmetric spin-$4$ channel $d^J_{4,4}$ (which exhibits explicit negative values at $J=5$). Consequently, our forward non-SUSY 4D bounds in \lean{RealWorld4D.lean} remain exact tree-level / heavy-arc statements (matching the heavy dispersive arcs of~\cite{CaronHuot2022}).
-  \item \textbf{Conditional pure-$R^4$ Schwarzschild response regions vs.\ instrument contours:} The black-hole Love-number and $\ell=2$ QNM ringdown exclusion wedges proved in Section~\ref{sec:pheno} are \emph{conditional theory regions} for non-rotating (Schwarzschild) vacuum black holes in the pure-$R^4$ slice ($\alpha_3 = \tilde\alpha_3 = 0$), taking the perturbative response maps of~\cite{Cardoso2018,Cano2021,Cano2025} as published physical inputs once their action signs are verified from first principles. They are not raw gravitational-wave instrument posteriors, nor do they yet cover high-spin Kerr black holes.
-  \item \textbf{Honest unobservability of Standard Model 1-loop gravity and QED gravitational birefringence:} The Standard Model 1-loop pure-gravity EFT lengths are $\leff(e^-) = 8.80 \times 10^{-15}\text{ m}$ and $\leff(\nu, 0.05\text{ eV}) = 2.81 \times 10^{-11}\text{ m}$---fourteen orders of magnitude below third-generation gravitational-wave sensitivity ($\sim 1\text{--}3\text{ km}$). Likewise, 1-loop QED gravitational Drummond--Hathrell birefringence is $\Delta n_{\mathrm{DH}} \sim 2.8 \times 10^{-38}$ at a neutron star and $9.3 \times 10^{-57}$ at M87*. Neither effect is astrophysically observable; consequently, any kilometer-scale ringdown/Love deviation or astrophysical gravitational polarization split would unambiguously signal beyond-the-Standard-Model (BSM) physics subject to our causality tests.
-  \item \textbf{Finite-witness vs.\ continuum bounds:} Where a result is proved for all spins and all masses by an analytic kernel or exact Bernstein decomposition (e.g., \lean{unconditional_tower_g0_bound_14_3}, \lean{gravity_cubic_sharp_13_15}, and the exact rational $r \le 723649/1000000$ certificate), we label it \emph{all-spin/all-mass}. Where a result is an explicit primal construction or finite-mesh verification (e.g., the 36-constraint joint Einstein--Maxwell witness or the $n \le 80$ meromorphic triples), we label its exact finite domain explicitly.
-  \item \textbf{Virasoro--Shapiro improved-$B_0$ identity:} While Type~II Virasoro--Shapiro's exact infinite graviton-pole sum rule $\sum_{n=0}^\infty (2(n+1)+t)[(t+1)_n/(n+1)!]^2 = -1/t$ is formally proved inside Lean~4 (\lean{vs_infinite_graviton_pole_sum}), formally proving its improved-$B_0$ identity in Lean~4 requires a Rogers--Dougall ${}_5F_4$ derivative identity; we have verified this identity numerically to $10^{-38}$ but have not yet formalized it in Lean~4.
+  \item \textbf{IR-regulated tree/heavy-arc bounds vs.\ 4D graviton-loop IR logarithms:} While \lean{Unconditional4D.lean} and \lean{Unconditional4DSpinning.lean} now unconditionally prove all-spin, all-mass 4D gravity bounds for both scalar/maximal-SUSY ($P_J$) and non-supersymmetric spinning ($d^J_{4,4}$) amplitudes under the unavoidable IR-regulated graviton-pole hypothesis $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$, massless 4D graviton loops (logarithmic running of $g_4$) are not yet formalized inside Lean~4. Likewise, the forward 4D crossing-null theorems in \lean{RealWorld4D.lean} are exact statements for tree-level or heavy-arc completions~\cite{CaronHuot2022}.
+  \item \textbf{Conditional pure-$R^4$ black-hole response regions vs.\ instrument contours:} Both our Schwarzschild Love/QNM exclusion wedges (Section~\ref{sec:pheno}) and our spinning-Kerr causal cones (Section~\ref{sec:kerr}) take the linearized perturbative response maps of~\cite{Cardoso2018,Cano2021,Cano2024_Kerr,Cano2025} as physical inputs after first-principles sign reconciliation, assuming pure parity-even $R^4$ ($\alpha_3 = \tilde\alpha_3 = \xi_3 = 0$). In particular, the Cano et al.\ slow-rotation expansions converge reliably up to $\chi \approx 0.7\text{--}0.8$ (so $\chi = 0.99$ is formal extrapolation), and the released GW250114 pSEOBNR single-mode likelihood does not independently identify two-parity ($+$/$-$) odds.
+  \item \textbf{Honest unobservability of Standard Model 1-loop gravity and QED gravitational birefringence:} Standard Model 1-loop pure-gravity EFT lengths are $\leff(e^-) = 8.80 \times 10^{-15}\text{ m}$ and $\leff(\nu, 0.05\text{ eV}) = 2.81 \times 10^{-11}\text{ m}$ ($14$ orders of magnitude below ET/CE sensitivity $\sim 1\text{--}3\text{ km}$), and QED gravitational Drummond--Hathrell birefringence is $\Delta n_{\mathrm{DH}} \sim 2.8 \times 10^{-38}$ at a neutron star and $9.3 \times 10^{-57}$ at M87*. Any kilometer-scale GW ringdown/Love deviation or astrophysical gravitational polarization split would unambiguously signal BSM physics subject to our causality tests.
+  \item \textbf{Cosmology EFT scope (exact surviving mechanisms):} Our Lean-verified DESI exclusions rule out canonical quintessence, causal $P(\phi,X)$ $k$-essence, and shift-symmetric quartic Horndeski ($\cL_2(X)+\cL_4(X)$ with $\alpha_T = 0$). As explicitly proved in \lean{CosmologyPositivity.lean}, cubic Galileon braiding $G_3(X)$ and conformal non-minimal coupling $G_4(\phi)R$~\cite{Ye2024} both survive and accommodate phantom crossing ($w < -1$) and $c_B > 0$.
+  \item \textbf{Finite-witness vs.\ continuum bounds and VS improved-$B_0$:} All-spin, all-mass analytic or Bernstein-certified theorems are labeled explicitly; finite primal constructions (such as the $36$-eq EM witness or $n \le 80$ meromorphic triples) state their finite domains. Formally proving Virasoro--Shapiro's improved-$B_0$ identity in Lean~4 requires a Rogers--Dougall ${}_5F_4$ derivative identity (verified numerically to $10^{-38}$, not yet formalized).
 \end{enumerate}
 
 %% ============================================================================
 \section{Lean 4 Formalization Architecture and Kernel-Verified Theorem Ledger}
 \label{sec:lean-arch}
 
-Our formal library \lean{GravBootstrap} is built on \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib} \texttt{v4.36.0}. Every module compiles cleanly under \texttt{lake build} ($7{,}196$ build jobs, exit code~$0$) with zero \texttt{sorry}, zero custom \texttt{axiom} declarations, and zero \texttt{native\_decide} shortcuts. Every flagship theorem has been audited with \texttt{\#print axioms} and verified to depend exclusively on the three standard Lean~4 / Mathlib foundations: \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-ledger} gives the exact line-of-code, declaration, and theorem ledger across all $16$ modules.
+Our formal library \lean{GravBootstrap} is built on \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib} \texttt{v4.36.0}. Every module compiles cleanly under \texttt{lake build} ($7{,}204$ build jobs, exit code~$0$) with zero \texttt{sorry}, zero custom \texttt{axiom} declarations, and zero \texttt{native\_decide} shortcuts. Every flagship theorem across all $20$ modules has been audited with \texttt{\#print axioms} and verified to depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-ledger} gives the exact line-of-code, declaration, and theorem ledger verified directly from disk.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Complete module architecture and kernel-verified theorem ledger of \lean{GravBootstrap} (Lean~4.36 + Mathlib, \texttt{lake build} $7{,}196$ jobs, exit~$0$, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).}
+\caption{Complete 20-module architecture and kernel-verified theorem ledger of \lean{GravBootstrap} (Lean~4.36 + Mathlib, \texttt{lake build} $7{,}204$ jobs, exit~$0$, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).}
 \label{tab:lean-ledger}
 \scriptsize
-\begin{tabular}{@{}lrrrp{0.49\textwidth}@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
 \toprule
 \textbf{Module} & \textbf{LOC} & \textbf{Decls} & \textbf{Thms} & \textbf{Flagship Kernel-Verified Theorems} \\
 \midrule
@@ -130,20 +156,24 @@ Our formal library \lean{GravBootstrap} is built on \texttt{leanprover/lean4:v4.
 \lean{SumRules.lean} & $343$ & $44$ & $13$ & Dispersive sum rules, spectral Cauchy--Schwarz, rational dual soundness \\
 \lean{Gegenbauer.lean} & $604$ & $45$ & $41$ & All-$D$, all-$J$ Gegenbauer Taylor expansion (\lean{gegenbauerP_taylor}), \lean{vCoeff_nonneg} \\
 \lean{Bounds.lean} & $1{,}528$ & $74$ & $52$ & Hankel bounds ($g_2^2 \le g_0 g_4$), degree-4 crossing-null lower bounds ($g_3 \ge -\frac{20}{14259} g_0$) \\
-\lean{BoundsR2.lean} & $897$ & $49$ & $28$ & Degree-8 crossing-null lower bounds ($D=10$: $g_3 \ge -0.000018 g_0$; $D=4$: $-0.000022 g_0$) \\
-\lean{NoGo.lean} & $492$ & $30$ & $26$ & Exact superstring critical dimension $D \le 10$ (\lean{open_superstring_nogo_D_ge_11}), 10D Coon ghost no-go ($q \in [9/10,1)$) \\
-\lean{GravityCert.lean} & $883$ & $50$ & $28$ & 91-term bivariate Bernstein $\partial_r^4 F_5 > 0$, 4D regular-smear counterexample ($-\frac{2047}{3063060}$), 4D screened $\frac{70}{3}\log(1/\mu)$, VS telescoping identity \\
-\lean{TightBounds.lean} & $1{,}604$ & $115$ & $67$ & Degree-4 $g_3/g_0 \le 1.2299$, slanted 2D wall, shifted Hankel, low-spin dominance ($\frac{3D-2}{4(D-1)}$), odd-ball $D=10 < 3.70$ integrals \\
-\lean{Uniqueness.lean} & $768$ & $54$ & $43$ & Continuum symmetric KLT double-copy no-gos (\lean{sat1}, \lean{HVS-sq}, \lean{HVS}), hidden-zero breaking, SUSY parabola elimination of $f_{\mathrm{sat1}}$ \\
-\lean{Rigidity.lean} & $2{,}332$ & $121$ & $83$ & Degree-8 multi-graviton SUSY ceilings ($D=10 \le 2.44296$, IR-finite $D=4 \le 2.54477$), \lean{no_finite_spectrum_all_nulls}, \lean{five_point_no_proportional_pair} \\
-\lean{MixedBootstrap.lean} & $1{,}294$ & $104$ & $82$ & $2\times 2$ mixed spinning $(g,X_1)$ PSD sum rules, exact $k_{\mathrm{VS}}$ leading-trajectory saturation, sub-leading bounds \\
-\lean{InfiniteSpectrum.lean} & $532$ & $29$ & $22$ & \lean{InfiniteSpectrum}, \lean{InfiniteLevelTower}, Type~II VS non-vacuity (\lean{vs_infinite_graviton_pole_sum}, \lean{vs_smeared_graviton_pole_sum}) \\
-\lean{GegenbauerAddition.lean} & $1{,}400$ & $43$ & $37$ & Singularity-free Chebyshev differentiation, elementary $2\times$ IBP $D=7$ intrinsic-sphere addition, $D\ge 7$ branching (\lean{gegenbauerP_dim_step}) \\
-\lean{UnconditionalGravity.lean} & $1{,}607$ & $45$ & $30$ & $|P_J^{(D)}(x)| \le 1$, zero-\texttt{hpos} kernels (\lean{gravKernelA_nonneg}, \lean{gravKernelB_nonneg}), \lean{unconditional_tower_g0_bound_14_3} ($\forall D \ge 7$) \\
-\lean{RealWorld4D.lean} & $2{,}324$ & $155$ & $87$ & 4D Wigner-$d$ / Jacobi $P^{(0,8)}$, $R^4$ cone, all-spin $r \le 13/15$, $-\frac{90}{11} \le g_6'/g_6 \le 6$, 1-loop QED--GR, 5 black-hole/VMB falsification theorems \\
-\lean{Unconditional4D.lean} & $4{,}655$ & $84$ & $71$ & Elementary 3D ball self-convolution (\lean{ball4D_identity}), zero-\texttt{hpos} $O(p^1)$ kernel (\lean{gravKernel4D_nonneg}), 24 exported flagship theorems: sharp IR-regulated 4D bound $g_0 \le \frac{820}{51}\log(M/m_{\mathrm{IR}}) + \frac{82}{51}$, pure-log and sharp-cutoff corollaries, \lean{vs_truncated_pole_le_min}, \lean{witness_4d_infinite_tower} \\
+\lean{BoundsR2.lean} & $897$ & $49$ & $28$ & Degree-8 crossing-null lower bounds ($D=10$: $-0.000018 g_0$; $D=4$: $-0.000022 g_0$) \\
+\lean{NoGo.lean} & $492$ & $30$ & $26$ & Superstring critical dimension $D \le 10$ (\lean{open_superstring_nogo_D_ge_11}), 10D Coon ghost no-go \\
+\lean{GravityCert.lean} & $883$ & $50$ & $28$ & 91-term Bernstein $\partial_r^4 F_5 > 0$, 4D smear counterexample, screened $\frac{70}{3}\log(1/\mu)$, VS telescoping \\
+\lean{TightBounds.lean} & $1{,}604$ & $115$ & $67$ & Degree-4 $g_3/g_0 \le 1.2299$, slanted 2D wall, shifted Hankel, low-spin dominance, odd-ball $D=10 < 3.70$ \\
+\lean{Uniqueness.lean} & $768$ & $54$ & $43$ & Continuum symmetric KLT double-copy no-gos (\lean{sat1}, \lean{HVS-sq}, \lean{HVS}), hidden-zero breaking \\
+\lean{Rigidity.lean} & $2{,}332$ & $121$ & $83$ & Degree-8 multi-graviton SUSY ceilings ($D=10 \le 2.44296$, $D=4 \le 2.54477$), \lean{five_point_no_proportional_pair} \\
+\lean{MixedBootstrap.lean} & $1{,}294$ & $104$ & $82$ & $2\times 2$ mixed spinning $(g,X_1)$ PSD sum rules, exact $k_{\mathrm{VS}}$ leading-trajectory saturation \\
+\lean{InfiniteSpectrum.lean} & $532$ & $29$ & $22$ & \lean{InfiniteSpectrum}, \lean{InfiniteLevelTower}, Type~II VS non-vacuity (\lean{vs_infinite_graviton_pole_sum}) \\
+\lean{GegenbauerAddition.lean} & $1{,}400$ & $43$ & $37$ & Singularity-free Chebyshev differentiation, $2\times$ IBP $D=7$ addition, $D\ge 7$ branching (\lean{gegenbauerP_dim_step}) \\
+\lean{UnconditionalGravity.lean} & $1{,}607$ & $45$ & $30$ & $|P_J^{(D)}(x)| \le 1$, zero-\texttt{hpos} kernels, \lean{unconditional_tower_g0_bound_14_3} ($\forall D \ge 7$) \\
+\lean{RealWorld4D.lean} & $2{,}324$ & $155$ & $87$ & 4D Wigner-$d$ / $P^{(0,8)}$, $R^4$ cone, all-spin $r \le 13/15$, $-\frac{90}{11}\le g_6'/g_6 \le 6$, QED--GR, 5 BH/VMB theorems \\
+\lean{Unconditional4D.lean} & $4{,}655$ & $84$ & $71$ & Elementary 3D ball self-convolution (\lean{ball4D_identity}), $O(p^1)$ kernel, sharp 4D IR bound $\frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}}+\frac{82}{51}$ \\
+\lean{Unconditional4DSpinning.lean} & $3{,}985$ & $143$ & $102$ & 8-step Jacobi carrier (\lean{spin4_carrier_legendre_expansion}), hat mixtures, simultaneous 4D non-SUSY $R^4$ ($\frac{9438}{85}$) \& $R^3$ ($\frac{6006}{61}$) bounds, infinite spinning witness \\
+\lean{WGC.lean} & $1{,}208$ & $52$ & $24$ & Goon--Penco equivalence, unconditional dyonic $F^4+R^4$ WGC, all-charge $\Delta S_{\mathrm{Wald}}|_{R^4}\ge 0$, exact $F^4+WF^2$ criterion, real QED/SM WGC \\
+\lean{SpinningKerr.lean} & $2{,}066$ & $142$ & $80$ & All 8 Cano et al.\ spinning-Kerr cones, 4 continuous-spin Bernstein theorems: both $+$/$-$ 220 modes shift downward on $\chi\in[0.5,0.8]$ \\
+\lean{CosmologyPositivity.lean} & $799$ & $63$ & $36$ & Scalar \lean{scalar_csst_lower_bound}, quintessence \& $P(\phi,X)$ phantom no-gos, Horndeski + GW170817 ($c_B \le 0$), conformal $G_4(\phi)R$ escape \\
 \midrule
-\textbf{Total (16 modules)} & $\mathbf{21{,}271}$ & $\mathbf{1{,}043}$ & $\mathbf{711}$ & \textbf{Axiom audit: 100\% \texttt{[propext, Classical.choice, Quot.sound]}} \\
+\textbf{Total (20 modules)} & $\mathbf{29{,}329}$ & $\mathbf{1{,}443}$ & $\mathbf{953}$ & \textbf{Axiom audit: 100\% \texttt{[propext, Classical.choice, Quot.sound]}} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -151,17 +181,17 @@ Our formal library \lean{GravBootstrap} is built on \texttt{leanprover/lean4:v4.
 \subsection{Multi-Model Adversarial Verification and Transparent Bug-Catching}
 \label{sec:audit}
 
-Alongside kernel verification in Lean~4, all analytic derivations and numerical SDP certificates were cross-audited across independent symbolic (\texttt{SymPy}/\texttt{mpmath} at $50\text{--}140$ digits) and numerical pipelines, totaling $1{,}058$ automated theory and benchmark checks ($823/823$ across Phases~1--5, $55/55$ in \texttt{verify\_real\_4d.py}, $139/139$ in \texttt{phase6\_sm\_benchmarks.py}, and $41/41$ in \texttt{verify\_uncond\_4d.py}). Adversarial cross-auditing caught and corrected several genuine errors before formalization:
+Alongside kernel verification in Lean~4, all analytic derivations and numerical SDP certificates were cross-audited across independent symbolic (\texttt{SymPy}/\texttt{mpmath} at $50\text{--}140$ digits) and numerical pipelines, totaling $1{,}165+$ automated theory and benchmark checks ($823/823$ across Phases~1--5, $55/55$ in \lean{verify_real_4d.py}, $139/139$ in \lean{phase6_sm_benchmarks.py}, $41/41$ in \lean{verify_uncond_4d.py}, $33/33$ in \lean{verify_uncond_4d_spinning.py}, $64/64$ in \lean{phase8_wgc_verify.py}, $10+$ in \lean{phase8_desi_causality.py}, plus \lean{phase8_kerr_ligo.py} with \texttt{--verify}). Adversarial cross-auditing caught and corrected several genuine errors before formalization:
 \begin{enumerate}
-  \item \textbf{Off-grid impact-parameter counterexample ($b=15.1$):} An early discrete-grid $D=10$ dual claiming $g_0 \le 2.939542$ (sampled at $\Delta b = 0.2$) was caught at $b=15.1$ with $H(15.1) = -1.11203 \times 10^{-5} < 0$ (verified to $65$ digits), immediately retracted, and replaced by an analytically strict all-$b$ functional ($g_0 \le 2.979980$).
+  \item \textbf{Off-grid impact-parameter counterexample ($b=15.1$):} An early discrete-grid $D=10$ dual claiming $g_0 \le 2.939542$ (sampled at $\Delta b = 0.2$) was caught at $b=15.1$ with $H(15.1) = -1.11203 \times 10^{-5} < 0$ ($65$ digits), retracted, and replaced by an analytically strict all-$b$ functional ($g_0 \le 2.979980$).
   \item \textbf{Missing $(1+n)$ factor in $K=3$ residue normalization:} Caught at $10^{-22}$ precision during Phase~3 cross-checks, tightening the $K=3$ survivor unitarity windows by $5\text{--}7\times$.
-  \item \textbf{Quartic black-hole action sign inversion:} First-principles SymPy Euler--Lagrange variation on Schwarzschild proved that the quartic coupling $\epsilon_1^{\mathrm{CKMS}}$ of~\cite{Cardoso2018} carries the \emph{opposite sign} to $\xi_1 = \alpha_4/4 \ge 0$ of~\cite{Cano2021,Cano2025,CaronHuot2022}: $\epsilon_1^{\mathrm{CKMS}} = -\xi_1/R_g^6 \le 0$ and $\epsilon_2^{\mathrm{CKMS}} = -\xi_2/(4 R_g^6) \le 0$. Omitting this sign inversion would flip the entire causal Love-number and QNM quadrant.
-  \item \textbf{Lorentzian self-dual factor of $2$ on $\mathcal{C}\tilde{\mathcal{C}}$:} Expanding $\xi_1 \cC^2 + \xi_2 \tilde{\cC}^2 + \xi_3 \cC\tilde{\cC}$ in mostly-plus signature $(-,+,+,+)$ where $\star^2 = -1$ yields $|\hat g_4|^2 \le g_4^2 \iff \xi_3^2 \le 4\xi_1\xi_2$, resolving a factor-of-$2$ mismatch between Eqs.~(2.11) and~(2.13) of~\cite{CaronHuot2022} and tightening our 3D parity-violating Love-number cone from $160/147$ to $40/147$.
-  \item \textbf{Bosonic string all-plus tachyon subtraction and HMRV $\beta$ normalization:} Reconciling the unsubtracted ($\hat g_4^{\mathrm{unsub}} = 0$) and tachyon-subtracted ($\hat g_4^{\mathrm{tach.\ sub.}}/(8\pi G) = +1$, per~\cite{Bern2021} Eq.~(6.7)) bosonic all-plus amplitudes, as well as the factor of $2$ between the physical Drummond--Hathrell coefficient $c = -\alpha/(360\pi)$ and the tabulated $\beta_{\mathrm{HMRV}} = \frac{1}{2} c$ of~\cite{Henriksson2022}.
+  \item \textbf{Quartic black-hole action sign inversion:} First-principles SymPy Euler--Lagrange variation on Schwarzschild proved that $\epsilon_1^{\mathrm{CKMS}}$ of~\cite{Cardoso2018} carries the \emph{opposite sign} to $\xi_1 = \alpha_4/4 \ge 0$ of~\cite{Cano2021,Cano2025,CaronHuot2022}: $\epsilon_1^{\mathrm{CKMS}} = -\xi_1/R_g^6 \le 0$ and $\epsilon_2^{\mathrm{CKMS}} = -\xi_2/(4 R_g^6) \le 0$.
+  \item \textbf{Lorentzian self-dual factor of $2$ on $\cC\tilde{\cC}$:} Expanding $\xi_1 \cC^2 + \xi_2 \tilde{\cC}^2 + \xi_3 \cC\tilde{\cC}$ in mostly-plus signature $(-,+,+,+)$ where $\star^2 = -1$ yields $|\hat g_4|^2 \le g_4^2 \iff \xi_3^2 \le 4\xi_1\xi_2$, resolving a factor-of-$2$ mismatch between Eqs.~(2.11) and~(2.13) of~\cite{CaronHuot2022} and tightening our 3D parity-violating Love-number cone from $160/147$ to $40/147$.
+  \item \textbf{Bosonic string tachyon subtraction and HMRV $\beta$ normalization:} Reconciling unsubtracted ($\hat g_4^{\mathrm{unsub}} = 0$) vs.\ tachyon-subtracted ($\hat g_4^{\mathrm{tach.\ sub.}}/(8\pi G) = +1$,~\cite{Bern2021} Eq.~(6.7)) bosonic all-plus amplitudes, and the factor of $2$ between the physical Drummond--Hathrell coefficient $c = -\alpha/(360\pi)$ and tabulated $\beta_{\mathrm{HMRV}} = \frac{1}{2} c$ of~\cite{Henriksson2022}.
 \end{enumerate}
 
 %% ============================================================================
-\section{Unconditional Infinite-Tower Quantum Gravity Bounds for $D \ge 7$}
+\section{Unconditional Infinite-Tower Quantum Gravity Bounds for \texorpdfstring{$D \ge 7$}{D >= 7}}
 \label{sec:unconditional}
 
 We consider the $\cR^4$-stripped four-graviton scattering amplitude in $D$ spacetime dimensions with maximal supersymmetry, normalized to $8\pi G = 1$ and UV mass gap $M = 1$:
@@ -169,80 +199,68 @@ We consider the $\cR^4$-stripped four-graviton scattering amplitude in $D$ space
   f(s,t) = \frac{1}{stu} + g_0 + g_2 \sigma_2 + g_3 \sigma_3 + g_4 \sigma_2^2 + \cdots,
   \qquad \sigma_2 = s^2 + t^2 + u^2, \quad \sigma_3 = stu.
 \end{equation}
-Type~II superstring theory (Virasoro--Shapiro) sits at $g_0^{\mathrm{VS}} = 2\zeta(3) \approx 2.404114$ and $g_3^{\mathrm{VS}}/g_0^{\mathrm{VS}} = \zeta(3) \approx 1.202057$. Earlier formal attempts in \lean{GravityCert.lean} and \lean{TightBounds.lean} proved exact smeared pole/contact integrals and Bernstein positivity while relying on an external paper bridge for radial positive-definiteness (Askey/Schoenberg theorem). In \lean{InfiniteSpectrum.lean}, \lean{GegenbauerAddition.lean}, and \lean{UnconditionalGravity.lean}, we eliminate \emph{every} paper bridge, \emph{every} finite-spectrum restriction, and \emph{every} positivity assumption (\texttt{hpos}) on the dispersive kernel.
+Type~II superstring theory (Virasoro--Shapiro) sits at $g_0^{\mathrm{VS}} = 2\zeta(3) \approx 2.404114$ and $g_3^{\mathrm{VS}}/g_0^{\mathrm{VS}} = \zeta(3) \approx 1.202057$. In \lean{InfiniteSpectrum.lean}, \lean{GegenbauerAddition.lean}, and \lean{UnconditionalGravity.lean}, we eliminate every paper bridge, finite-spectrum restriction, and external kernel-positivity assumption (\texttt{hpos}).
 
-\subsection{Infinite UV Tower and Type II String Non-Vacuity Witness}
+\subsection{Infinite UV Tower, Type II Witness, and Elementary \texorpdfstring{$D \ge 7$}{D >= 7} Positivity}
 
-In \lean{InfiniteSpectrum.lean} ($532$ LOC), we formalize \lean{InfiniteSpectrum D} and \lean{InfiniteLevelTower D}: genuinely infinite nonnegative UV spectral towers with $m_k^2 \ge 1$, even spins $J_k$, and $\rho_k \ge 0$, obeying the pointwise fixed-$t$ graviton-pole superconvergence sum rule and improved-$B_0$ sum rule for every $t = -p^2 \in (-1,0)$ together with $L^1$ level summability. Crucially, to prove that our axiomatization is non-vacuous and physically realized by string theory itself, we formally prove inside Lean~4 (\lean{vs_infinite_graviton_pole_sum} and \lean{vs_smeared_graviton_pole_sum}) that the Virasoro--Shapiro amplitude obeys the exact infinite-tower graviton-pole sum rule:
+In \lean{InfiniteSpectrum.lean} ($532$ LOC), we formalize \lean{InfiniteSpectrum D} and \lean{InfiniteLevelTower D}: infinite nonnegative UV towers ($m_k^2 \ge 1$, even $J_k$, $\rho_k \ge 0$) obeying the pointwise fixed-$t$ graviton-pole and improved-$B_0$ sum rules for every $t = -p^2 \in (-1,0)$ plus $L^1$ level summability. To prove non-vacuity, \lean{vs_infinite_graviton_pole_sum} and \lean{vs_smeared_graviton_pole_sum} formally prove inside Lean~4 that Virasoro--Shapiro obeys
 \begin{equation}
   \sum_{n=0}^{\infty} \bigl(2(n+1) + t\bigr) \left[\frac{(t+1)_n}{(n+1)!}\right]^2 = -\frac{1}{t}
   \qquad \forall\, t \in (-1, 0),
   \label{eq:vs-pole}
 \end{equation}
-using a telescoping partial-sum identity paired with the harmonic-series exponential decay $(t+1)_N / N! \le \exp(t H_N) \to 0$, and then apply Mathlib's Dominated Convergence Theorem to establish the exact smeared graviton integral ($=1/6$).
+via telescoping partial sums, $(t+1)_N / N! \le \exp(t H_N) \to 0$, and Dominated Convergence.
 
-\subsection{Elementary Intrinsic-Sphere Gegenbauer Addition and $D \ge 7$ Branching}
+In \lean{GegenbauerAddition.lean} ($1{,}400$ LOC), we bypass spherical-harmonic representation theory and Bochner's theorem completely via singularity-free Chebyshev differentiation ($T'_{n+1} = (n+1)U_n$, $U'_{J+1} = \frac{1}{3}(J+1)(J+2)(J+3)P_J^{(7)}$) and two integrations by parts, proving the $D=7$ intrinsic-sphere Gegenbauer addition identity (\lean{gegenbauer7_intrinsic_sphere_identity}):
+\begin{equation}
+  \frac{3}{4} \int_{-1}^{1} (1 - u^2)\, P_J^{(7)}\!\bigl(c^2 + (1 - c^2) u\bigr)\, \dd u
+  = \bigl[P_J^{(7)}(c)\bigr]^2 \ge 0
+  \qquad (\forall\, J \in \NN,\; c \in [-1, 1]),
+  \label{eq:gegenbauer7-add}
+\end{equation}
+combined with exact positive dimension-restriction branching (\lean{gegenbauerP_dim_step}):
+\begin{equation}
+  P_J^{(D+1)}(x) = \sum_{k=0}^{\lfloor J/2 \rfloor} \alpha_{J,k}^{(D)}\, P_{J-2k}^{(D)}(x),
+  \qquad \alpha_{J,k}^{(D)} > 0 \qquad (\forall\, D \ge 4,\; J \in \NN),
+  \label{eq:dim-branching}
+\end{equation}
+transferring all-spin shell positivity inductively to every spacetime dimension $D \ge 7$.
 
-The central technical obstacle to an unconditional, all-spin kernel-positivity theorem in a proof assistant is proving positivity of smeared Gegenbauer polynomials $P_J^{(D)}(1 - 2p^2/m^2)$ for \emph{all} spins $J \in \NN$ and \emph{all} masses $m^2 \ge 1$ without importing spherical-harmonic representation theory or Bochner's theorem. In \lean{GegenbauerAddition.lean} ($1{,}400$ LOC), we bypass harmonic analysis completely via a singularity-free elementary proof:
-\begin{enumerate}
-  \item We prove Chebyshev differentiation $T'_{n+1}(x) = (n+1) U_n(x)$ and $U'_{J+1}(x) = \frac{1}{3}(J+1)(J+2)(J+3) P_J^{(7)}(x)$ for all $x \in \RR$.
-  \item Integrating by parts twice yields the exact $D = 7$ ($\alpha = 2$) intrinsic-sphere Gegenbauer addition identity (\lean{gegenbauer7_intrinsic_sphere_identity}):
-  \begin{equation}
-    \frac{3}{4} \int_{-1}^{1} (1 - u^2)\, P_J^{(7)}\!\bigl(c^2 + (1 - c^2) u\bigr)\, \dd u
-    = \bigl[P_J^{(7)}(c)\bigr]^2 \ge 0
-    \qquad (\forall\, J \in \NN,\; c \in [-1, 1]).
-    \label{eq:gegenbauer7-add}
-  \end{equation}
-  \item Combining Eq.~\eqref{eq:gegenbauer7-add} with the positive three-term Gegenbauer recurrence proves $(2 - z p^2)$ graviton-kernel shell positivity in $D=7$ (\lean{gegenbauer7_shell_grav_nonneg}).
-  \item Finally, we prove exact positive dimension-restriction branching for all $D \ge 4$ and $J \in \NN$ (\lean{gegenbauerP_dim_step}):
-  \begin{equation}
-    P_J^{(D+1)}(x) = \sum_{k=0}^{\lfloor J/2 \rfloor} \alpha_{J,k}^{(D)}\, P_{J-2k}^{(D)}(x),
-    \qquad \alpha_{J,k}^{(D)} > 0,
-    \label{eq:dim-branching}
-  \end{equation}
-  inductively transferring all-spin shell positivity from $D = 7$ to every spacetime dimension $D \ge 7$, including $D = 10$ string theory.
-\end{enumerate}
-
-\subsection{End-to-End Kernel-Verified Quantum Gravity Ceilings}
-
-In \lean{UnconditionalGravity.lean} ($1{,}607$ LOC), we prove $|P_J^{(D)}(x)| \le 1$ (\lean{abs_gegenbauerP_le_one}) and establish unconditional all-spin, all-mass positivity for two explicit polynomial smearing pairs:
-\begin{align}
-  w_G^A(p) &= p^3(1-p^2)^2, & w_0^A(p) &= p^3(1-p^2)^3, \label{eq:weights-A} \\
-  w_G^B(p) &= \frac{14}{9}\, p^3(1-p^2), & w_0^B(p) &= p^3(1-p^2), \label{eq:weights-B}
-\end{align}
-giving \lean{gravKernelA_nonneg} and \lean{gravKernelB_nonneg} for every $D \ge 7$, $m^2 \ge 1$, and $J \in \NN$. Performing termwise integration of the infinite level sum inside Lean~4 via \lean{MeasureTheory.integral_tsum} establishes our flagship unconditional theorem:
+In \lean{UnconditionalGravity.lean} ($1{,}607$ LOC), we prove $|P_J^{(D)}(x)| \le 1$ (\lean{abs_gegenbauerP_le_one}) and zero-\texttt{hpos} positivity for $(w_G^A, w_0^A) = (p^3(1-p^2)^2, p^3(1-p^2)^3)$ and $(w_G^B, w_0^B) = (\frac{14}{9}p^3(1-p^2), p^3(1-p^2))$, yielding via \lean{MeasureTheory.integral_tsum}:
 
 \begin{theorem}[Unconditional Infinite-Tower Quantum Gravity Ceiling; \lean{unconditional_tower_g0_bound_14_3}]
 \label{thm:unconditional-14-3}
-Let $D \ge 7$ and let $T : \lean{InfiniteLevelTower D}$ satisfy the pointwise fixed-$t$ graviton-pole sum rule $\sum_{n=0}^{\infty} \beta_n(p) = 1/p^2$ and improved-$B_0$ sum rule $\sum_{n=0}^{\infty} \gamma_n(p) = g_0$ for every $p \in (0,1)$, together with $L^1$ level summability on $(0,1]$ against $(w_G^B, w_0^B)$. Then, with zero external kernel-positivity assumptions,
+Let $D \ge 7$ and let $T : \lean{InfiniteLevelTower D}$ satisfy the pointwise fixed-$t$ graviton-pole sum rule $\sum_{n=0}^{\infty} \beta_n(p) = 1/p^2$ and improved-$B_0$ sum rule $\sum_{n=0}^{\infty} \gamma_n(p) = g_0$ for every $p \in (0,1)$, together with $L^1$ level summability on $(0,1]$. Then, with zero external kernel-positivity assumptions,
 \begin{equation}
-  0 \le \frac{g_0 M^6}{8\pi G} \le \frac{14}{3} \approx 4.6667.
+  0 \le \frac{g_0 M^6}{8\pi G} \le \frac{14}{3} \approx 4.6667
   \label{eq:g0-14-3}
 \end{equation}
-The weaker weight pair $(w_G^A, w_0^A)$ likewise yields $g_0 \le 20/3$ (\lean{unconditional_tower_g0_bound_20_3}), with concrete corollaries \lean{unconditional_g0_bound_sharp_D7} and \lean{unconditional_g0_bound_sharp_D10}.
+(within $1.94\times$ of Virasoro--Shapiro $2\zeta(3) \approx 2.4041$ in $D=10$), with concrete corollaries \lean{unconditional_g0_bound_sharp_D7} and \lean{unconditional_g0_bound_sharp_D10}, and $g_0 \le 20/3$ under $(w_G^A, w_0^A)$.
 \end{theorem}
 
-For $D=10$, the unconditional Lean-verified ceiling $14/3 \approx 4.6667$ sits within $1.94\times$ of Virasoro--Shapiro ($2\zeta(3) \approx 2.4041$). To contextualize the tightness of this analytic certificate against high-degree numerical and exact-rational duals, Table~\ref{tab:higherD-sandwich} summarizes the full four-point $g_0$ sandwich across $D = 5, 6, 10$: our primal unitary satellite polytopes ($n \le 36$) prove that four-point unitarity alone \emph{cannot} lower the ceiling below $3.387$ ($D=5$), $3.055$ ($D=6$), or $2.6811$ ($D=10$, using a two-scale half-integer $m^2 = 3/2$ tower verified through $m^2 = 144$), while our exact-rational continuous duals establish $g_0 \le 10.8302$ ($D=5$, odd-ball autocorrelation), $5.9670$ ($D=6$, intrinsic-sphere), and $3.6092$ ($D=10$, intrinsic-sphere), plus an analytically strict all-$b$ sub-$3.0$ dual reaching $g_0 \le 2.979980$ in $D=10$ (using adjacent Bessel modes $J_4(b/2)^2 + J_5(b/2)^2$, Bernstein-certified for all $m^2 \ge 1$ through $J=256$ plus $14$ unbounded sectors and $193{,}695$ checks through $J=3000$). Figure~\ref{fig:historic-summary} displays this landscape alongside the rigid-rotor resolution discussed next.
+Table~\ref{tab:higherD-sandwich} places Theorem~\ref{thm:unconditional-14-3} alongside our primal unitary floors ($D=5 \ge 3.387$, $D=6 \ge 3.055$, $D=10 \ge 2.6811$ via a half-integer $m^2 = 3/2$ tower through $m^2=144$), strict all-$b$ duals ($D=10 \le 2.979980$ using $J_4(b/2)^2+J_5(b/2)^2$, Bernstein-certified through $J=256$ plus $14$ unbounded sectors), and global continuous exact-$\QQ$ duals (Figure~\ref{fig:historic-summary}).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Four-point gravitational EFT sandwich for $g_0 M^6/(8\pi G)$ in maximal supergravity across $D=5,6,10$, comparing Virasoro--Shapiro, primal unitary floors, strict all-$b$ duals, global exact-$\QQ$ continuous ceilings, and our unconditional Lean~4 theorem.}
+\caption{Four-point gravitational EFT sandwich for $g_0 M^6/(8\pi G)$ in maximal supergravity across $D=4,5,6,10$, comparing Virasoro--Shapiro, primal unitary floors, strict all-$b$ duals, exact-$\QQ$ continuous ceilings, and our unconditional Lean~4 theorems.}
 \label{tab:higherD-sandwich}
-\small
+\scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 $D$ & Virasoro--Shapiro & Primal Floor & Strict All-$b$ Dual & Continuous Exact-$\QQ$ & Unconditional Lean~4 \\
 \midrule
+$4$  & $2.4041$ & ---          & ---       & --- & $\mathbf{\frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}} + \frac{82}{51}}$ (IR-reg., \S\ref{sec:unconditional-4d}) \\
 $5$  & $2.4041$ & $\ge 3.387$  & $10.6982$ & $10.8302$ (odd-ball) & --- \\
 $6$  & $2.4041$ & $\ge 3.055$  & $5.8707$  & $5.9670$ (intrinsic sphere) & --- \\
 $10$ & $2.4041$ & $\ge 2.6811$ & $2.97998$ & $3.6092$ (intrinsic sphere) & $\mathbf{14/3 \approx 4.6667}$ ($\forall D \ge 7$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{../plots/phase5_historic_summary.png}
+  \includegraphics[width=0.90\textwidth]{../plots/phase5_historic_summary.png}
   \caption{Summary of the unconditional $D \ge 7$ Lean~4 quantum gravity ceiling ($g_0 \le 14/3$), continuous exact-$\QQ$ dual ceilings, primal unitary floors, and the resolution of the high-degree crossing-null rigid-rotor frontier.}
   \label{fig:historic-summary}
 \end{figure}
@@ -253,79 +271,59 @@ $10$ & $2.4041$ & $\ge 2.6811$ & $2.97998$ & $3.6092$ (intrinsic sphere) & $\mat
 
 \subsection{Why Four- and Five-Point Scattering Cannot Isolate String Theory}
 
-The primal floors in Table~\ref{tab:higherD-sandwich} prove that four-point crossing and unitarity leave a finite unitary neighborhood around Virasoro--Shapiro. Giving up Virasoro--Shapiro zeros at levels $1, \dots, K$ produces the exact $\lfloor (K+1)^2/4 \rfloor$-dimensional family $\operatorname{span}\{V_{a,b} = \prod_{x\in\{s,t,u\}}\Gamma(a-x)/\Gamma(b+x)\}$ ($a+1 \le b \le \min(2a, K+1)$): $K=1$ is the one-parameter satellite family $f_{\mathrm{sat1}}(\epsilon)$, whose all-level unitarity window $\epsilon \in [-\frac{3}{2(D-2)}, 1]$ and scalar critical dimension $D_{\mathrm{crit}} = 10$ at $\epsilon=1$ are formalized in \lean{Uniqueness.lean} (\lean{sat1_unitary_window_necessity}). Preserving all Virasoro--Shapiro zeros forces $f = f_{\mathrm{VS}}$ without unitarity, whereas imposing only the first hidden zero at $t=-1$~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024} eliminates $K \le 2$ while admitting a $K=3$ unitary survivor $f_{K3}(c) = f_{\mathrm{VS}} + c(1+s)(1+t)(1+u)V_{2,4}$ through $n \le 36$ (and $n \le 80$ in $D=10$). Under an explicit \emph{additional structural assumption} of symmetric sum-of-squares KLT double-copy positivity ($R_n(t) \ge 0$), \lean{Uniqueness.lean} and \lean{Rigidity.lean} prove that every nonzero $f_{\mathrm{sat1}}$, \texttt{HVS}, \texttt{HVS-sq}, and $f_{K3}$ deformation is ruled out (\lean{sat1_double_copy_nogo}, \lean{hvs_double_copy_nogo}).
+Giving up Virasoro--Shapiro zeros at levels $1, \dots, K$ produces the exact $\lfloor (K+1)^2/4 \rfloor$-dimensional family $\operatorname{span}\{V_{a,b} = \prod_{x\in\{s,t,u\}}\Gamma(a-x)/\Gamma(b+x)\}$ ($a+1 \le b \le \min(2a, K+1)$): $K=1$ is $f_{\mathrm{sat1}}(\epsilon)$, whose all-level unitarity window $\epsilon \in [-\frac{3}{2(D-2)}, 1]$ and scalar critical dimension $D_{\mathrm{crit}} = 10$ are formalized in \lean{Uniqueness.lean} (\lean{sat1_unitary_window_necessity}). Preserving all Virasoro--Shapiro zeros forces $f = f_{\mathrm{VS}}$ without unitarity, whereas imposing only the first hidden zero at $t=-1$~\cite{ArkaniHamed2024,Bartsch2024,LiRoest2024} eliminates $K \le 2$ while admitting a $K=3$ unitary survivor $f_{K3}(c) = f_{\mathrm{VS}} + c(1+s)(1+t)(1+u)V_{2,4}$ through $n \le 80$ in $D=10$. Under an explicit \emph{additional structural assumption} of symmetric sum-of-squares KLT double-copy positivity ($R_n(t) \ge 0$), \lean{Uniqueness.lean} and \lean{Rigidity.lean} rule out every nonzero $f_{\mathrm{sat1}}$, \texttt{HVS}, \texttt{HVS-sq}, and $f_{K3}$ deformation.
 
-Moving to five-point scattering uncovers a sharper structural dichotomy:
+At five points, we establish a sharp structural dichotomy:
 \begin{itemize}
-  \item \textbf{Convex-mixture obstruction:} Scattering a shared graviton across decoupled UV theories (e.g., two string theories of distinct tensions) preserves every three-, four-, and five-point tree factorization consistency condition; the extra sector remains invisible until six-point amplitudes. Thus no test on $\le 5$ external gravitons can prove uniqueness alone.
-  \item \textbf{What five-point physics \emph{does} eliminate:} We prove unconditionally in Lean~4 (\lean{five_point_no_proportional_pair}) that no two distinct four-point gravity theories can have proportional five-point amplitudes ($M_5^T = Q M_5^{T'} \implies f_T = f_{T'}$). Furthermore, across a $441$-variable non-symmetric shifted five-point closed-string KLT cohomology ansatz (and $224$ open-string integrals), five-point symmetry collapses the space to dimension~$1$ (pure string theory).
+  \item \textbf{Convex-mixture obstruction:} Scattering a shared graviton across decoupled UV theories preserves all three-, four-, and five-point tree factorization; extra sectors become visible only at six points.
+  \item \textbf{What five-point physics \emph{does} eliminate:} \lean{five_point_no_proportional_pair} proves unconditionally in Lean~4 that $M_5^T = Q M_5^{T'} \implies f_T = f_{T'}$, and across a $441$-variable non-symmetric shifted five-point closed-string KLT cohomology ansatz ($224$ open-string integrals), five-point symmetry collapses the space to dimension~$1$ (pure string theory).
   \item \textbf{The $2\times 2$ mixed spinning $(g, X_1)$ bootstrap:} Deriving the exact Type~II string amplitude $M_4(h^+_1,\varphi_2,h^-_3,\bar\varphi_4) = \langle 3|p_2|1]^4 k_{\mathrm{VS}}(s,t,u)$ with
   \begin{equation}
     k_{\mathrm{VS}}(s,t,u) = (2 - s - st)^2 \frac{\Gamma(1-s)\Gamma(-t)\Gamma(-u)}{\Gamma(s)\Gamma(1+t)\Gamma(1+u)}
     \qquad (s+t+u = 2)
   \end{equation}
-  by two independent methods (six-gluon disk double residue + KLT, and 10D RNS worldsheet CFT, agreeing to $2.3 \times 10^{-46}$), we formalized its $2\times 2$ PSD sum rules in \lean{MixedBootstrap.lean} ($1{,}294$ LOC, $82$ theorems). Holding $k = k_{\mathrm{VS}}$ fixed kills $f_{\mathrm{sat1}}$ ($\epsilon > 0.0281$) and $f_{K3}$ ($c > 0.1097$) via sub-leading spins; however, because $k(s,t,u)$ is not $s \leftrightarrow u$ symmetric, freeing $k$ subject to all physical sum rules and $2\times 2$ PSD blocks still admits explicit continuous families of non-string meromorphic triples $(f, \hat h, k)$ surviving all $3{,}160$ even Gram blocks through $n = 80$ and the all-$n$ leading trajectory ($\epsilon \in [0, 1/2]$ for $f_{\mathrm{sat1}}$ and the entire $D=10$ unitarity window for $f_{K3}$; Figure~\ref{fig:mixed-island}).
+  by two independent derivations agreeing to $2.3 \times 10^{-46}$, we formalized its $2\times 2$ PSD sum rules in \lean{MixedBootstrap.lean} ($1{,}294$ LOC, $82$ theorems). Holding $k = k_{\mathrm{VS}}$ fixed kills $f_{\mathrm{sat1}}$ ($\epsilon > 0.0281$) and $f_{K3}$ ($c > 0.1097$), but because $k(s,t,u)$ lacks $s \leftrightarrow u$ crossing, freeing $k$ still admits continuous non-string meromorphic triples $(f, \hat h, k)$ surviving all $3{,}160$ even Gram blocks through $n = 80$ and the all-$n$ leading trajectory (Figure~\ref{fig:mixed-island}).
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth]{../plots/phase4_mixed_island.png}
-  \caption{Allowed region and meromorphic non-string triple survivors in the $2\times 2$ mixed spinning $(g, X_1)$ bootstrap (\lean{MixedBootstrap.lean}), illustrating how freeing $k(s,t,u)$ preserves continuous non-string families despite exact leading-trajectory rank-$1$ saturation.}
+  \includegraphics[width=0.76\textwidth]{../plots/phase4_mixed_island.png}
+  \caption{Allowed region and meromorphic non-string triple survivors in the $2\times 2$ mixed spinning $(g, X_1)$ bootstrap (\lean{MixedBootstrap.lean}).}
   \label{fig:mixed-island}
 \end{figure}
 
 \subsection{Unconditional IR-Finite Multi-Graviton Ceilings from Six-Point SUSY}
 
-At six points in maximal supergravity, factorization through two $R^4$ vertices and the supersymmetry Laplace equation~\cite{GreenVanhove2006,WangYin2015} imply $g_3 = \frac{1}{2} g_0^2$ for a single graviton sector, and $g_3 - \frac{1}{2}g_0^2 = \frac{1}{2}\operatorname{Var}(g_{0,i}) \ge 0$ for any convex mixture of decoupled gravitons. Combining $g_3 \ge \frac{1}{2}g_0^2$ with our unconditional crossing-null ratio upper bounds $g_3 \le R_{\max}^{(D)} g_0$ bypasses the 4D infrared graviton-pole obstruction entirely with zero smearing: $g_0 \le 2 R_{\max}^{(D)}$. In \lean{Rigidity.lean} (\lean{multi_graviton_susy_deg8_D4}, \lean{multi_graviton_susy_deg8_D5}, \lean{multi_graviton_susy_deg8_D6}, and \lean{multi_graviton_susy_deg8_D10}), Lean~4 unconditionally verifies:
+At six points in maximal supergravity, factorization through two $R^4$ vertices and the supersymmetry Laplace equation~\cite{GreenVanhove2006,WangYin2015} yield $g_3 - \frac{1}{2}g_0^2 = \frac{1}{2}\operatorname{Var}(g_{0,i}) \ge 0$ for any convex mixture of decoupled gravitons. Combining $g_3 \ge \frac{1}{2}g_0^2$ with unconditional crossing-null bounds $g_3 \le R_{\max}^{(D)} g_0$ bypasses the 4D infrared pole with zero smearing (\lean{Rigidity.lean}: \lean{multi_graviton_susy_deg8_D4}, \lean{multi_graviton_susy_deg8_D5}, \lean{multi_graviton_susy_deg8_D6}, \lean{multi_graviton_susy_deg8_D10}):
 \begin{equation}
   D=10:\quad g_0 \le \frac{30537}{12500} = 2.44296, \qquad
   D=4:\quad g_0 \le \frac{254477}{100000} = 2.54477,
 \end{equation}
-putting $D=10$ within $1.6\%$ of Virasoro--Shapiro ($2.40411$) and $0.29\%$ of the parabola satellite primal floor ($2.4359$), while delivering an IR-finite 4D maximal-SUSY quantum gravity ceiling in Lean~4. Pushing crossing nulls to degree~$16$ ($51$ nulls) further sharpens these exact-rational ceilings to $2.441619$ ($D=10$) and $2.541093$ ($D=4$).
+sharpening under degree-$16$ ($51$-null) exact-rational bounds to $2.441619$ ($D=10$) and $2.541093$ ($D=4$).
 
 \subsection{Complete Resolution of the Degree-16 Rigid-Rotor Corner}
 
-Pushing forward crossing nulls from degree~$8$ ($15$ nulls) to degree~$16$ ($51$ nulls) with $140$-digit exact primal/dual solvers and $103{,}776$ off-grid checks through $J=3000$ reveals a persistent, proven gap between free-mass and integer-mass spectra in $D=10$:
-\begin{equation}
-  \max_{\text{free } m^2}\frac{g_3}{g_0} \in [1.220789, 1.220809]
-  \;>\;
-  \max_{m^2 \in \NN}\frac{g_3}{g_0} \in [1.219593, 1.219606],
-\end{equation}
-with the dominant spin-$2$, $4$, and $6$ states locked strictly above string levels at $m^2 = 2.1127, 3.6544, 5.5582$. From $J=0$ through $J=34$ ($m^2 = 75.11$), the extremal spectrum traces a fixed-impact-parameter Casimir curve $m^2(J) \approx 1 + 0.0565\, J(J+7)$, corresponding to a rigid rotating body of radius $b_* = 2\sqrt{J(J+7)}/m \approx 8.4/M$.
-
-We completely resolved the physical status of this rigid-rotor corner in three steps (Figure~\ref{fig:finite-t-rotor}):
+Pushing forward crossing nulls to degree~$16$ ($51$ nulls) at $140$-digit precision reveals a proven gap between free-mass and integer-mass spectra in $D=10$: $\max_{\text{free } m^2}(g_3/g_0) \in [1.220789, 1.220809] > \max_{m^2 \in \NN}(g_3/g_0) \in [1.219593, 1.219606]$, with $J=0\dots 34$ tracing a rigid-rotor Casimir curve $m^2(J) \approx 1 + 0.0565\, J(J+7)$ ($b_* \approx 8.4/M$). We resolved this corner completely (Figure~\ref{fig:finite-t-rotor}):
 \begin{enumerate}
-  \item \textbf{Two all-level no-go theorems against any pure rigid rotor:} (i)~\emph{Crossing-alone no-go:} any unitary spectrum with bounded impact parameter $\sup_k b_k \le b_{\max} < \infty$ produces an amplitude $\tilde f(s,t)$ that is entire in $t$ with zero $t=1$ pole, contradicting crossing symmetry (a threshold scalar pole forces $\int {}_0F_1((D-2)/2; w)\,\dd\nu = \infty$). (ii)~\emph{Graviton-pole-alone no-go:} bounded $w = J(J+D-3)/m^2 \le W$ forces $P_J(1-2q/m^2) \ge 1/2$ at small $q > 0$, making $\int m^2 \rho < \infty$ and contradicting $B_{-2}(-q) = 1/q \to \infty$ as $q \to 0^+$.
-  \item \textbf{Microscopic three-component decoding:} Inspecting the untruncated $140$-digit degree-$16$ extremizer shows it is \emph{not} a pure rigid rotor, but a three-component composite: (a)~a dominant threshold scalar at $m^2=1, J=0$ ($\nu_0 = 0.84134$); (b)~a universal Bessel-trough rigid-rotor core across $D=4,5,6,10$ locking at $b_1 \approx 1.07\text{--}1.14\, j_{(D-2)/2,1}$ with shell spacing $\Delta b \approx \pi$; and (c)~six Gauss--Laguerre Yukawa tail nodes ($b \ge 11.6$) decaying as $e^{-b}$ over $12$ decades and matching the exact Hankel transform of the $t=1$ scalar pole to $0.40\%$ (ratio $1.0040$). Across the negative Mandelstam triangle $\Delta_-$, it satisfies finite-$(s,t)$ crossing to $2.76 \times 10^{-12}$ (max $4.43 \times 10^{-8}$).
-  \item \textbf{Finite-crossing + graviton-pole verdict:} The archived degree-$16$ extremizer fails full finite-$(s,t)$ crossing outside $\Delta_-$ (a hidden $J=1200, m^2=1, \nu \approx 10^{-73}$ slack atom explodes above $10^{420}$ at $s=1/4, t=-1/2$, and its unconstrained tail violates smeared $B_{-2}$ by $70.88\times$). Refitting with full finite-$(s,t)$ crossing, near-threshold $t \to 0.999$ constraints, and continuous graviton smears using clean Virasoro--Shapiro high-energy tails lowers $D=10$ $g_3/g_0$ from $1.22079$ to $1.21929$ (below the old integer ceiling $1.21960$, while remaining above Virasoro--Shapiro $1.20206$). Physically, \emph{gravity bends the trajectory}: graviton superconvergence $B_{-2}$ preserves the non-integer rotor core for $J \le 10$ ($m^2 \approx 1, 2.07\text{--}2.12, 3.43\text{--}3.67$) and smoothly bends it into a linear Regge trajectory $m^2 \approx J$ for $J \ge 10$ to satisfy the Newtonian impact-parameter budget.
+  \item \textbf{Two all-level no-go theorems against any pure rigid rotor:} Bounded impact parameter $\sup_k b_k \le b_{\max}$ yields an amplitude entire in $t$ (contradicting the $t=1$ pole) and forces $\int m^2\rho < \infty$ (contradicting $B_{-2}(-q) = 1/q \to \infty$).
+  \item \textbf{Three-component microscopic decoding:} The untruncated degree-$16$ extremizer decomposes into (a)~a dominant threshold scalar ($m^2=1, J=0$, $\nu_0 = 0.84134$), (b)~a universal Bessel-trough core ($b_1 \approx 1.07\text{--}1.14\, j_{(D-2)/2,1}$, $\Delta b \approx \pi$), and (c)~six Gauss--Laguerre Yukawa tail nodes ($b \ge 11.6$) decaying as $e^{-b}$ over $12$ decades and matching the Hankel transform of the $t=1$ pole to $0.40\%$.
+  \item \textbf{Gravity bends the trajectory:} While the archived degree-$16$ extremizer violates full finite-$(s,t)$ crossing and smeared $B_{-2}$ ($70.88\times$), refitting with full finite-$(s,t)$ crossing, near-threshold $t \to 0.999$ constraints, and continuous graviton smears lowers $D=10$ $g_3/g_0$ from $1.22079$ to $1.21929$ (below the old integer ceiling $1.21960$, above string theory $1.20206$), preserving the non-integer rotor core for $J \le 10$ while bending $J \ge 10$ smoothly into a linear Regge trajectory $m^2 \approx J$.
 \end{enumerate}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{../plots/phase5_finite_t_rotor.png}
-  \caption{Resolution of the $D=10$ degree-$16$ rigid-rotor corner under full finite-$(s,t)$ crossing and continuous graviton-pole superconvergence ($B_{-2}$): the low-spin non-integer core ($J \le 10$) survives while gravity bends the high-spin trajectory into a linear Regge tail ($m^2 \approx J$) for $J \ge 10$ and drops $\max(g_3/g_0)$ from $1.22079$ to $1.21929$.}
+  \includegraphics[width=0.90\textwidth]{../plots/phase5_finite_t_rotor.png}
+  \caption{Resolution of the $D=10$ degree-$16$ rigid-rotor corner under full finite-$(s,t)$ crossing and graviton superconvergence ($B_{-2}$): the low-spin core ($J \le 10$) survives while gravity bends $J \ge 10$ into a linear Regge tail ($m^2 \approx J$) and lowers $\max(g_3/g_0)$ from $1.22079$ to $1.21929$.}
   \label{fig:finite-t-rotor}
 \end{figure}
 
 %% ============================================================================
-\section{Real-World 4D Non-Supersymmetric Gravity, QED, and Standard Model Benchmarks}
+\section{Real-World 4D Non-SUSY Gravity, Unconditional 4D Theorems, QED, and the Black-Hole WGC}
 \label{sec:real4d}
 
-We now drop supersymmetry and extra dimensions entirely and apply the dispersive bootstrap directly to our 4D universe: pure spinning Einstein gravity with higher-curvature operators ($R^3, R^4, D^4 R^4$) and coupled Einstein--Maxwell theory (1-loop QED + gravity below $m_e = 0.511\text{ MeV}$).
+\subsection{4D Spinning Kinematics, Heavy-Arc Bounds, and Benchmarks}
 
-\subsection{4D Spinning Kinematics, Action Conventions, and Kernel-Verified Bounds}
-
-Following~\cite{CaronHuot2022,Bern2021} in mostly-plus signature $(-,+,+,+)$, the four-graviton helicity amplitudes are stripped as
-\begin{equation}
-  \cM(1^+ 2^- 3^- 4^+) = \langle 23\rangle^4 [14]^4 f(s,u), \qquad
-  \cM(1^+ 2^+ 3^+ 4^+) = \left(\frac{[12][34]}{\langle 12\rangle\langle 34\rangle}\right)^2 h(s,u),
-\end{equation}
-with low-energy expansion (allowing a massless dilaton $\phi$ only when benchmarking heterotic/bosonic string tests)
-\begin{align}
-  f(s,u) &= \frac{8\pi G}{stu} - \frac{\beta_\phi^2}{t} + \frac{2\pi G |\hat g_3|^2 su}{t} + g_4 + g_5 t + g_6 t^2 - g_6' su + \cdots, \\
-  h(s,u) &= 40\pi G \hat g_3\, stu + \frac{1}{2}\hat g_4 (s^2+t^2+u^2)^2 + \cdots.
-\end{align}
-Matching to the canonical gravitational EFT action
+Following~\cite{CaronHuot2022,Bern2021} in mostly-plus signature $(-,+,+,+)$, the four-graviton helicity amplitudes are stripped as $\cM(1^+ 2^- 3^- 4^+) = \langle 23\rangle^4 [14]^4 f(s,u)$ and $\cM(1^+ 2^+ 3^+ 4^+) = ([12][34]/\langle 12\rangle\langle 34\rangle)^2 h(s,u)$, with canonical EFT action
 \begin{equation}
   S_{\mathrm{grav}} = \frac{1}{16\pi G} \int \dd^4 x \sqrt{-g} \left[
     R - \frac{\alpha_3}{6} \cR^{(3)} - \frac{\tilde\alpha_3}{6} \tilde{\cR}^{(3)}
@@ -333,83 +331,26 @@ Matching to the canonical gravitational EFT action
   \right],
   \label{eq:4d-action}
 \end{equation}
-where $\cC = R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma}$, $\tilde{\cC} = R_{\mu\nu\rho\sigma}\tilde{R}^{\mu\nu\rho\sigma}$ with $\tilde{R}_{\mu\nu\rho\sigma} = \frac{1}{2}\epsilon_{\mu\nu\alpha\beta} R^{\alpha\beta}{}_{\rho\sigma}$, and $\xi_1 = \frac{1}{4}\alpha_4$, $\xi_2 = \frac{1}{4}\alpha_4'$, $\xi_3 = \frac{1}{4}\tilde\alpha_4$ (with $\hat g_3 = \alpha_3 + i\tilde\alpha_3$, $g_4 = 8\pi G(\alpha_4 + \alpha_4')$, and $\hat g_4 = 8\pi G(\alpha_4 - \alpha_4' + i\tilde\alpha_4)$ in Lorentzian self-dual decomposition where $\star^2 = -1$ and $\cC = W_+^2 + W_-^2$, $\tilde\cC = i(W_+^2 - W_-^2)$).
+where $\xi_1 = \frac{1}{4}\alpha_4$, $\xi_2 = \frac{1}{4}\alpha_4'$, $\xi_3 = \frac{1}{4}\tilde\alpha_4$, $\hat g_3 = \alpha_3 + i\tilde\alpha_3$, and $g_4 = 8\pi G(\alpha_4 + \alpha_4')$. In \lean{RealWorld4D.lean} ($2{,}324$ LOC, $87$ theorems/lemmas), we formalize 4D Wigner-$d$ functions $d^J_{4,4}(x) = ((1+x)/2)^4 P^{(0,8)}_{J-4}(x)$, $d^J_{0,0}(x) = P_J(x)$, and crossing nulls $X_4, X_{3,1}$:
 
-In \lean{RealWorld4D.lean} ($2{,}324$ LOC, $87$ theorems/lemmas), we formalize 4D Wigner-$d$ functions $d^J_{4,4}(x) = ((1+x)/2)^4 P^{(0,8)}_{J-4}(x)$ and $d^J_{0,0}(x) = P_J(x)$, exact Jacobi Taylor expansions, Hermitian $2\times 2$ partial-wave Gram matrices, the fixed-$u$ sum rules $S_2$--$S_5$, and the crossing null constraints $X_4$ and $X_{3,1}$. The Lean~4 kernel proves:
-\begin{theorem}[4D Non-SUSY Spinning Gravity Causality Bounds; \lean{RealWorld4D.lean}]
+\begin{theorem}[4D Non-SUSY Heavy-Arc Spinning Causality Bounds; \lean{RealWorld4D.lean}]
 \label{thm:4d-gravity}
-For any unitary, causal heavy-arc 4D spinning UV spectrum above mass gap $M > 0$ (tree-level / ignoring 4D graviton-loop IR logarithms):
+For any unitary, causal heavy-arc 4D spinning UV spectrum above mass gap $M > 0$:
 \begin{enumerate}
-  \item \textbf{Quartic $R^4$ causality cone} (\lean{r4_c1_nonneg}, \lean{r4_c2_nonneg}, \lean{r4_cp_cauchy_schwarz}):
-  \begin{equation}
-    c_1^{R^4} \ge 0, \qquad c_2^{R^4} \ge 0, \qquad (c_3^{R^4})^2 \le 4\, c_1^{R^4} c_2^{R^4}
-    \quad \Longleftrightarrow \quad \xi_1 \ge 0,\; \xi_2 \ge 0,\; \xi_3^2 \le 4\xi_1\xi_2.
-    \label{eq:r4-cone}
-  \end{equation}
-  \item \textbf{All-spin, all-mass $R^3$ vs.\ $R^4$ crossing-null ceiling} (\lean{gravity_cubic_sharp_13_15}, \lean{r3_sharp_13_15_uv_cutoff}): under $X_4 = X_{3,1} = 0$,
-  \begin{equation}
-    r \equiv \frac{(2\pi G) M^2 (\alpha_3^2 + \tilde\alpha_3^2)}{g_4} \le \frac{13}{15} \approx 0.8667
-    \quad \Longrightarrow \quad
-    M^2 \le \frac{13}{15}\, \frac{g_4}{(2\pi G)(\alpha_3^2 + \tilde\alpha_3^2)}.
-    \label{eq:r3-13-15}
-  \end{equation}
-  \item \textbf{$D^4 R^4$ crossing-null bounds} (\lean{gravity_g6prime_upper_bound}, \lean{gravity_g6prime_lower_bound}): under $X_4 = 0$,
-  \begin{equation}
-    -\frac{90}{11}\, g_6 \le g_6' \le 6\, g_6.
-    \label{eq:g6prime}
-  \end{equation}
+  \item \textbf{Quartic $R^4$ causality cone} (\lean{r4_c1_nonneg}, \lean{r4_c2_nonneg}, \lean{r4_cp_cauchy_schwarz}): $\xi_1 \ge 0$, $\xi_2 \ge 0$, and $\xi_3^2 \le 4\xi_1\xi_2$.
+  \item \textbf{All-spin $R^3$ vs.\ $R^4$ ceiling} (\lean{gravity_cubic_sharp_13_15}): under $X_4 = X_{3,1} = 0$, $r \equiv \frac{(2\pi G) M^2 (\alpha_3^2 + \tilde\alpha_3^2)}{g_4} \le \frac{13}{15} \approx 0.8667$.
+  \item \textbf{$D^4 R^4$ crossing-null bounds} (\lean{gravity_g6prime_upper_bound}, \lean{gravity_g6prime_lower_bound}): $-\frac{90}{11}\, g_6 \le g_6' \le 6\, g_6$.
 \end{enumerate}
 \end{theorem}
 
-Beyond the analytic two-null Lean~4 bound $r \le 13/15$, our exact rational Bernstein replay certificate in \texttt{results/phase6\_lean\_certs.json} (\texttt{gravity\_continuum\_cubic\_degree\_6\_crossed}, $3{,}836$ exact rational Bernstein coefficients covering all spins $J$ and all masses $m \ge M$ via compactified bidegree $(6,12)$ patches for $J \ge 16$) proves the sharper all-spin ceiling
-\begin{equation}
-  r \le \frac{723649}{1000000} = 0.723649,
-  \label{eq:r3-sharp}
-\end{equation}
-which improves the numerical bound $0.72399$ of Chiang et al.~\cite{Chiang2022} (Eq.~3.13) by $0.000341$ and is bracketed from below by an explicit positive degree-$6$ moment witness at $r = 0.72146829$.
+Sharpening $r \le 13/15$, our exact rational Bernstein replay certificate (\lean{results/phase6_lean_certs.json}, $3{,}836$ Bernstein coefficients covering all spins and masses) proves $r \le \frac{723649}{1000000} = 0.723649$, improving Chiang et al.~\cite{Chiang2022} Eq.~(3.13) ($0.72399$) by $0.000341$ and bracketed from below by a positive degree-$6$ moment witness at $r = 0.72146829$. Table~\ref{tab:4d-benchmarks} compiles our $100$-digit verified tree-level string and 1-loop massive matter benchmarks (Standard Model 1-loop scales: $\leff(e^-) = 8.80 \times 10^{-15}\text{ m}$, $\leff(\nu, 0.05\text{ eV}) = 2.81 \times 10^{-11}\text{ m}$).
 
-\subsection{Unconditional Infinite-Tower 4D IR-Regulated Quantum Gravity Bounds}
-\label{sec:unconditional-4d}
-
-Extending the unconditional infinite-tower methodology of Section~\ref{sec:unconditional} down to $D = 4$ encounters a fundamental infrared obstruction. Using Weber's integral and Mehler--Heine asymptotics $P_J(1-2p^2/m^2) \to J_0(bp)$, our analytic theory study (\texttt{theory/unconditional\_4d\_ir.md}, $41/41$ checks in \texttt{verify\_uncond\_4d.py}) proved an elementary \textbf{4D hard-cutoff no-go theorem}: no $L^1$ smearing weight $\psi(p)$ supported on $[m_{\mathrm{IR}}, M]$ with $m_{\mathrm{IR}} > 0$---indeed, no weight with $\psi(p) = o(p)$ as $p \to 0$---can remain nonnegative for all spins $J \ge 0$ and all masses $m \ge M$ in $D=4$. Consequently, any all-spin 4D weight must scale at least linearly ($\psi(p) \sim c\,p$ as $p \to 0$), which makes $\int_0^1 \psi(p)/p^2\,\dd p = \infty$ for an unregulated $1/p^2$ pole and proves that an IR-regulated graviton-pole hypothesis $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$ extending down to $p=0$ is mathematically unavoidable.
-
-While an earlier paper proof of an $O(p^1)$ logarithmic functional relied on non-elementary $\RR^3$ Fourier analysis and Bessel addition theorems, \lean{GravBootstrap/Unconditional4D.lean} ($4{,}655$ LOC, $84$ declarations, $71$ theorems/lemmas, $24$ exported flagship theorems) solves this open problem \emph{completely elementarily inside Lean~4}---with zero Askey--Schoenberg theorem, zero Bessel or Hankel functions, zero \texttt{hpos} assumptions, and zero finite-spin cap---via a 3D Euclidean ball self-convolution identity for Legendre polynomials $P_J(x) = \lean{gegenbauerP 4 J x}$ (\lean{ball4D_identity}):
-\begin{equation}
-  \int_{0}^{2R} \frac{1}{24}(2R - r)^2(4R + r)\, r\, P_J\!\left(1 - \frac{r^2}{2}\right)\dd r
-  = \int_{1-R}^{1+R} \rho^2 \left(\int_{\frac{\rho^2 + 1 - R^2}{2\rho}}^{1} P_J(x)\,\dd x\right)^2 \dd\rho \ge 0
-  \label{eq:ball4d-identity}
-\end{equation}
-for every $J \in \NN$ and $0 < R < 1$. Choosing the $O(p^1)$ wavepacket atom $w_{4\mathrm{D}}(p) = p(1-p)^2(1+p/2)$ with $w_{G,4\mathrm{D}} = \frac{82}{51} w_{4\mathrm{D}}$ and $w_{0,4\mathrm{D}} = w_{4\mathrm{D}}$ ($\int_0^1 w_{0,4\mathrm{D}}(p)\,\dd p = \frac{1}{10}$, centered moment $\int_0^1 w_{4\mathrm{D}}(p)(p^2 - \frac{3}{14})\,\dd p = 0$) yields unconditional all-spin, all-mass kernel positivity (\lean{gravKernel4D_nonneg}) and termwise integration on infinite 4D UV towers:
-
-\begin{theorem}[Unconditional Infinite-Tower 4D IR-Regulated Quantum Gravity Bounds; \lean{Unconditional4D.lean}]
-\label{thm:unconditional-4d}
-Let $T : \lean{InfiniteLevelTower 4}$ be an infinite convergent 4D UV tower above mass gap $M > 0$ obeying the pointwise improved-$B_0$ sum rule $\sum_n \gamma_n(p) = g_0$ and an IR-regulated graviton-pole sum rule $\sum_n \beta_n(p) = \mathcal{P}_{\mathrm{IR}}(p)$ with $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$ for every $p \in (0,1)$ (where $\varepsilon = m_{\mathrm{IR}}/M \in (0,1]$, covering both a massive graviton $1/(p^2+\varepsilon^2)$ and a sharp cutoff $\frac{1}{p^2}\mathbf{1}_{p \ge \varepsilon}$), together with $L^1$ level summability. Then, with zero external kernel-positivity assumptions:
-\begin{enumerate}
-  \item \textbf{Sharp envelope} (\lean{unconditional_4d_ir_g0_bound_sharp}):
-  \begin{equation}
-    0 \le g_0 \le \frac{820}{51}\left(\log\frac{1}{\varepsilon} - \frac{5}{6} + \varepsilon - \frac{1}{15}\varepsilon^3\right).
-    \label{eq:4d-sharp}
-  \end{equation}
-  \item \textbf{General dimensionful bound} (\lean{unconditional_4d_ir_g0_bound_dimensionful}):
-  \begin{equation}
-    0 \le \frac{g_0 M^6}{8\pi G} \le \frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}} + \frac{82}{51},
-    \label{eq:4d-dimful}
-  \end{equation}
-  whose leading logarithmic coefficient $\frac{820}{51} \approx 16.0784$ is \textbf{$31\%$ sharper} than our earlier conditional $70/3 \approx 23.3333$ bound in \lean{GravityCert.lean}.
-  \item \textbf{Zero-offset pure logarithm} (\lean{unconditional_4d_ir_g0_bound_pure_log}, \lean{unconditional_4d_sharp_cutoff_g0_bound}): $0 \le g_0 \le \frac{820}{51}\log(1/\varepsilon)$ for all $0 < \varepsilon \le 5/6$ under general $\mathcal{P}_{\mathrm{IR}} \le \min(1/p^2, 1/\varepsilon^2)$, and for \emph{all} $0 < \varepsilon < 1$ under a sharp cutoff $\frac{1}{p^2}\mathbf{1}_{p \ge \varepsilon}$.
-  \item \textbf{Formal non-vacuity witnesses:} \lean{vs_truncated_pole_le_min} proves that the exact $N$-level Virasoro--Shapiro truncated graviton pole satisfies $\mathcal{P}_N^{\mathrm{VS}}(p) \le \min(1/p^2, 2H_N)$, and \lean{witness_4d_infinite_tower} constructs an explicit genuinely infinite 4D tower satisfying all hypotheses.
-\end{enumerate}
-\end{theorem}
-
-\subsection{4D Tree-Level String and 1-Loop Standard Model Benchmarks}
-
-Table~\ref{tab:4d-benchmarks} compiles our exact $100$-digit verified benchmarks for 4D tree-level string theories and minimally coupled 1-loop massive matter species ($s = 0, \frac{1}{2}, 1, \frac{3}{2}, 2$), reconciling~\cite{Bern2021,CaronHuot2022}. Every physical species sits strictly inside the causality cones of Theorem~\ref{thm:4d-gravity}. For the bosonic string, we explicitly record both conventions for $\hat g_4$: unsubtracted $\hat g_4^{\mathrm{unsub}} = 0$, whereas subtracting the crossed all-plus tachyon poles (exact residue $-1$ at $s=-1$, per~\cite{Bern2021} Eq.~(6.7)) shifts $\hat g_4^{\mathrm{tach.\ sub.}}/(8\pi G) = +1$, giving $|\hat g_4|/g_4 = r = 1/(3+2\zeta(3)) \approx 0.185044 \ll 0.723649$. Converting the Standard Model 1-loop pure-gravity couplings to physical EFT lengths $\leff = (|\alpha_3|/6)^{1/4}$ and $\lqeft = ((\alpha_4+\alpha_4')/4)^{1/6}$ gives $\leff(e^-) = 8.80 \times 10^{-15}\text{ m}$, $\lqeft(e^-) = 5.45 \times 10^{-17}\text{ m}$, and for a $0.05\text{ eV}$ Dirac neutrino $\leff(\nu) = 2.81 \times 10^{-11}\text{ m}$ ($2.37 \times 10^{-11}\text{ m}$ Majorana), $\lqeft(\nu) = 1.18 \times 10^{-12}\text{ m}$---confirming that Standard Model 1-loop gravity is unobservable in astrophysical gravitational-wave detectors.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Exact 4D non-supersymmetric tree-level string ($M=1, 8\pi G=1$) and 1-loop massive matter benchmarks ($M=2m$, per~\cite{Bern2021,CaronHuot2022}, verified to $10^{-35}\text{--}10^{-67}$ in \texttt{phase6\_sm\_benchmarks.py}, $139/139$ pass). All models satisfy every 4D causality bound.}
 \label{tab:4d-benchmarks}
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \multicolumn{7}{l}{\textbf{Panel A: 4D Tree-Level String Amplitudes ($M = 1,\; 8\pi G = 1$)}} \\
@@ -432,121 +373,153 @@ Massive Proca ($s=1$, $Z^0$) & $3$ & $+1/1680$ & $31/3150$ & $+1/630$ & $+5/31$ 
 Massive gravitino ($s=\frac{3}{2}$) & $4$ & $-1/1260$ & $419/6300$ & $-2/945$ & $-40/1257$ & $5021/5035$ \\
 Massive spin-$2$ ($s=2$) & $5$ & $+1/1008$ & $5399/3150$ & $+1/378$ & $+25/16197$ & $64799/64777$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\subsection{Our Actual 4D Universe: Real 1-Loop QED + Gravity (Einstein--Maxwell)}
+\subsection{Unconditional Infinite-Tower 4D IR-Regulated Bounds}
+\label{sec:unconditional-4d}
 
-Below $m_e = 0.511\text{ MeV}$, the effective Lagrangian of our universe's photon-graviton sector in Heaviside--Lorentz units~\cite{Henriksson2022,DongJeongPomarol2025} is
+Extending Section~\ref{sec:unconditional} to $D=4$ encounters a fundamental infrared obstruction proved via Weber's integral and Mehler--Heine asymptotics $P_J(1-2p^2/m^2) \to J_0(bp)$ (\lean{theory/unconditional_4d_ir.md}, $41/41$ checks): no $L^1$ weight supported on $[m_{\mathrm{IR}}, M]$ with $m_{\mathrm{IR}} > 0$ (or with $\psi(p) = o(p)$ as $p \to 0$) can remain positive for all $J \ge 0$ and $m \ge M$ in $D=4$. Thus $\psi(p) \sim c\,p$ and an IR-regulated graviton pole $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$ ($\varepsilon = m_{\mathrm{IR}}/M$) down to $p=0$ are unavoidable.
+
+Solving the open problem of an \emph{elementary} all-mass proof of an $O(p^1)$ logarithmic wavepacket inside Lean~4---with zero Askey--Schoenberg theorem, zero Bessel/Hankel functions, zero \texttt{hpos}, and zero spin cap---\lean{Unconditional4D.lean} ($4{,}655$ LOC, $71$ theorems/lemmas, $25$ exported flagship theorems) proves the 3D Euclidean ball self-convolution identity (\lean{ball4D_identity}) for Legendre polynomials $P_J(x) = \lean{gegenbauerP 4 J x}$:
 \begin{equation}
-  \cL_{\mathrm{EM}} = \sqrt{-g}\left[
-    \frac{\Mpl^2}{2} R - \frac{1}{4} F_{\mu\nu} F^{\mu\nu}
-    + \alpha_1 (F^2)^2 + \alpha_2 (F\tilde F)^2
-    + \beta W_{\mu\nu\rho\sigma} F^{\mu\nu} F^{\rho\sigma} + \cdots
-  \right],
+  \int_{0}^{2R} \frac{1}{24}(2R - r)^2(4R + r)\, r\, P_J\!\left(1 - \frac{r^2}{2}\right)\dd r
+  = \int_{1-R}^{1+R} \rho^2 \left(\int_{\frac{\rho^2 + 1 - R^2}{2\rho}}^{1} P_J(x)\,\dd x\right)^2 \dd\rho \ge 0
+  \label{eq:ball4d-identity}
 \end{equation}
-with $c_1^{F^4} = 4\alpha_1$, $c_2^{F^4} = 4\alpha_2$, $16\alpha_1 = g_2 + f_2$, and $16\alpha_2 = g_2 - f_2$. Integrating out the electron yields the Euler--Heisenberg~\cite{HeisenbergEuler1936} and Drummond--Hathrell~\cite{DrummondHathrell1980,Bastianelli2012} couplings:
-\begin{equation}
-  c_1^{\mathrm{QED}} = \frac{2\alpha^2}{45 m_e^4}, \qquad
-  c_2^{\mathrm{QED}} = \frac{7\alpha^2}{90 m_e^4}, \qquad
-  \frac{c_2^{\mathrm{QED}}}{c_1^{\mathrm{QED}}} = \frac{7}{4}, \qquad
-  \beta_{\mathrm{HMRV}}^{\mathrm{QED}} = -\frac{\alpha}{720\pi m_e^2} = \frac{1}{2} c_{\mathrm{DH}},
-\end{equation}
-whereas scalar QED gives $\alpha_2^{\mathrm{sQED}}/\alpha_1^{\mathrm{sQED}} = 1/7$ (opposite-sign vacuum magnetic birefringence, $\Delta n^{\mathrm{sQED}} = -\frac{1}{2}\Delta n^{\mathrm{QED}}$). In \lean{RealWorld4D.lean}, we formally verify:
-\begin{itemize}
-  \item \lean{qed_satisfies_causal_cone} and \lean{sm_one_loop_benchmarks_strictly_causal}: real 1-loop QED ($|f_2|/g_2 = 3/11 < 1$) and Standard Model matter loops sit strictly inside the photon and gravity causal cones.
-  \item \lean{qed_gr_massive_matching_exact} and \lean{qed_gr_dh_physical_cauchy_schwarz}: for any collection of $N$ minimally coupled Dirac and complex scalar charged species,
-  \begin{equation}
-    \frac{g_4^{\mathrm{grav}}}{G^2} = \frac{3}{140}\frac{g_2^{F^4}}{\alpha^2} + \frac{1}{105}\frac{f_2^{F^4}}{\alpha^2},
-    \qquad
-    (\pi \beta_{\mathrm{loc}})^2 \le \frac{N}{23040} g_2^{F^4},
-  \end{equation}
-  saturated by identical scalars and satisfied with ratio $8/11 < 1$ by the electron.
-  \item \lean{em_screened_drummond_hathrell_bound} and \lean{mixed_fourth_arc_bound}: under the screened forward-and-$u=-1/4$ photon-graviton sum rules, $g_2 + \frac{1}{\Mpl^2(\mu^2+1/4)} + \frac{\beta^2}{\Mpl^2} \le \frac{89}{45}\bigl(g_2 + \frac{1}{\Mpl^2\mu^2}\bigr)$, which real-world QED satisfies with $49$ orders of magnitude of margin ($\beta^2 M^2 / (\Mpl^2 g_2) = 1.408 \times 10^{-49} \ll 44/45$). Meanwhile, the HMRV gravitational IR relaxation~\cite{Henriksson2022} ($g_{2,\min}^{\mathrm{HMRV}} = -3.503 \times 10^{-40}\text{ MeV}^{-4}$ at $\log(2m_e/H_0) = 89.46$) is $5.4 \times 10^{35}\times$ smaller than $g_2^{\mathrm{QED}} = 1.90911 \times 10^{-4}\text{ MeV}^{-4}$, our $36$-constraint coupled photon-graviton compatibility witness achieves $1.41 \times 10^{-109}$ residual (smallest Gram determinant $8.77 \times 10^{-21}$), and the low-energy light-by-light total cross section $\sigma_{\mathrm{tot}}(s) = \frac{7}{320\pi}(g_2^2 + 2 f_2^2)s^3 \to \frac{973}{10125\pi}\frac{\alpha^4 \omega^6}{m_e^8}$~\cite{KarplusNeuman1951} is symbolically verified alongside causality's bracket $g_2^2 \in [\frac{1}{3}, 1](g_2^2 + 2 f_2^2)$.
-\end{itemize}
+for all $J \in \NN$ and $0 < R < 1$. Using the $O(p^1)$ atom $w_{4\mathrm{D}}(p) = p(1-p)^2(1+p/2)$ with $w_{G,4\mathrm{D}} = \frac{82}{51}w_{4\mathrm{D}}$ and $w_{0,4\mathrm{D}} = w_{4\mathrm{D}}$ ($\int_0^1 w_{0,4\mathrm{D}} = \frac{1}{10}$), Lean~4 proves unconditionally for every infinite convergent 4D tower $T : \lean{InfiniteLevelTower 4}$ under $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$:
+\begin{align}
+  0 \le g_0 &\le \frac{820}{51}\left(\log\frac{1}{\varepsilon} - \frac{5}{6} + \varepsilon - \frac{1}{15}\varepsilon^3\right)
+  && (\lean{unconditional_4d_ir_g0_bound_sharp}), \label{eq:4d-sharp} \\
+  0 \le \frac{g_0 M^6}{8\pi G} &\le \frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}} + \frac{82}{51}
+  && (\lean{unconditional_4d_ir_g0_bound_dimensionful}), \label{eq:4d-dimful}
+\end{align}
+whose leading constant $\frac{820}{51} \approx 16.0784$ is $31\%$ sharper than our earlier conditional $70/3$ bound, alongside pure zero-offset log bounds (\lean{unconditional_4d_ir_g0_bound_pure_log} for $\varepsilon \le 5/6$, \lean{unconditional_4d_sharp_cutoff_g0_bound} for all $0<\varepsilon<1$) and non-vacuity witnesses \lean{vs_truncated_pole_le_min} ($\mathcal{P}_N^{\mathrm{VS}}(p) \le \min(1/p^2, 2H_N)$) and \lean{witness_4d_infinite_tower}.
 
-%% ============================================================================
-\section{Falsifiable Black-Hole and Vacuum-Birefringence Predictions \& Experimental Reach}
-\label{sec:pheno}
+\subsection{Unconditional 4D Non-SUSY Spinning \texorpdfstring{$R^4$}{R4} and \texorpdfstring{$R^3$}{R3} Bounds}
+\label{sec:unconditional-4d-spinning}
 
-\subsection{Five Kernel-Verified Contrapositive Falsification Theorems}
-
-Mapping the 4D causality cone~\eqref{eq:r4-cone} and the $R^3$ ceiling~\eqref{eq:r3-13-15} through our sign-reconciled Schwarzschild perturbation formulas~\cite{Cardoso2018,deRham2020,Cano2021,Cano2025} ($R_g \equiv G M_{\mathrm{BH}}/c^2$, $r_g = 2 R_g$) and vacuum magnetic birefringence relations~\cite{HeisenbergEuler1936,PVLAS2020} produces five contrapositive experimental falsification theorems, all formally proved in \lean{RealWorld4D.lean} (Figure~\ref{fig:real-universe}):
-
-\begin{theorem}[Five Machine-Verified 4D Observational Causality Predictions; \lean{RealWorld4D.lean}]
-\label{thm:five-predictions}
-For any unitary, causal 4D non-supersymmetric pure-$R^4$ UV completion ($\alpha_3 = \tilde\alpha_3 = 0$, $\xi_i = \kappa c_i^{R^4}$, $\kappa > 0$) and any Schwarzschild black hole of gravitational radius $R_g > 0$, or any causal 4D photon EFT in a transverse magnetic field $B$:
+Directly applying the scalar ball atom $w_{4\mathrm{D}}$ to non-supersymmetric spin-$4$ scattering fails immediately ($d^5_{4,4}$ gives $-17/4095 < 0$). Moreover, without supersymmetry the standard forward-improved $g_4$ rule becomes negative at large $J$ in the $(+-)$ channel for \emph{every} weight choice. In \lean{theory/unconditional_4d_spinning.md} ($33/33$ checks) and \lean{GravBootstrap/Unconditional4DSpinning.lean} ($3{,}985$ LOC, $143$ declarations, $102$ theorems/lemmas, $29$ flagship theorems), we overcome both obstructions completely inside Lean~4:
 \begin{enumerate}
-  \item \textbf{Static quadrupole tidal Love numbers} (\lean{bh_love_number_positivity_prediction}, \lean{bh_love_forbidden_region_falsification}):
+  \item \textbf{Eight-step contiguous Jacobi carrier identity (\lean{spin4_carrier_legendre_expansion}):} Multiplying $P_k^{(0,8)}(1-2y)$ by the lowest spin-$4$ carrier $d^4_{4,4} = (1-y)^4$ (giving $(1-y)^8 P_k^{(0,8)}$ in the sum-rule measure) and applying the positive contiguous Jacobi relation eight times ($\beta = 8, 7, \dots, 1$) proves
   \begin{equation}
-    k_2^+ \ge 0, \qquad 7 k_2^- + 3 k_2^+ \ge 0, \qquad 147 (k_2^{\mathrm{mix}})^2 \le 40\, k_2^+(7 k_2^- + 3 k_2^+),
+    (1 - y)^8\, P_k^{(0,8)}(1 - 2y) = \sum_{i=0}^{8} e_{k,i}\, P_{k+i}(1 - 2y),
+    \qquad e_{k,i} > 0,\quad \sum_{i=0}^{8} e_{k,i} = 1,
+    \label{eq:spin4-carrier}
   \end{equation}
-  forbidding \textbf{$68.56\%$} of the $(k_2^+, k_2^-)$ plane (and the entire exterior of the 3D elliptic cone).
-  \item \textbf{$\ell=2$ QNM ringdown isospectrality splitting} (\lean{bh_ringdown_isospectrality_causal_bound}): for $(\Delta_{\mathrm{Re}}, \Delta_{\mathrm{Im}}) = (\frac{\mathrm{Re}(\omega_+-\omega_-)}{\mathrm{Re}\,\omega_{\mathrm{GR}}}, \frac{\mathrm{Im}(\omega_+-\omega_-)}{\mathrm{Im}\,\omega_{\mathrm{GR}}})$,
+  reducing non-SUSY spin-$4$ scattering directly to \lean{Unconditional4D.ball4D_atom_nonneg} via our elementary hat-mixture lemma (\lean{hat_mixture_identity}: any $W \in C^3[0,1]$ with $W(1)=W'(1)=0$, $W''(1) \ge 0$, and $W'' - p W''' \ge 0$ is a nonnegative mixture of rescaled ball atoms).
+  \item \textbf{Simultaneous $R^4$ and $R^3$ bounding:} Moving the $g_5$ subtraction onto the first $u$-derivative sum rule replaces the negative large-$J$ tail by a $J^2$-growing positive term while adding $+\lambda\cdot 2\pi G |\hat g_3|^2$ to the low-energy side, bounding $R^4$ and $R^3$ simultaneously.
+\end{enumerate}
+
+\begin{theorem}[Unconditional 4D Non-SUSY Spinning Bounds]
+\label{thm:unconditional-4d-spinning}
+For any infinite convergent 4D non-supersymmetric spinning UV tower above mass gap $M > 0$ obeying the $(+-)$ and $(++)$ fixed-$u$ sum rules under the IR-regulated pole hypothesis $\mathcal{P}_{\mathrm{IR}}(p) \le \min(1/p^2, 1/\varepsilon^2)$ ($\varepsilon = m_{\mathrm{IR}}/M$), with zero \texttt{hpos} assumptions and zero spin cap:
+\begin{enumerate}
+  \item \textbf{Baseline weights} ($\psi = p(1-p)^9$, $\psi_0 = p(1-p)^{10}$, $C = 23/18$; \lean{unconditional_4d_nonsusy_r4_bound}, \lean{unconditional_4d_nonsusy_r3_bound}):
   \begin{equation}
-    1585\,\Delta_{\mathrm{Re}} + 218\,\Delta_{\mathrm{Im}} \ge 0 \quad \land \quad 211\,\Delta_{\mathrm{Re}} + 23\,\Delta_{\mathrm{Im}} \ge 0,
+    0 \le (\alpha_4 + \alpha_4') M^6 \le \frac{506}{3}\log\frac{M}{m_{\mathrm{IR}}} + \frac{23}{15}, \qquad
+    0 \le \frac{(\alpha_3^2 + \tilde\alpha_3^2) M^8}{4} \le \frac{572}{5}\log\frac{M}{m_{\mathrm{IR}}} + \frac{26}{25}.
   \end{equation}
-  strictly forbidding the entire third quadrant ($\Delta_{\mathrm{Re}} < 0 \land \Delta_{\mathrm{Im}} < 0$). In the individual polar/axial planes, pure-even $R^4$ causality forbids \textbf{$81.84\%$} of $(\mathrm{Re}\,\delta\omega_2^+, \mathrm{Re}\,\delta\omega_2^-)$ and \textbf{$77.62\%$} of $(\delta\Gamma_2^+, \delta\Gamma_2^-)$.
-  \item \textbf{$R^3$ ringdown shift forces a UV mass ceiling} (\lean{ringdown_r3_forces_new_physics_scale}): any detected cubic shift $\delta\omega = \kappa_{\mathrm{QNM}}\alpha_3 / R_g^4 \ne 0$ mandates $g_4 > 0$ and
+  \item \textbf{Sharp certified weights} ($v = (1-p)^9(1+p)$, $u_0 = (1-p)^{10}(1+2p)$, $C = 11/10$; \lean{unconditional_4d_nonsusy_r4_bound_sharp}, \lean{unconditional_4d_nonsusy_r3_bound_sharp}):
   \begin{equation}
-    M^2 \le \frac{g_4 \kappa_{\mathrm{QNM}}^2}{(2\pi G) R_g^8 (\delta\omega)^2}
-    \quad \Longleftrightarrow \quad
-    M_{\mathrm{new}} \le \frac{2\sqrt{r_{\max}}}{3}\, \frac{\lqeft^3}{\leff^4},
+    0 \le (\alpha_4 + \alpha_4') M^6 \le \frac{9438}{85}\log\frac{M}{m_{\mathrm{IR}}} + \frac{1001}{850}, \qquad
+    0 \le \frac{(\alpha_3^2 + \tilde\alpha_3^2) M^8}{4} \le \frac{6006}{61}\log\frac{M}{m_{\mathrm{IR}}} + \frac{637}{610},
+    \label{eq:4d-spinning-sharp}
   \end{equation}
-  where $\frac{2\sqrt{r_{\max}}}{3} = 0.6206$ (Lean~4 $r_{\max} = 13/15$) or $0.5671$ (exact Bernstein replay $r_{\max} = 723649/1000000$).
-  \item \textbf{Vacuum magnetic birefringence positivity} (\lean{vacuum_birefringence_positivity_prediction}, \lean{qed_vacuum_birefringence_exact}):
-  \begin{equation}
-    n_\perp - 1 \ge 0 \quad \land \quad n_\parallel - 1 \ge 0
-    \qquad (\text{\textbf{75.0\%} of the } (n_\parallel-1, n_\perp-1)\text{ plane forbidden}),
-  \end{equation}
-  with exact 1-loop QED values $n_\parallel^{\mathrm{QED}} - n_\perp^{\mathrm{QED}} = \frac{2\alpha^2 B^2}{15 m_e^4} = 3.9740 \times 10^{-24}\text{ T}^{-2}\cdot B^2$ and $(n_\parallel^{\mathrm{QED}}-1)/(n_\perp^{\mathrm{QED}}-1) = 7/4$.
-  \item \textbf{Schwarzschild horizon, Hawking temperature, and shadow causality} (\lean{bh_horizon_temp_shadow_causality}):
-  \begin{equation}
-    \frac{\delta r_H}{r_g} \le 0, \qquad
-    \frac{\delta T_H}{T_{\mathrm{GR}}} \ge 0, \qquad
-    \frac{\delta\Omega_{\mathrm{LR}}}{\Omega_{\mathrm{LR}}} = -\frac{\delta b_c}{b_c} \ge 0, \qquad
-    5\frac{\delta T_H}{T_{\mathrm{GR}}} + 4\frac{\delta r_H}{r_g} = 0.
-  \end{equation}
+  accompanied by the concrete genuinely infinite spinning non-vacuity witness \lean{witness_4d_spinning_tower} with $0 < g_4$ and $0 < c_3$.
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[t]
+\subsection[Real 1-Loop QED + Gravity and Black-Hole WGC]{Real 1-Loop QED + Gravity and Lean~4 Proof of the Black-Hole WGC}
+\label{sec:wgc}
+
+Below $m_e = 0.511\text{ MeV}$, the 4D Einstein--Maxwell EFT~\cite{Henriksson2022,DongJeongPomarol2025} is
+\begin{align}
+  \cL_{\mathrm{EM}} &= \sqrt{-g}\biggl[
+    \frac{\Mpl^2}{2} R - \frac{1}{4} F^2 + a_1 (F^2)^2 + a_2 (F\tilde F)^2 + a_3 F^2(F\tilde F) \nonumber \\
+    &\qquad\qquad + \beta_{\mathrm{Weyl}} W_{\mu\nu\rho\sigma} F^{\mu\nu} F^{\rho\sigma}
+    + \frac{\Mpl^2}{2}\bigl(\xi_1\cC^2 + \xi_2\tilde\cC^2 + \xi_3\cC\tilde\cC\bigr)
+  \biggr],
+\end{align}
+with $c_i = 4 a_i$, $16 a_1 = g_2 + f_2$, $16 a_2 = g_2 - f_2$, and $\beta_{\mathrm{Weyl}} = -c_{\mathrm{DH}} = -2\beta_{\mathrm{HMRV}}$. In \lean{RealWorld4D.lean}, we verify real 1-loop QED ($c_1^{\mathrm{QED}} = \frac{2\alpha^2}{45 m_e^4}$, $c_2^{\mathrm{QED}} = \frac{7\alpha^2}{90 m_e^4}$, $c_2/c_1 = 7/4$, $|f_2|/g_2 = 3/11 < 1$; scalar QED gives $1/7$ with opposite-sign birefringence), exact QED--GR matching $g_4^{\mathrm{grav}}/G^2 = \frac{3}{140}g_2/\alpha^2 + \frac{1}{105}f_2/\alpha^2$ (\lean{qed_gr_massive_matching_exact}), screened Drummond--Hathrell positivity ($49$ orders of magnitude headroom for QED), the Karplus--Neuman cross section $\sigma_{\mathrm{tot}}(s) = \frac{7}{320\pi}(g_2^2 + 2 f_2^2)s^3$~\cite{KarplusNeuman1951}, and a $36$-constraint coupled photon-graviton compatibility witness ($1.41 \times 10^{-109}$ residual).
+
+Building directly on \lean{RealWorld4D.lean} and prior black-hole WGC physics~\cite{CheungRemmen2014,CheungLiuRemmen2018,HamadaNoumiShiu2018,CheungLiuRemmen2019,GoonPenco2019,ArkaniHamedHuangLiuRemmen2022}, \lean{GravBootstrap/WGC.lean} ($1{,}208$ LOC, $52$ declarations, $24$ theorems/lemmas; cross-checked by $64/64$ checks in \texttt{phase8\_wgc\_verify.py}) delivers the \textbf{first machine-verified formal proof of the Black-Hole Weak Gravity Conjecture in Lean~4}:
+
+\begin{theorem}[Machine-Verified Black-Hole Weak Gravity Conjecture; \lean{WGC.lean}]
+\label{thm:wgc}
+For a 4D dyonic Reissner--Nordstr\"om black hole of charge angle $\theta$, extremal radius $r_0$, and outer/inner horizons $0 \le r_- < r_+$, the leading EFT extremality shift (encoded algebraically in \lean{WGC.lean} and independently derived from the perturbed Einstein--Maxwell equations, Reall--Santos Euclidean action, and Wald entropy in \texttt{python/track2/phase8\_wgc\_verify.py}) is
+\begin{equation}
+  \frac{\Delta(Q/M)_{\mathrm{ext}}}{(Q/M)_0}
+  = \frac{2\Mpl^2}{5 r_0^2}\Bigl[c_1\cos^2(2\theta) + c_2\sin^2(2\theta) + c_3\cos(2\theta)\sin(2\theta)
+    - \frac{\beta_{\mathrm{Weyl}}}{\Mpl^2}\cos(2\theta)\Bigr]
+    + \frac{64}{715}\frac{\xi_1}{r_0^6}.
+  \label{eq:wgc-master}
+\end{equation}
+The Lean~4 kernel formally proves:
+\begin{enumerate}
+  \item \textbf{Goon--Penco / Cheung--Liu--Remmen equivalence} (\lean{wgc_goon_penco_identity}, \lean{wgc_entropy_extremality_equiv}): $\Delta(Q/M)_{\mathrm{ext}} \ge 0 \iff \Delta S_{\mathrm{ext}} \ge 0 \iff \Delta M_{\mathrm{ext}} \le 0$.
+  \item \textbf{Unconditional pure-$F^4$ and pure-$R^4$ dyonic WGC and all-charge Wald entropy positivity} (\lean{wgc_pure_f4_dyonic_unconditional}, \lean{wgc_r4_gravity_contribution}, \lean{wgc_combined_f4_r4_unconditional}, \lean{r4EntropyPoly_pos}): causal $F^4$ ($c_1, c_2 \ge 0, c_3^2 \le 4c_1c_2$) and causal $R^4$ ($\xi_1 \ge 0$) each unconditionally enforce $\Delta(Q/M)_{\mathrm{ext}} \ge 0$ for every dyonic angle $\theta$. Moreover, for \emph{all} non-extremal charges $0 \le r_- < r_+$, the pure-$R^4$ Wald entropy polynomial
+  \begin{equation}
+    P_4(r_+, r_-) = 367(r_+ - r_-)^4 + 196 r_+(r_+ - r_-)^3 + 96 r_+^2(r_+ - r_-)^2 + 40 r_+^3(r_+ - r_-) + 16 r_+^4 > 0
+  \end{equation}
+  proves $\Delta S_{\mathrm{Wald}}|_{R^4} \ge 0$ globally (reducing to $+\frac{1}{4}\xi_1/R^6$ at Schwarzschild and $+\frac{64}{715}\xi_1/r_0^6$ at extremality).
+  \item \textbf{Exact necessary-and-sufficient $F^4 + W F^2$ dyonic criterion and honest $R F^2$ violation witness} (\lean{wgc_einstein_maxwell_dyonic_iff}, \lean{wgc_rf2_violation_witness}): for $c_3 = 0$ and $\gamma = \beta_{\mathrm{Weyl}}/\Mpl^2$, all-angle dyonic WGC holds \emph{if and only if} $(c_1 \le 2c_2 \land |\gamma| \le c_1) \lor (2c_2 < c_1 \land \gamma^2 \le 4c_2(c_1-c_2))$; we also construct an explicit intermediate-angle violation witness ($c_1=7, c_2=1, \gamma=5$: electric $+2 > 0$, magnetic $+12 > 0$, $45^\circ$ dyon $+1 > 0$, yet $\cos(2\theta) = 5/12$ gives $-1/24 < 0$) and verify that an unconstrained $R F^2$ coupling can violate WGC.
+  \item \textbf{Real-world QED and Standard Model WGC} (\lean{wgc_real_universe_qed_and_sm}, \lean{wgc_multi_species_qed_gr_bound}): all-angle dyonic WGC holds strictly for 1-loop Spinor QED whenever $z > \sqrt{6}$ (electron $z_e = 2.04 \times 10^{21}$, muon $9.87 \times 10^{18}$, tau $5.87 \times 10^{17}$), Scalar QED whenever $z > 4.0052$, SM $W^\pm$ bosons, and arbitrary minimally coupled Dirac+scalar mixtures obeying $z_i^2 \ge 321/20$.
+\end{enumerate}
+\end{theorem}
+
+%% ============================================================================
+\section[Falsifiable Black-Hole, Kerr, Birefringence, and DESI Predictions]{Falsifiable Black-Hole, Spinning Kerr, Vacuum-Birefringence, and DESI Cosmology Predictions}
+\label{sec:pheno}
+
+\subsection{Five Kernel-Verified Schwarzschild and Vacuum-Birefringence Theorems}
+
+Mapping Theorem~\ref{thm:4d-gravity} through our sign-reconciled Schwarzschild perturbation formulas~\cite{Cardoso2018,deRham2020,Cano2021,Cano2025} ($R_g \equiv G M_{\mathrm{BH}}/c^2$, $r_g = 2 R_g$) and vacuum magnetic birefringence relations~\cite{HeisenbergEuler1936,PVLAS2020} yields five contrapositive falsification theorems formally proved in \lean{RealWorld4D.lean} (Figure~\ref{fig:real-universe}, Table~\ref{tab:causal-wedges}):
+\begin{enumerate}
+  \item \textbf{Static quadrupole Love numbers} (\lean{bh_love_number_positivity_prediction}): $k_2^+ \ge 0$, $7 k_2^- + 3 k_2^+ \ge 0$, and $147(k_2^{\mathrm{mix}})^2 \le 40 k_2^+(7 k_2^- + 3 k_2^+)$ (forbidding $68.56\%$ of $(k_2^+, k_2^-)$).
+  \item \textbf{Schwarzschild $\ell=2$ QNM isospectrality} (\lean{bh_ringdown_isospectrality_causal_bound}): $1585\Delta_{\mathrm{Re}} + 218\Delta_{\mathrm{Im}} \ge 0$ and $211\Delta_{\mathrm{Re}} + 23\Delta_{\mathrm{Im}} \ge 0$ (third quadrant strictly forbidden; $81.85\%$ of $(\mathrm{Re}\,\delta\omega_2^+, \mathrm{Re}\,\delta\omega_2^-)$ and $78.45\%$ of $(\delta\Gamma_2^+, \delta\Gamma_2^-)$ forbidden in Cano et al.~\cite{Cano2021}).
+  \item \textbf{$R^3$ shift mandates a UV mass ceiling} (\lean{ringdown_r3_forces_new_physics_scale}): $\delta\omega = \kappa_{\mathrm{QNM}}\alpha_3/R_g^4 \ne 0 \implies g_4 > 0$ and $M_{\mathrm{new}} \le \frac{2\sqrt{r_{\max}}}{3}\lqeft^3/\leff^4$ ($0.6206$ for $r_{\max}=13/15$, $0.5671$ for $r_{\max}=723649/1000000$).
+  \item \textbf{Vacuum magnetic birefringence} (\lean{vacuum_birefringence_positivity_prediction}, \lean{qed_vacuum_birefringence_exact}): $n_\perp - 1 \ge 0$ and $n_\parallel - 1 \ge 0$ ($75.0\%$ forbidden; QED $\Delta n/B^2 = 3.9740\times 10^{-24}\text{ T}^{-2}$, ratio $7/4$).
+  \item \textbf{Horizon, Hawking temperature, and shadow} (\lean{bh_horizon_temp_shadow_causality}): $\delta r_H/r_g \le 0$, $\delta T_H/T_{\mathrm{GR}} \ge 0$, $\delta\Omega_{\mathrm{LR}}/\Omega_{\mathrm{LR}} = -\delta b_c/b_c \ge 0$, and $5\delta T_H/T_{\mathrm{GR}} + 4\delta r_H/r_g = 0$.
+\end{enumerate}
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{../plots/phase6_real_universe_islands.png}
-  \caption{Real-world 4D non-supersymmetric causality cones and experimental projections: pure-gravity $(x, y, r)$ bounds with string and SM 1-loop benchmarks, Schwarzschild static quadrupole Love-number wedge ($68.56\%$ forbidden), $\ell=2$ QNM ringdown exclusion cones ($81.84\%$ and $77.62\%$ forbidden), and vacuum magnetic birefringence causal quadrant ($75.0\%$ forbidden) with QED and PVLAS/VMB@CERN/HiBEF targets.}
+  \includegraphics[width=0.88\textwidth]{../plots/phase6_real_universe_islands.png}
+  \caption{Real-world 4D non-supersymmetric causality cones and experimental projections: pure-gravity $(x, y, r)$ bounds with string and SM 1-loop benchmarks, Schwarzschild static quadrupole Love-number wedge ($68.56\%$ forbidden), $\ell=2$ QNM ringdown exclusion cones ($81.85\%$ and $78.45\%$ forbidden), and vacuum magnetic birefringence causal quadrant ($75.0\%$ forbidden).}
   \label{fig:real-universe}
 \end{figure}
 
-Table~\ref{tab:causal-wedges} summarizes the exact parameter maps and forbidden area fractions of these observable wedges. Notice that Type~II superstring theory ($\xi_1 = \xi_2$, $\hat g_4 = 0$) cancels the $\ell^2$-growing eikonal birefringence identically ($1152\,\epsilon_1^{\mathrm{CKMS}} = 4608\,\epsilon_2^{\mathrm{CKMS}}$) while retaining a finite-$\ell=2$ sub-eikonal split ($k_2^-/k_2^+ = 1/21$).
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Exact pure-$R^4$ Schwarzschild observable maps ($R_g = G M_{\mathrm{BH}}/c^2$) and vacuum-birefringence causal cones proved in \lean{RealWorld4D.lean}.}
+\caption{Exact pure-$R^4$ Schwarzschild observable maps ($R_g = G M_{\mathrm{BH}}/c^2$) and vacuum-birefringence causal cones. Rows~3--6 (plus the CKMS isospectrality splitting) are formally proved in \lean{RealWorld4D.lean}; Rows~1--2 are Python-verified Schwarzschild projections of Cano et al.~\cite{Cano2021} (\texttt{phase6\_sm\_benchmarks.py}), while the $\chi=0$ frequency-pair cone of Cano et al.~\cite{Cano2024_Kerr} is proved in \lean{SpinningKerr.lean}.}
 \label{tab:causal-wedges}
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Observable Plane} & \textbf{EFT Response Map} & \textbf{Causal Cone ($\xi_1,\xi_2 \ge 0,\; \xi_3^2 \le 4\xi_1\xi_2$)} & \textbf{Forbidden} \\
 \midrule
-QNM Real Shift $(R_g\,\mathrm{Re}\,\delta\omega_2^+, R_g\,\mathrm{Re}\,\delta\omega_2^-)$ & $(-0.172\xi_1,\; -0.079\xi_1 - 0.207\xi_2)/R_g^6$ & $\mathrm{Re}\,\delta\omega_2^+ \le 0,\; \mathrm{Re}\,\delta\omega_2^- \le 0.4593\,\mathrm{Re}\,\delta\omega_2^+$ & $\mathbf{81.84\%}$ \\
-QNM Damping $(R_g\,\delta\Gamma_2^+, R_g\,\delta\Gamma_2^-)$ & $(+0.245\xi_1,\; +0.054\xi_1 + 0.354\xi_2)/R_g^6$ & $\delta\Gamma_2^+ \ge 0,\; \delta\Gamma_2^- \ge 0.2204\,\delta\Gamma_2^+$ & $\mathbf{77.62\%}$ \\
+QNM Real Shift $(R_g\,\mathrm{Re}\,\delta\omega_2^+, R_g\,\mathrm{Re}\,\delta\omega_2^-)$ & $(-0.172\xi_1,\; -0.079\xi_1 - 0.207\xi_2)/R_g^6$ & $\mathrm{Re}\,\delta\omega_2^+ \le 0,\; \mathrm{Re}\,\delta\omega_2^- \le 0.4593\,\mathrm{Re}\,\delta\omega_2^+$ & $\mathbf{81.85\%}$ \\
+QNM Damping $(R_g\,\delta\Gamma_2^+, R_g\,\delta\Gamma_2^-)$ & $(+0.245\xi_1,\; +0.054\xi_1 + 0.354\xi_2)/R_g^6$ & $\delta\Gamma_2^+ \ge 0,\; \delta\Gamma_2^- \ge 0.2204\,\delta\Gamma_2^+$ & $\mathbf{78.45\%}$ \\
 2D Love Numbers $(k_2^+, k_2^-)$ & $(\frac{1008}{25}\xi_1,\; -\frac{432}{25}\xi_1 + \frac{96}{5}\xi_2)/R_g^6$ & $k_2^+ \ge 0 \;\land\; 7k_2^- + 3k_2^+ \ge 0$ & $\mathbf{68.56\%}$ \\
 3D Parity-Odd Love $(k_2^+, k_2^-, k_2^{\mathrm{mix}})$ & $k_2^{\mathrm{mix}} = -\frac{96}{5}\xi_3/R_g^6$ & $147(k_2^{\mathrm{mix}})^2 \le 40\, k_2^+(7k_2^- + 3k_2^+)$ & Cone ext. \\
-Vacuum Birefringence $(n_\parallel-1, n_\perp-1)$ & $(16\alpha_2 B^2,\; 16\alpha_1 B^2)$ & $n_\parallel - 1 \ge 0 \;\land\; n_\perp - 1 \ge 0$ & $\mathbf{75.00\%}$ \\
+Vacuum Birefringence $(n_\parallel-1, n_\perp-1)$ & $(16 a_2 B^2,\; 16 a_1 B^2)$ & $n_\parallel - 1 \ge 0 \;\land\; n_\perp - 1 \ge 0$ & $\mathbf{75.00\%}$ \\
 Horizon / Temp / Shadow & $(-\frac{5}{8}, +\frac{1}{2}, -\frac{832}{19683})\xi_1/R_g^6$ & $\delta r_H \le 0,\; \delta T_H \ge 0,\; \delta b_c \le 0,\; 5\frac{\delta T_H}{T} + 4\frac{\delta r_H}{r_g}=0$ & Half-line \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Honest Experimental Sensitivity Budget: Arena A (GW) and Arena B (VMB/Colliders)}
 
-Table~\ref{tab:experimental-reach} presents our quantitative experimental reach across gravitational-wave black-hole spectroscopy and optical/collider/astrophysical photon probes.
+Table~\ref{tab:experimental-reach} summarizes the detector reach across gravitational-wave observatories and photon experiments. If ET+CE measures $\leff = 2.0\text{ km}$ alongside $\lqeft \le 3.0\text{ km}$, Theorem~\ref{thm:4d-gravity} mandates new $J \ge 4$ UV states below $M_{\mathrm{new}} \le 2.07 \times 10^{-10}\text{ eV}$ ($\lambda_{\mathrm{new}} \ge 0.955\text{ km}$ at $r_{\max}=13/15$, or $1.89 \times 10^{-10}\text{ eV}$ at $r_{\max}=723649/1000000$).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Quantitative experimental sensitivity budget for 4D gravitational-wave black-hole observables (Arena~A) and vacuum birefringence / light-by-light probes (Arena~B).}
 \label{tab:experimental-reach}
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
 \multicolumn{5}{l}{\textbf{Arena A: Gravitational-Wave Ringdown \& Tidal Love Numbers}} \\
@@ -573,25 +546,25 @@ ATLAS / CMS~\cite{ATLAS2020,CMS2024} & Pb+Pb $5.02\text{ TeV}$; pp $13\text{ TeV
 IXPE (4U 0142+61)~\cite{Taverna2022} & $2\text{--}8\text{ keV}$, $r_{\mathrm{pl}}\sim 300\text{ km}$ & Weak-field $B/B_c \approx 1.9\times 10^{-4}$ & $\Delta\phi_{\mathrm{QED}} \approx 1.67\times 10^4\text{ rad} \gg 1$ & Astrophysical QED VMB \\
 IXPE / EHT (Grav.\ DH) & NS ($12\text{ km}$) / M87* ($3R_g$) & QED $\Delta n_{\mathrm{DH}} = 2.8\times 10^{-38}$ / $9.3\times 10^{-57}$ & Unobservable for QED & \textbf{No-Go} if seen w/ SM $F^4$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\subsection{Real-Data Posterior Overlays: GWTC-3/4.0, GW250114, Rotating-EFT Ringdown, and EHT Shadows}
+\subsection{Real-Data Overlays: Rotating-EFT Ringdown, GW250114 Tidal, and EHT Shadows}
 \label{sec:real-data-overlay}
 
-To confront our conditional pure-$R^4$ causality priors directly with published observational posteriors without conflating single-parameter observational fits with full two-operator parity measurements, we performed a calibrated overlay analysis (\texttt{results/phase7\_real\_data\_overlay.json}, Figure~\ref{fig:real-data-overlay}) across four real datasets:
+Confronting our conditional pure-$R^4$ causality priors with published observational posteriors (\texttt{results/phase7\_real\_data\_overlay.json}, Figure~\ref{fig:real-data-overlay}, Table~\ref{tab:real-data-overlay}):
 \begin{enumerate}
-  \item \textbf{Rotating-EFT signed-length ringdown posteriors (\cite{Maenaut2024}):} In the published one-operator-at-a-time fits ($95\%$ credible intervals: $\ell_{\mathrm{cubic}} \in [-32.2, 34.3]\text{ km}$, $\ell_{q1} \in [-24.9, 35.0]\text{ km}$, $\ell_{q2} \in [-27.0, 38.7]\text{ km}$), heavy-arc causality ($\xi_1, \xi_2 \ge 0$) forbids the entire negative-sign branch. Integrating the digitized vector posteriors on $[-90, 90]\text{ km}$ shows that causality removes \textbf{$29.50\%$} of the displayed posterior probability for $\ell_{q1}$ and \textbf{$22.67\%$} for $\ell_{q2}$. Because the published posteriors are mildly skewed toward positive values, conditioning on $\xi_i \ge 0$ slightly shifts the positive-only $90\%$ upper limits from $30.50 \to 31.53\text{ km}$ ($\ell_{q1}$) and $33.90 \to 34.78\text{ km}$ ($\ell_{q2}$).
-  \item \textbf{GW250114 tidal deformability posterior (\cite{AndresCarcasona2025}):} Evaluating the released $n = 5{,}861$-sample posterior chain confirms the published $90\%$ upper limit ($\tilde\Lambda_{90\%} = 34.75$ vs.\ $34.8$). Because the original analysis imposed positive \texttt{LogUniform(0.001, 5000)} priors on component tidal deformabilities, $0\%$ of samples violate $k_2^+ \ge 0$, while the magnetic Love number $k_2^-$---and hence the joint inequality $7 k_2^- + 3 k_2^+ \ge 0$---remains observationally unconstrained.
-  \item \textbf{Event Horizon Telescope shadow-deviation posteriors (\cite{EHT2023_SgrA_VI}):} Under the conditional Schwarzschild pure-$R^4$ filter $\delta \equiv \delta b_c / b_c \le 0$ (Theorem~\ref{thm:five-predictions}(5), holding for a non-rotating vacuum hole with negligible cubic curvature), reweighting the digitized shadow-deviation densities removes \textbf{$24.41\%$} of displayed posterior mass for Sgr~A* (VLTI), \textbf{$37.60\%$} for Sgr~A* (Keck), and \textbf{$65.38\%$} for M87* (stellar-dynamics mass prior), tightening the $90\%$ upper limit on $|\delta|$ by \textbf{$10.40\%$} ($0.227 \to 0.204$), \textbf{$15.67\%$} ($0.215 \to 0.182$), and \textbf{$39.96\%$} ($0.365 \to 0.219$), respectively. (For the M87* gas-dynamics curve, $99.27\%$ of displayed support lies at $\delta > 0$, but the curve is clipped at $\delta = 1$ with displayed integral $0.680$ and is diagnostic only.) As emphasized in~\cite{EHT2023_SgrA_VI}, black-hole spin, inclination, accretion environment, and calibration uncertainties must be modeled before interpreting $\delta > 0$ as a causality tension.
-  \item \textbf{GWTC-3, GWTC-4.0, and GW250114 pSEOBNR ringdown \& PVLAS:} A single Kerr $(2,2,0)$ frequency/damping-time pair~\cite{LVK2021_GWTC3,LVK2026_GWTC4,LVK2025_GW250114} does not independently resolve polar vs.\ axial parity modes, just as PVLAS~\cite{PVLAS2020} constrains only the birefringence difference $n_\parallel - n_\perp$ ($\Delta n = (1.2 \pm 1.7)\times 10^{-22}$ at $B=2.5\text{ T}$, vs.\ QED $2.484 \times 10^{-23}$) without measuring the common index shift $\bar n - 1$; consequently, their joint-wedge excluded probabilities are rigorously reported as unidentified rather than extrapolated.
+  \item \textbf{Rotating-EFT signed-length ringdown posteriors (\cite{Maenaut2024}):} Heavy-arc causality ($\xi_1, \xi_2 \ge 0$) forbids the negative-sign branch, removing $29.50\%$ ($\ell_{q1}$) and $22.67\%$ ($\ell_{q2}$) of the displayed posterior probability on $[-90,90]\text{ km}$ (shifting positive-only $90\%$ upper limits from $30.50 \to 31.53\text{ km}$ and $33.90 \to 34.78\text{ km}$).
+  \item \textbf{GW250114 tidal chain (\cite{AndresCarcasona2025}):} Evaluating the released $n=5{,}861$-row posterior confirms $\tilde\Lambda_{90\%} = 34.75$ ($0\%$ removed because positive \texttt{LogUniform(0.001, 5000)} priors already enforce $k_2^+ \ge 0$; $k_2^-$ remains unmeasured).
+  \item \textbf{EHT shadow deviations (\cite{EHT2023_SgrA_VI}):} Under the conditional Schwarzschild pure-$R^4$ filter $\delta \le 0$, reweighting removes $24.41\%$ (Sgr~A* VLTI), $37.60\%$ (Sgr~A* Keck), and $65.38\%$ (M87* stellar dynamics) of displayed posterior mass, tightening $|\delta|_{90\%}$ by $10.40\%$, $15.67\%$, and $39.96\%$, respectively (with spin, inclination, and accretion calibration noted as caveats).
 \end{enumerate}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Conditional causal-prior impact on published real-world gravitational-wave and Event Horizon Telescope posteriors (\texttt{results/phase7\_real\_data\_overlay.json}). Excluded fractions refer strictly to each displayed prior support under the stated single-operator or Schwarzschild pure-$R^4$ assumptions.}
+\caption{Conditional causal-prior impact on published GW and EHT posteriors (\texttt{results/phase7\_real\_data\_overlay.json} and \texttt{results/phase8\_kerr\_ligo.json}).}
 \label{tab:real-data-overlay}
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 \textbf{Dataset / Observable} & \textbf{Causal Filter} & \textbf{Excluded Mass} & \textbf{$|\cdot|_{90\%}$ Before} & \textbf{$|\cdot|_{90\%}$ After} & \textbf{Tightening} \\
@@ -599,41 +572,97 @@ To confront our conditional pure-$R^4$ causality priors directly with published 
 GWTC-3 Rotating EFT $\ell_{q1}$~\cite{Maenaut2024} & $\xi_1 \ge 0$ ($\ell_{q1} \ge 0$) & $29.50\%$ & $30.50\text{ km}$ & $31.53\text{ km}$ & $-3.39\%$ \\
 GWTC-3 Rotating EFT $\ell_{q2}$~\cite{Maenaut2024} & $\xi_2 \ge 0$ ($\ell_{q2} \ge 0$) & $22.67\%$ & $33.90\text{ km}$ & $34.78\text{ km}$ & $-2.58\%$ \\
 GW250114 Tidal Chain ($n=5{,}861$)~\cite{AndresCarcasona2025} & $k_2^+ \ge 0$ & $0.00\%$ & $34.75$ & $34.75$ & $0.00\%$ \\
+GW250114 Kerr HDF5 ($17{,}742$ rows)~\cite{LVK2025_GW250114} & Either $+$/$-$ single-branch cone & $97.64\%$ & $0.03343$ & $0.01833$ & $+45.18\%$ \\
 EHT Sgr~A* Shadow (VLTI)~\cite{EHT2023_SgrA_VI} & $\delta \le 0$ (Schw.\ $R^4$) & $24.41\%$ & $0.227$ & $0.204$ & $+10.40\%$ \\
 EHT Sgr~A* Shadow (Keck)~\cite{EHT2023_SgrA_VI} & $\delta \le 0$ (Schw.\ $R^4$) & $37.60\%$ & $0.215$ & $0.182$ & $+15.67\%$ \\
 EHT M87* Shadow (Stars)~\cite{EHT2023_SgrA_VI} & $\delta \le 0$ (Schw.\ $R^4$) & $65.38\%$ & $0.365$ & $0.219$ & $+39.96\%$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{../plots/phase7_real_data_overlay.png}
-  \caption{Real-data observational overlays (\texttt{results/phase7\_real\_data\_overlay.json}): GWTC-3/4.0 and GW250114 ringdown summaries, signed-length rotating-EFT posteriors~\cite{Maenaut2024}, GW250114 tidal posterior~\cite{AndresCarcasona2025}, EHT Sgr~A*/M87* shadow deviations~\cite{EHT2023_SgrA_VI}, and PVLAS/VMB@CERN/HiBEF optical polarimetry.}
+  \includegraphics[width=0.88\textwidth]{../plots/phase7_real_data_overlay.png}
+  \caption{Real-data observational overlays (\texttt{results/phase7\_real\_data\_overlay.json}): GWTC-3/4.0 and GW250114 ringdown summaries, signed-length rotating-EFT posteriors~\cite{Maenaut2024}, GW250114 tidal posterior~\cite{AndresCarcasona2025}, EHT Sgr~A*/M87* shadow deviations~\cite{EHT2023_SgrA_VI}, and PVLAS/VMB@CERN/HiBEF polarimetry.}
   \label{fig:real-data-overlay}
 \end{figure}
 
-\paragraph{Concrete falsification protocol.}
-If third-generation detectors (ET+CE) measure a cubic $R^3$ ringdown deviation at $\leff = 2.0\text{ km}$ (identified by $M_{\mathrm{BH}}^{-4}$ scaling and opposite-sign polar/axial shifts) alongside a quartic bound $\lqeft \le 3.0\text{ km}$, Theorem~\ref{thm:five-predictions}(3) mandates new higher-spin ($J \ge 4$) UV states below $M_{\mathrm{new}} \le 2.07 \times 10^{-10}\text{ eV}$ ($\lambda_{\mathrm{new}} \ge 0.955\text{ km}$ using the Lean~4 $13/15$ bound, or $1.89 \times 10^{-10}\text{ eV}$ using $723649/1000000$). Conversely, observing a pure-$R^4$ Love-number pair with $k_2^+ < 0$ or $7k_2^- + 3k_2^+ < 0$, a ringdown isospectrality split in the third quadrant ($\Delta_{\mathrm{Re}} < 0 \land \Delta_{\mathrm{Im}} < 0$), or gravitational polarization birefringence in IXPE/EHT alongside SM-like $F^4$ would directly falsify every local, causal, unitary 4D UV completion within the stated EFT domain of validity.
+\subsection[Spinning Kerr Cones and GW250114 Full-Signal Analysis]{Spinning Kerr Causal Cones and GW250114 Full-Signal HDF5 Analysis}
+\label{sec:kerr}
 
+Real astrophysical black-hole merger remnants spin rapidly ($\chi \approx 0.68$ for GW250114). In \lean{GravBootstrap/SpinningKerr.lean} ($2{,}066$ LOC, $142$ declarations, $76$ theorems + $4$ lemmas; audited against \texttt{results/phase8\_kerr\_ligo.json} and \texttt{phase8\_kerr\_lean\_certs.json}), we formalize all eight exact parity-even quartic spinning-Kerr causal cones extracted from Cano et al.~\cite{Cano2024_Kerr} (repository commit \texttt{0afe628}, with SHA-256-pinned fit tables) and prove four continuous-spin Bernstein theorems:
+\begin{itemize}
+  \item \textbf{Universal downward frequency shift on $\chi \in [0.5, 0.8]$} (\lean{kerr_both_parities_shift_downward_on_05_08}, \lean{gw250114_both_parities_shift_downward}): For \emph{every} dimensionless spin $\chi \in [0.5, 0.8]$ (covering the entire GW250114 remnant spin posterior $[0.641, 0.709]$) and \emph{every} causal pure parity-even $R^4$ completion ($\xi_1, \xi_2 \ge 0$), \textbf{both} the $+$ and $-$ $(2,2,0)$ quasinormal frequency branches shift strictly downward ($\delta f_{220}^+ \le 0$ and $\delta f_{220}^- \le 0$).
+  \item \textbf{SHA-256-pinned GW250114 full-signal HDF5 overlay (Zenodo \texttt{17018009}):} Filtering the official LIGO/Virgo/KAGRA \texttt{pSEOBNRv5PHM} posterior ($40{,}776$ available rows; $17{,}742$ post-cut rows matching the authors' $\delta\omega_{440}, \delta\tau_{440} < 0.8$ cut on the $\mathrm{Uniform}(-0.8, 2.0)$ prior at median remnant spin $\chi = 0.678409$) against our Kerr causal cones leaves only $418$ rows ($159$ in the $+$ branch, $259$ in the $-$ branch; $8662/8871 = 97.64\%$ outside), tightening the conditional $90\%$ $|\delta f_{220}|$ upper limit by \textbf{$45.2\%$} ($0.03343 \to 0.01833$; $40.1\%$ plus-only, $53.8\%$ minus-only, $54.5\%$ frequency-sign-only; Figure~\ref{fig:kerr-ligo}, Table~\ref{tab:real-data-overlay}). We emphasize honestly that the released single-mode likelihood does not independently identify two-parity odds and that slow-rotation accuracy holds reliably through $\chi \approx 0.7\text{--}0.8$.
+\end{itemize}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../plots/phase8_kerr_ligo.png}
+  \caption{Spinning Kerr pure-$R^4$ causal cones (\lean{SpinningKerr.lean}, Cano et al.~\cite{Cano2024_Kerr}) across $\chi \in [0, 0.8]$ and SHA-256-pinned GW250114 full-signal HDF5 posterior overlay ($17{,}742$ post-cut rows at median $\chi = 0.6784$): both $+$/$-$ $(2,2,0)$ frequency branches shift strictly downward across $[0.5, 0.8]$, leaving $418$ rows in either single-parity causal cone and tightening conditional $90\%$ $|\delta f_{220}|$ by $45.2\%$.}
+  \label{fig:kerr-ligo}
+\end{figure}
+
+\subsection[Cosmological Positivity and DESI DR1/DR2]{Cosmological Positivity Bounds and DESI DR1/DR2 Confrontation}
+\label{sec:desi}
+
+Finally, we extend S-matrix positivity to dark energy and modified gravity~\cite{deRhamMelvilleTolleyZhou2017,MelvilleNoller2019,deRhamMelvilleNoller2021,Ye2024} in \lean{GravBootstrap/CosmologyPositivity.lean} ($799$ LOC, $63$ declarations, $34$ theorems + $2$ lemmas; \texttt{results/phase8\_desi\_causality.json}):
+
+\begin{theorem}[Cosmological Positivity and Conformal Escape]
+\label{thm:cosmology}
+From 4D scalar partial-wave dispersion relations (\lean{scalar_csst_lower_bound}, $c_{sst} + \frac{3}{2\Lambda^2} c_{ss} \ge 0$):
+\begin{enumerate}
+  \item \textbf{Quintessence \& causal $P(\phi,X)$ phantom no-go} (\lean{quintessence_no_phantom_crossing}, \lean{kessence_positivity_forbids_phantom}): canonical quintessence ($w+1 = 2X/(X+V) \ge 0$) and ghost-free causal $k$-essence ($P_X > 0$, $P_{XX} \ge 0 \implies \rho+p = 2X P_X \ge 0$, $c_s^2 \le 1$) strictly forbid phantom crossing ($w < -1$).
+  \item \textbf{Shift-symmetric quartic Horndeski + GW170817 wedge:} Under the Melville--Noller decoupling hierarchy $\Lambda_3/\Lambda_2 \to 0$ (where $\Lambda_3^4/\Lambda_2^4 \ll 1$, or for heavy states of spin $J \ge 2$ via \lean{scalar_csst_nonneg_of_spin_ge_two}) so that $c_{sst} \ge 0$, combining $2\alpha_T/(1+\alpha_T) - \alpha_B = \frac{8X^2}{3M^2}c_{sst}$ with GW170817 ($\alpha_T = 0$) enforces $c_B \le 0$ and forbids $81.25\%$ (late-time) to $90.0\%$ (all-time) of the $(c_B, c_M)$ plane.
+  \item \textbf{Constructive conformal $G_4(\phi)R$ escape} (\lean{nonminimal_enables_phantom_crossing}): an explicit non-minimally coupled witness solving both Friedmann equations with nonnegative pressureless dust ($\rho_m = 19/50 > 0, p_m = 0$, $\dot H = -3/20$, $\dot\phi^2 = 1/25 > 0$, $\rho_{\mathrm{DE}} = 131/50$, $\rho_{\mathrm{DE}} + p_{\mathrm{DE}} = -2/25$) realizes $w_{\mathrm{DE}} = -135/131 < -1$ cleanly while keeping $\alpha_T = 0$.
+\end{enumerate}
+\end{theorem}
+
+Overlaying official \textbf{DESI~DR2}~\cite{DESI2025_DR2} ($w_0 w_a$CDM Fig.~11 vector contours) and \textbf{DESI~DR1~MG}~\cite{DESI2024_MG} ($\alpha_T = 0$ Fig.~10 vector contours) directly against Theorem~\ref{thm:cosmology} (Table~\ref{tab:desi}, Figure~\ref{fig:desi}) yields a striking diagnostic: \textbf{$100.0\%$} of the official $68\%$ and $95\%$ DESI~DR2+CMB+(Pantheon+/Union3/DESY5) contours violate quintessence and causal $P(\phi,X)$ (crossing $w < -1$ at $z \approx 0.35\text{--}0.44$, with $\max w(z=1) \le -1.007$ inside every $95\%$ contour), and \textbf{$100.0\%$} of the official DESI~DR1~MG ($\alpha_T=0$) $68\%$ and $95\%$ contours violate shift-symmetric quartic Horndeski positivity ($c_B \le 0$). Rather than breaking UV causality, this cleanly isolates the two surviving Horndeski mechanisms---cubic Galileon braiding $G_3(X)$ (which shifts $c_{sst}$ by $+G_{3,X}^2/(2G_{2,X})$) and conformal non-minimal coupling $G_4(\phi)R$~\cite{Ye2024} (which allows both $c_B > 0$ and $w < -1$ at $\alpha_T = 0$).
+
+\begin{table}[htbp]
+\centering
+\caption{Official DESI~DR2~\cite{DESI2025_DR2} and DESI~DR1~MG~\cite{DESI2024_MG} vector contour confrontation against our Lean-verified cosmology positivity theorems (\texttt{results/phase8\_desi\_causality.json}).}
+\label{tab:desi}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{DESI Official Dataset} & \textbf{Best-Fit Parameters} & \textbf{68\% Viol.} & \textbf{95\% Viol.} & \textbf{Diagnostic Extremum in 95\%} & \textbf{Excluded Class} \\
+\midrule
+DESI DR2 + CMB + Pantheon+~\cite{DESI2025_DR2} & $w_0=-0.838, w_a=-0.62$ ($2.8\sigma$) & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\max w(1) = -1.0072$ & Quintessence \& causal $P(\phi,X)$ \\
+DESI DR2 + CMB + Union3~\cite{DESI2025_DR2}    & $w_0=-0.667, w_a=-1.09$ ($3.8\sigma$) & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\max w(1) = -1.0451$ & Quintessence \& causal $P(\phi,X)$ \\
+DESI DR2 + CMB + DESY5~\cite{DESI2025_DR2}     & $w_0=-0.752, w_a=-0.86$ ($4.2\sigma$) & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\max w(1) = -1.0344$ & Quintessence \& causal $P(\phi,X)$ \\
+DESI MG ($\Lambda$CDM+CMB)~\cite{DESI2024_MG}  & $c_B = 0.91\pm 0.31, c_M = 0.98\pm 0.89$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $c_B \in [0.077, 1.629]$ & Shift-sym.\ quartic Horndeski ($\alpha_T=0$) \\
+DESI MG ($\Lambda$CDM+CMB-nl)~\cite{DESI2024_MG} & $c_B = 1.43\pm 0.40, c_M = 0.43^{+1.3}_{-0.8}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $c_B \in [0.352, 2.312]$ & Shift-sym.\ quartic Horndeski ($\alpha_T=0$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../plots/phase8_desi_causality.png}
+  \caption{Official DESI~DR2~\cite{DESI2025_DR2} ($w_0, w_a$) and DESI~DR1~MG~\cite{DESI2024_MG} ($c_B, c_M$) vector contours overlaid on our Lean-verified cosmological causality bounds (\lean{CosmologyPositivity.lean}): $100.0\%$ of official $68\%$ and $95\%$ contours violate quintessence/causal $P(\phi,X)$ and shift-symmetric quartic Horndeski positivity, isolating cubic Galileon $G_3(X)$ and conformal $G_4(\phi)R$ gravity.}
+  \label{fig:desi}
+\end{figure}
 
 %% ============================================================================
 \section{Conclusions and Open Frontiers}
 \label{sec:conclusions}
 
-We have constructed the first machine-verified Lean~4 library of non-perturbative Quantum Gravity S-matrix bootstrap bounds ($21{,}271$ LOC across $16$ modules, $1{,}043$ declarations, $711$ theorems and lemmas, zero \texttt{sorry}, zero custom axioms), uniting unconditional infinite-tower gravity ceilings in both $D \ge 7$ ($g_0 M^6/(8\pi G) \le 14/3$) and IR-regulated $D = 4$ ($g_0 M^6/(8\pi G) \le \frac{820}{51}\log(M/m_{\mathrm{IR}}) + \frac{82}{51}$ via the elementary 3D ball self-convolution identity \lean{ball4D_identity}), a complete resolution of the string-uniqueness siege and degree-$16$ rigid-rotor corner, and real-world 4D non-supersymmetric gravity, QED, and black-hole observational causality theorems confronted directly with GWTC-3/4.0, GW250114, EHT, ATLAS/CMS, and PVLAS data.
+We have constructed the first machine-verified Lean~4 library of non-perturbative Quantum Gravity S-matrix bootstrap bounds ($29{,}329$ LOC across $20$ modules, $1{,}443$ declarations, $953$ theorems and lemmas, zero \texttt{sorry}, zero custom axioms; \texttt{lake build} $7{,}204$ jobs green), uniting: (i)~unconditional infinite-tower gravity bounds in $D \ge 7$ ($14/3$), IR-regulated scalar $D=4$ ($\frac{820}{51}\log\frac{M}{m_{\mathrm{IR}}} + \frac{82}{51}$), and non-supersymmetric spinning $D=4$ ($\frac{9438}{85}$ on $R^4$ and $\frac{6006}{61}$ on $R^3$ via our eight-step Jacobi carrier identity); (ii)~resolution of the string-uniqueness siege and degree-$16$ rigid-rotor corner; (iii)~the first Lean~4 formal proof of the Black-Hole Weak Gravity Conjecture (\lean{WGC.lean}); and (iv)~real-world Schwarzschild, spinning Kerr, vacuum-birefringence, and Horndeski cosmology causality theorems confronted directly with SHA-256-pinned GW250114 HDF5, GWTC-3/4.0, EHT, PVLAS/ATLAS/CMS, and official DESI~DR1/DR2 vector data.
 
-Four genuinely open frontiers stand out for future formal and physical work:
+Four concrete open frontiers remain for future work:
 \begin{enumerate}
-  \item \textbf{Non-supersymmetric spinning $d^J_{4,4}$ smeared 4D bounds and graviton-loop IR logarithms:} Extending our elementary 3D ball self-convolution proof in \lean{Unconditional4D.lean} beyond Legendre ($P_J$) partial waves to the spinning $d^J_{4,4}$ channel (where $J=5$ obstructs direct scalar-wavepacket positivity) and rigorously formalizing 4D graviton-loop logarithmic running inside Lean~4.
-  \item \textbf{Formalizing the Rogers--Dougall ${}_5F_4$ Virasoro--Shapiro improved-$B_0$ identity:} Completing the end-to-end non-vacuity proof that Type~II string theory satisfies both hypotheses of Theorem~\ref{thm:unconditional-14-3} inside Lean~4.
-  \item \textbf{Closing the $3\times 3$ mixed spinning bootstrap:} Adding $X_1 X_1 \to X_1 X_1$ scattering (which restores $t$-channel crossing and couples to $J=0$) to determine whether non-string meromorphic triples survive beyond the $2\times 2$ system.
-  \item \textbf{Spinning Kerr black-hole causality cones:} Extending our Schwarzschild pure-$R^4$ observational theorems to arbitrary dimensionless spin $a/M$ using the modified Teukolsky framework of~\cite{Cano2021,Cano2025}.
+  \item \textbf{4D graviton-loop IR logarithms inside Lean~4:} Extending \lean{Unconditional4DSpinning.lean} from IR-regulated tree/heavy-arc dispersion relations to include massless graviton-loop logarithmic running of $g_4$.
+  \item \textbf{Rogers--Dougall ${}_5F_4$ Virasoro--Shapiro improved-$B_0$ identity:} Completing the end-to-end formal proof that Type~II string theory satisfies both hypotheses of Theorem~\ref{thm:unconditional-14-3} inside Lean~4.
+  \item \textbf{The $3\times 3$ mixed spinning bootstrap:} Adding $X_1 X_1 \to X_1 X_1$ scattering to determine whether non-string meromorphic triples survive beyond the $2\times 2$ system.
+  \item \textbf{Joint two-parity Kerr gravitational-wave likelihoods:} Extending single-mode GW250114 spectroscopy to direct simultaneous measurement of $+$ and $-$ Kerr QNM branches and testing conformal $G_4(\phi)R$ vs.\ $G_3(X)$ in upcoming DESI~DR3 and Euclid releases.
 \end{enumerate}
 
-Full build instructions for arXiv compilation and standalone Lean~4 and Python verification are provided in the accompanying \texttt{README.md}.
+Full build instructions for arXiv submission and standalone Lean~4 and Python verification are provided in the accompanying \texttt{README.md}.
 
+\FloatBarrier
 \bibliographystyle{unsrt}
 \bibliography{references}
 
