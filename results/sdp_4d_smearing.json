@@ -1,0 +1,44 @@
+{
+  "dimension": 4,
+  "regime": "tree, flat space, m\u00b2>=1, 8\u03c0G=1",
+  "gravity_absolute_upper": null,
+  "reason": "With continuous h(p)=psi(p)/p, finite pole action gives h(0)=0. A nonzero nonnegative radial transform at every impact parameter implies h(0)>0 by Gaussian inversion.",
+  "source": "https://arxiv.org/abs/2102.08951, section 3.7",
+  "smear": {
+    "psi": "p^3(1-p)^4 on [0,1]",
+    "pole_action": "1/30",
+    "finite_mass_counterexample": {
+      "m_squared": 1,
+      "J": 4,
+      "heavy_action": "-2047/3063060",
+      "quadrature": "-0.00066828596240360946243299184475655063890358008005066828596240360946"
+    },
+    "impact_b": 8,
+    "hankel_transform": "-0.00047370867736102604610092154065866641975139997281429416864227471488"
+  },
+  "infrared_finite_contact_bounds": [
+    "g0 >= 0",
+    "0 <= 2*g2 <= g0",
+    "g3 <= 3*g2",
+    "g3 >= -(25/16458)*g0"
+  ],
+  "lower_certificate": {
+    "direction": [
+      "0",
+      "-1",
+      "0"
+    ],
+    "upper": "25/16458",
+    "null_multipliers": {
+      "s^0t^1-s^1t^0": "0",
+      "s^0t^2-s^2t^0": "800/2743",
+      "s^0t^3-s^3t^0": "11887/8229",
+      "s^0t^4-s^4t^0": "3475/2743",
+      "s^1t^3-s^3t^1": "-18227/5486"
+    },
+    "strict_upper": "12500008229/8229000000000",
+    "strict_margin_per_unit_g0": "1/1000000000",
+    "verified_bernstein_and_tail_coefficients": 197
+  },
+  "vs_strictly_inside_contact_bounds": true
+}

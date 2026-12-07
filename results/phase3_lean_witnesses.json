@@ -1,0 +1,196 @@
+{
+  "metadata": {
+    "description": "Phase 3 exact rational algebraic witnesses for Lean 4 formalization (lean-neon-1).",
+    "total_witnesses": 5
+  },
+  "witnesses": [
+    {
+      "witness_id": "P3_W01_K3_Survivor_Smallest_n3_Universal_DoubleCopy_NoGo",
+      "family": "K3_HiddenZero_Survivor_f_VS_plus_cW",
+      "test": "Mission1_DoubleCopy_Pointwise_Positivity",
+      "theorem_statement": "For EVERY real c in [-3/2, 1] with c != 0 (covering the entire 4-point unitary window of f_K3 = f_VS + c*W in ALL dimensions D >= 4), the level-3 residue R_3^{K3}(x; c) = (t+1)(t+2)[5(t+1)(t+2) - c(t-1)(t+4)]/180 (with t = 3(x-1)/2) is strictly negative at the physical scattering angle x = (1 - c)/3 in (-1, 1): R_3^{K3}((1-c)/3; c) = -c^2 * (c - 2) * (c^2 - 7*c - 14) / 2880 < 0. Level n=3 is the STRICTLY SMALLEST level with a sign change (R_2^{K3}(x; c) = ((10-c)/40)*x^2 >= 0 for c <= 10), sharpening Theorem D's general bound 2B-1 = 7 down to n = 3.",
+      "smallest_level_n": 3,
+      "R2_exact_x": "(10 - c)/40 * x^2",
+      "R3_VS_x_coeffs": [
+        [
+          1,
+          576
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          32
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          64
+        ]
+      ],
+      "R3_W_x_coeffs": [
+        [
+          -5,
+          576
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          13,
+          160
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -9,
+          320
+        ]
+      ],
+      "universal_probe_x": "(1 - c)/3",
+      "universal_value_formula": "-c^2 * (c - 2) * (c^2 - 7*c - 14) / 2880",
+      "valid_interval_c": "(-1.623, 2) \\ {0}  (strictly contains [-3/2, 1] \\ {0})",
+      "concrete_samples": [
+        {
+          "c": "1",
+          "x_probe": "0",
+          "R3_val_num": -1,
+          "R3_val_den": 144,
+          "R3_val_float": -0.006944444444444444
+        },
+        {
+          "c": "1/2",
+          "x_probe": "1/6",
+          "R3_val_num": -23,
+          "R3_val_den": 10240,
+          "R3_val_float": -0.00224609375
+        },
+        {
+          "c": "1/100",
+          "x_probe": "33/100",
+          "R3_val_num": -27999101,
+          "R3_val_den": 28800000000000,
+          "R3_val_float": -9.721910069444445e-07
+        },
+        {
+          "c": "-1/100",
+          "x_probe": "101/300",
+          "R3_val_num": -3111011,
+          "R3_val_den": 3200000000000,
+          "R3_val_float": -9.721909375e-07
+        },
+        {
+          "c": "-7/10",
+          "x_probe": "17/30",
+          "R3_val_num": -126567,
+          "R3_val_den": 32000000,
+          "R3_val_float": -0.00395521875
+        },
+        {
+          "c": "-3/2",
+          "x_probe": "5/6",
+          "R3_val_num": -7,
+          "R3_val_den": 2048,
+          "R3_val_float": -0.00341796875
+        }
+      ],
+      "fixed_angle_witnesses": {
+        "all_c_lt_0": {
+          "n": 4,
+          "x": "0",
+          "t": -2,
+          "formula": "c / 56"
+        },
+        "all_c_gt_0": {
+          "n": 5,
+          "x": "1/5",
+          "t": -2,
+          "formula": "-c / 140"
+        },
+        "theorem_D_boundary_n7": {
+          "n": 7,
+          "x": "1/7",
+          "t": -3,
+          "R7_W_val": 0,
+          "dR7_W_dt": "1/3150"
+        }
+      },
+      "lean_proof_hint": "Define R3_K3 (x c : Real) := (3*(x-1)/2 + 1)*(3*(x-1)/2 + 2)*(5*(3*(x-1)/2 + 1)*(3*(x-1)/2 + 2) - c*(3*(x-1)/2 - 1)*(3*(x-1)/2 + 4))/180. Prove R3_K3 ((1-c)/3) c = -c^2*(c-2)*(c^2-7*c-14)/2880 by ring; from -3/2 <= c <= 1 and c != 0, prove c^2 > 0, c-2 < 0, and c^2-7*c-14 <= -5/4 < 0 by nlinarith."
+    },
+    {
+      "witness_id": "P3_W02_K3_Survivor_FixedAngle_n4_n5_DoubleCopy_NoGo",
+      "family": "K3_HiddenZero_Survivor_f_VS_plus_cW",
+      "test": "Mission1_DoubleCopy_FixedAngle_Witness",
+      "theorem_statement": "Parameter-free fixed-angle double-copy no-go for f_K3 = f_VS + c*W: (i) For EVERY c < 0, R_4^{K3}(x=0; c) = c / 56 < 0; (ii) For EVERY c > 0, R_5^{K3}(x=1/5; c) = -c / 140 < 0. Together these rule out ALL real c != 0 (no interval restriction at all!) at two fixed rational angles.",
+      "n4_x0_VS_coeff": [
+        0,
+        1
+      ],
+      "n4_x0_W_coeff": [
+        1,
+        56
+      ],
+      "n5_x1over5_VS_coeff": [
+        0,
+        1
+      ],
+      "n5_x1over5_W_coeff": [
+        -1,
+        140
+      ],
+      "lean_proof_hint": "Evaluate polynomial at x=0 (n=4) -> c/56 < 0 for c < 0; at x=1/5 (n=5) -> -c/140 < 0 for c > 0. Immediate by ring + linarith!"
+    },
+    {
+      "witness_id": "P3_W03_K3_Survivor_MaximalSUSY_6pt_Parabola_NoGo",
+      "family": "K3_HiddenZero_Survivor_f_VS_plus_cW",
+      "test": "Mission1_MaximalSUSY_6pt_Parabola",
+      "theorem_statement": "For f_K3(s,t; c) = f_VS + c*W, the transcendental zeta(3) terms cancel identically in the maximal-SUSY 6-point parabola defect: g_3(f_K3) - (1/2)*g_0(f_K3)^2 = -c*(c + 502) / 93312. Its ONLY nonzero root is c = -502, far outside the 4-point unitarity window c in [-1.415, 1] (D=4) and [-0.0323, 0.0147] (D=10). Thus EVERY unitary f_K3(c != 0) violates g_3 = (1/2)*g_0^2; furthermore, for c > 0 it lies strictly BELOW the parabola (g_3 < g_0^2/2), excluded even as a multi-graviton mixture by five_point.md Corollary 2.1!",
+      "g0_formula": "2*zeta(3) + c/216",
+      "g3_formula": "2*zeta(3)^2 + c*(zeta(3)/108 - 251/46656)",
+      "parabola_defect_exact": "-c*(c + 502)/93312",
+      "nonzero_root_c": -502,
+      "lean_proof_hint": "For any real z3 and c, (2*z3^2 + c*(z3/108 - 251/46656)) - (1/2)*(2*z3 + c/216)^2 = -c*(c + 502)/93312 by ring! From -3/2 <= c <= 1 and c != 0, c+502 > 0 => -c*(c+502)/93312 != 0 by nlinarith."
+    },
+    {
+      "witness_id": "P3_W04_ScalarVeneziano_5pt_uVar_Level11_ExtremePoint_Obstruction",
+      "family": "Scalar_5pt_uVar_Satellite_Z5_plus_eps_I_Psat",
+      "test": "Mission2A_5pt_Level11_Factorization_CauchySchwarz",
+      "theorem_statement": "The cyclic, local, Regge-bounded 5-point u-variable satellite Z_5 + eps*I[P_sat] (with P_sat = sum_{cyc} u_i u_{i+1} - 1) factorizes at s_45=0 onto B(-s,-t) + eps*B(1-s,1-t) and has strictly polynomial double residues at all (m,n). At level 1 (m=1), the 4-point scalar coupling is g_0^2 = 1/2 + eps (vanishing at the extreme point eps = -1/2). Yet the exact (m=1, n=1) double residue is a*b + c + (1/2 + eps)*(a + b) + (1/2 + 5*eps), whose (J_1=0, J_2=0) scalar-scalar constant term equals -2 != 0 at eps = -1/2, violating 5-point factorization / Cauchy-Schwarz!",
+      "level1_4pt_g0_sq": "1/2 + eps",
+      "level11_scalar_scalar_coeff": "1/2 + 5*eps",
+      "at_eps_neg_half": {
+        "g0_sq": 0,
+        "scalar_scalar_double_res": -2
+      },
+      "lean_proof_hint": "At eps = -1/2: 1/2 + eps = 0 while 1/2 + 5*eps = -2 != 0; immediate by norm_num."
+    },
+    {
+      "witness_id": "P3_W05_hVS_3gX1_TheoremB_and_Gram_Coupling",
+      "family": "h_VS_3g_plus_X1_and_Mixed_Gram_System",
+      "test": "Mission2C_hVS_Extraction_and_Classification",
+      "theorem_statement": "From Res_{s_45=1} M_5^{VS}, the stripped 3-graviton + X_1 amplitude is h_VS(s,t,u) = -(st+tu+us)*Gamma(-s)Gamma(-t)Gamma(-u)/(Gamma(1+s)Gamma(1+t)Gamma(1+u)) (s+t+u=1), with exact level-2 residue (x^2+7)/16 and spin-0 partial wave rho_{2,0}^{h_VS} = (7D-6)/(16(D-1)) > 0. Its zero-defect-<=K rational deformation class A_K^{(h)} has exact dimension floor((K+2)^2/4) = 1,2,4,6,9,12,16 (K=0..6), spanned by W_{a,b}^{(1)}. At the extreme point eps = -3/(2(D-2)) of f_sat1 where rho_{2,0}^{gg->gg} = 0, undeformed h_VS violates the 2x2 level-2 spin-0 Gram matrix, while h_VS + alpha*W_{1,1}^{(1)} (at alpha=(7D-6)/(2(D-2)), shifting M_3(X_1,g,X_1)) or h_VS + beta*W_{2,2}^{(1)} (at beta=-3(7D-6)/(2(9D-10)), preserving minimal s=1 coupling!) restores rho_{2,0}^{gg->gX_1} = 0.",
+      "rho20_hVS": "(7*D - 6)/(16*(D - 1))",
+      "rho20_W11": "-(D - 2)/(8*(D - 1))",
+      "rho20_W22": "(9*D - 10)/(24*(D - 1))",
+      "alpha_cancel_W11": {
+        "formula": "(7*D - 6)/(2*(D - 2))",
+        "D10": "4",
+        "D4": "11/2"
+      },
+      "beta_cancel_W22": {
+        "formula": "-3*(7*D - 6)/(2*(9*D - 10))",
+        "D10": "-6/5",
+        "D4": "-33/26"
+      },
+      "lean_proof_hint": "Pure rational algebra in D >= 4: ((7*D-6)/(16*(D-1))) + ((7*D-6)/(2*(D-2)))*(-(D-2)/(8*(D-1))) = 0 by field_simp; ring."
+    }
+  ]
+}

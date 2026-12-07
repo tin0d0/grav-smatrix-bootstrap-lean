@@ -1,0 +1,1744 @@
+{
+  "arithmetic": "Exact rational polynomial and Gram identities conditional on the stated dispersive hypotheses. Lean formalization is separate.",
+  "walls": [
+    {
+      "id": "gravity_cubic",
+      "claim": "2r+x <= E[z] <= 1",
+      "identities": [
+        [
+          "2*J*z*(J + 1)",
+          "2*J*z*(J + 1)"
+        ],
+        [
+          "-z*(-2*(h + 4)*(h + 5) + 42) + 2*z",
+          "2*h*z*(h + 9)"
+        ]
+      ],
+      "definitions": "x=M\u00b2g5/g4, r=(2\u03c0G) M\u00b2 (alpha3\u00b2+alpha3tilde\u00b2)/g4, z=M\u00b2/m\u00b2",
+      "positive_generators": [
+        "z",
+        "1-z",
+        "J",
+        "J+1",
+        "h=J-4",
+        "h+9"
+      ],
+      "arcs": "B4 derivative and B5 forward (2.32,2.33,2.35,2.41), pure-gravity low-energy poles."
+    },
+    {
+      "id": "gravity_moment",
+      "claim": "x\u00b2<=y<=1; 2r+x<=sqrt(y)",
+      "identities": [
+        [
+          "(-t + z)**2",
+          "t**2 - 2*t*z + z**2"
+        ],
+        [
+          "(1 - z)*(z + 1)",
+          "1 - z**2"
+        ]
+      ],
+      "definitions": "y=M\u2074g6/g4. E[z]^2<=E[z^2] by averaging the displayed square with t=E[z]. |x|<=E[z]."
+    },
+    {
+      "id": "gravity_polarization",
+      "claim": "|ghat4|<=g4; for a real polarization test (p,q), the reconstructed 2x2 matrix is PSD.",
+      "identities": [
+        [
+          "2*p**2*u**2 + 4*p*q*u*v + 2*q**2*v**2",
+          "2*(p*u + q*v)**2"
+        ],
+        [
+          "c1 - c2 + 2*I*odd",
+          "c1 - c2 + 2*I*odd"
+        ],
+        [
+          "2*c1 + 2*c2",
+          "2*c1 + 2*c2"
+        ],
+        [
+          "c1 - c2 - 2*I*odd",
+          "c1 - c2 - 2*I*odd"
+        ]
+      ],
+      "extra_positive": "Opposite-helicity intensity multiplies p\u00b2+q\u00b2. a=u+iv is the same-helicity coupling.",
+      "convention": "g4/(8\u03c0G)=c1+c2, ghat4/(8\u03c0G)=c1-c2+i c3 in amplitude coordinates; c3\u00b2<=4c1c2.",
+      "action_dictionary": "For action [c1 A\u00b2+c2 B\u00b2+2 odd A B]/4 and B=i(U-V), c3=2 odd, so odd\u00b2<=c1 c2. Reversing orientation conjugates the amplitude. The odd coefficient in 2201.06602 (2.9) carries a factor 2 relative to the dictionary printed in (2.11)."
+    },
+    {
+      "id": "gravity_g6prime_upper",
+      "coefficient": "1",
+      "bound": "6",
+      "claim": "1 g6prime <= (6) g6",
+      "branches": [
+        {
+          "helicity": 0,
+          "polynomial": "(J - 2)*(J + 3)*(J**2 + J - 1)",
+          "low": [
+            [
+              0,
+              "6"
+            ],
+            [
+              2,
+              "0"
+            ],
+            [
+              4,
+              "266"
+            ],
+            [
+              6,
+              "1476"
+            ]
+          ],
+          "at_J_8_plus_h_coeff_desc": [
+            "1",
+            "34",
+            "426",
+            "2329",
+            "4686"
+          ]
+        },
+        {
+          "helicity": 4,
+          "polynomial": "(J - 4)*(J + 5)*(J**2 + J - 29)",
+          "low": [
+            [
+              4,
+              "0"
+            ],
+            [
+              5,
+              "10"
+            ],
+            [
+              6,
+              "286"
+            ],
+            [
+              7,
+              "972"
+            ]
+          ],
+          "at_J_8_plus_h_coeff_desc": [
+            "1",
+            "34",
+            "384",
+            "1615",
+            "2236"
+          ]
+        }
+      ],
+      "arc": "Eq (2.43b)"
+    },
+    {
+      "id": "gravity_g6prime_lower",
+      "coefficient": "1/22",
+      "bound": "90/11",
+      "claim": "-1 g6prime <= (90/11) g6",
+      "branches": [
+        {
+          "helicity": 0,
+          "polynomial": "(J**4 + 2*J**3 + 17*J**2 + 16*J + 180)/22",
+          "low": [
+            [
+              0,
+              "90/11"
+            ],
+            [
+              2,
+              "156/11"
+            ],
+            [
+              4,
+              "450/11"
+            ],
+            [
+              6,
+              "1308/11"
+            ]
+          ],
+          "at_J_8_plus_h_coeff_desc": [
+            "1/22",
+            "17/11",
+            "449/22",
+            "1360/11",
+            "3258/11"
+          ]
+        },
+        {
+          "helicity": 4,
+          "polynomial": "(J - 6)*(J - 5)*(J + 6)*(J + 7)/22",
+          "low": [
+            [
+              4,
+              "10"
+            ],
+            [
+              5,
+              "0"
+            ],
+            [
+              6,
+              "0"
+            ],
+            [
+              7,
+              "182/11"
+            ]
+          ],
+          "at_J_8_plus_h_coeff_desc": [
+            "1/22",
+            "17/11",
+            "361/22",
+            "612/11",
+            "630/11"
+          ]
+        }
+      ],
+      "arc": "Eq (2.43b)"
+    },
+    {
+      "id": "mixed_fourth_arc",
+      "claim": "4 |C_gamma_gamma_to_gg| <= tau C_gamma4 + C_g4/tau + 2 C_gamma_g_elastic, tau>0",
+      "identities": [
+        [
+          "(t*u - v)**2",
+          "t**2*u**2 - 2*t*u*v + v**2"
+        ],
+        [
+          "(p - q)**2",
+          "p**2 - 2*p*q + q**2"
+        ]
+      ],
+      "prescription": "Real transverse polarization, crossing-compatible transport, pole/IR-subtracted fourth Taylor coefficient. Right and crossed absorptive Gram forms; add t times the second square to the first and divide by t=tau. Apply to each real and imaginary component with either sign. The two crossed diagonal orderings are equal by rotation with polarizations transported.",
+      "weights": "Positive common fourth-arc measure. Includes gg, gamma gamma and gamma g. Mixed contact terms may vary independently of the dimension-six RF\u00b2 coefficient."
+    },
+    {
+      "id": "em_screened_DH",
+      "claim": "g2 + 1/[Mp\u00b2(mu\u00b2+1/4)] + beta\u00b2/Mp\u00b2 <= (89/45)[g2+1/(Mp\u00b2 mu\u00b2)]",
+      "identities": [
+        [
+          "1 - (p - q)/(1 - q)",
+          "(1 - p)/(1 - q)"
+        ],
+        [
+          "-q/(q + 1) + 1/5",
+          "(1 - 4*q)/(5*q + 5)"
+        ],
+        [
+          "16/9 - 1/(1 - q)**2",
+          "(1 - 4*q)*(7 - 4*q)/(9*(1 - q)**2)"
+        ]
+      ],
+      "hypothesis": "M=1; at u=0,-1/4 the Ig identities of 2203.08164 (3.5,3.10) hold with the pole replaced by 1/[Mp\u00b2(mu\u00b2-u)], the same positive heavy kernels and zero additional subtraction. No claim that massive-gravity exchange realizes this hypothesis.",
+      "proof": "For y=1/(4m\u00b2), 0<=y<=1/4. Same-helicity kernel relative to its forward value is (d00-y)/(1-y)<=1. Opposite-helicity kernel is y/(1+y)+d22/(1-y)^2<=89/45 by Wigner unitarity. All spin parities. Integrate against the two positive measures.",
+      "rational_weights": [
+        "89/45",
+        "-1"
+      ],
+      "transfers": [
+        "0",
+        "-1/4"
+      ]
+    },
+    {
+      "id": "em_screened_F4",
+      "claim": "g2+1/(Mp\u00b2mu\u00b2)>=|f2|, 16 a1=g2+f2, 16 a2=g2-f2",
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "-1"
+      ],
+      "hypothesis": "Previous forward Ig hypothesis and ordinary forward If identity.",
+      "proof": "Forward Ig assigns 1 to each diagonal intensity, If assigns +1 or -1 to the two same-helicity parity sectors and 0 to opposite helicities. Both duals have entries in {0,1,2}."
+    },
+    {
+      "id": "gravity_cubic_polarization",
+      "claim": "r+abs(ghat4)/g4<=1",
+      "proof": "From the B4 derivative r<=E[1_opposite z]<=weight_opposite. The all-plus forward amplitude obeys abs(ghat4)/g4<=weight_same by the triangle inequality on squared same-helicity couplings."
+    },
+    {
+      "id": "screened_mixed_fourth_arc",
+      "claim": "4 abs(T) <= tau A2_gamma/M^4 + A4_g/tau + 2 A4_gamma_g",
+      "hypothesis": "The mixed fourth-arc assumptions and a finite forward second photon moment A2_gamma, including its explicit IR subtraction, with the same positive heavy density above M.",
+      "proof": "A4_gamma<=A2_gamma/M^4 by m>=M. Substitute into the mixed fourth-order Gram certificate. A fourth-order mixed amplitude contains additional independent contact operators."
+    },
+    {
+      "id": "QED_GR_massive_matching",
+      "species": {
+        "complex_scalar": [
+          "32/45",
+          "8/15",
+          "1/360",
+          "32/1575"
+        ],
+        "Dirac": [
+          "176/45",
+          "-16/15",
+          "-1/180",
+          "116/1575"
+        ]
+      },
+      "columns": [
+        "g2 M_i^4/alpha\u00b2",
+        "f2 M_i^4/alpha\u00b2",
+        "pi beta M_i\u00b2/alpha",
+        "g4_gravity M_i^4/G\u00b2"
+      ],
+      "identity_coefficients": [
+        "3/140",
+        "1/105"
+      ],
+      "dh_squared_multiplier": "1/92160",
+      "statement": "g4_gravity/G\u00b2 = (c0*g2+c1*f2)/alpha\u00b2 for equal unit charges. (pi beta)^2 <= K N g2 for arbitrary charges, by Cauchy-Schwarz applied to each signed DH contribution.",
+      "assumptions": "One-loop leading heavy minimally coupled complex scalars and Dirac fermions. F4 retains the box, order alpha\u00b2. M_i=2m_i. The beta column uses the printed HMRV (3.60-61) table. The physical DH coefficient has twice this magnitude for both species. N counts Dirac and complex scalar species; independent bare terms are excluded.",
+      "local_dh_squared_multiplier": "1/23040",
+      "local_dh_statement": "(pi beta_loc)^2 <= 4 K N g2. HMRV arc (2.12) uses this same magnitude by s-pole factorization."
+    },
+    {
+      "id": "compact_cubic_13_15",
+      "upper_r": "13/15",
+      "weights": [
+        "13/15",
+        "3/20",
+        "1/45",
+        "0"
+      ],
+      "branches": [
+        {
+          "helicity": 0,
+          "A": "C",
+          "B": "-3*C*(C - 6)/80",
+          "D": "C*(C - 14)*(C - 6)/2160",
+          "threshold_J": 6,
+          "discriminant_shift_desc": [
+            "77/172800",
+            "2363/43200",
+            "32843/14400",
+            "20503/600",
+            "7791/100"
+          ],
+          "low_spin_bernstein": {
+            "0": [
+              "13/15",
+              "13/15",
+              "13/15",
+              "13/15"
+            ],
+            "2": [
+              "13/15",
+              "43/15",
+              "73/15",
+              "103/15"
+            ],
+            "4": [
+              "13/15",
+              "113/15",
+              "107/10",
+              "1003/90"
+            ]
+          }
+        },
+        {
+          "helicity": 4,
+          "A": "C - 21",
+          "B": "-3*C**2/80 + 15*C/8 - 447/20",
+          "D": "C**3/2160 - 89*C**2/2160 + 47*C/40 - 1933/180",
+          "threshold_J": 8,
+          "discriminant_shift_desc": [
+            "77/172800",
+            "2819/43200",
+            "46141/14400",
+            "7777/144",
+            "14737/240"
+          ],
+          "low_spin_bernstein": {
+            "4": [
+              "13/15",
+              "8/15",
+              "1/4",
+              "0"
+            ],
+            "5": [
+              "13/15",
+              "58/15",
+              "83/12",
+              "179/18"
+            ],
+            "6": [
+              "13/15",
+              "118/15",
+              "697/60",
+              "1111/90"
+            ],
+            "7": [
+              "13/15",
+              "188/15",
+              "251/20",
+              "121/15"
+            ]
+          }
+        }
+      ],
+      "identity": "4A(A+Bz+Dz\u00b2)=(2A+Bz)\u00b2+(4AD-B\u00b2)z\u00b2",
+      "bernstein_replay": 992
+    },
+    {
+      "columns": {
+        "h0_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "0",
+              "3/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-5/12",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "1/3",
+              "-2/9",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "h4_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ]
+      },
+      "id": "gravity_continuum_cubic_degree_3",
+      "K": 3,
+      "crossed": false,
+      "weights": [
+        "430251/500000",
+        "1430141762/9210210483",
+        "238487284/9933558497",
+        "-2311189/1037257213"
+      ],
+      "upper_r": "430251/500000",
+      "bernstein_coefficient_count": 992,
+      "minimum": "87785645296646834195377585613/47449416576282939354856764931500000",
+      "proof": "Columns are 1, crossing-null rows (in increasing degree, odd index about T=-S/2), and -r. Low J<16 uses degree-K Bernstein coefficients in four uniform z intervals. For J>=16, t=1/J and s=J\u00b2z/(24+J\u00b2z). Multiply by (1-s)^K, check bidegree (K,2K) on a 6 by 2 mesh. All coefficients exact. For a crossed certificate append b[k,k-i]-c[k,i] for k=4..K and i=0..k-4 and split J parity in the opposite-helicity channel. The columns in C=J(J+1) and z are serialized explicitly."
+    },
+    {
+      "columns": {
+        "h0_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "0",
+              "3/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-5/12",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "1/3",
+              "-2/9",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "15/8",
+              "-49/96",
+              "11/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "5/6",
+              "-43/72",
+              "7/72",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "h4_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-2109/2",
+              "1077/8",
+              "-593/96",
+              "35/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-5578",
+              "1373/2",
+              "-2147/72",
+              "13/24",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ]
+      },
+      "id": "gravity_continuum_cubic_degree_4",
+      "K": 4,
+      "crossed": false,
+      "weights": [
+        "807899/1000000",
+        "1578204617/6736756040",
+        "94280770/1549860651",
+        "-30318781/8766293890",
+        "0",
+        "0"
+      ],
+      "upper_r": "807899/1000000",
+      "bernstein_coefficient_count": 1480,
+      "minimum": "0",
+      "proof": "Columns are 1, crossing-null rows (in increasing degree, odd index about T=-S/2), and -r. Low J<16 uses degree-K Bernstein coefficients in four uniform z intervals. For J>=16, t=1/J and s=J\u00b2z/(24+J\u00b2z). Multiply by (1-s)^K, check bidegree (K,2K) on a 6 by 2 mesh. All coefficients exact. For a crossed certificate append b[k,k-i]-c[k,i] for k=4..K and i=0..k-4 and split J parity in the opposite-helicity channel. The columns in C=J(J+1) and z are serialized explicitly."
+    },
+    {
+      "columns": {
+        "h0_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "0",
+              "3/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-5/12",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "1/3",
+              "-2/9",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "15/8",
+              "-49/96",
+              "11/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "5/6",
+              "-43/72",
+              "7/72",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "31/16",
+              "-269/480",
+              "63/1280",
+              "-1/576",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "4/3",
+              "-359/360",
+              "89/480",
+              "-1/96",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "1/5",
+              "-4/25",
+              "127/3600",
+              "-1/360",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "h4_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-2109/2",
+              "1077/8",
+              "-593/96",
+              "35/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-5578",
+              "1373/2",
+              "-2147/72",
+              "13/24",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-28725/16",
+              "16263/64",
+              "-158011/11520",
+              "341/960",
+              "-41/9216",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-36905/2",
+              "20479/8",
+              "-193231/1440",
+              "599/180",
+              "-5/128",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ]
+      },
+      "id": "gravity_continuum_cubic_degree_5",
+      "K": 5,
+      "crossed": false,
+      "weights": [
+        "377309/500000",
+        "1434196238/4569579719",
+        "709253109/5791525213",
+        "-55479942/7944106109",
+        "307986037/6858301263",
+        "-14591923/8585880119",
+        "779398171/7407040808",
+        "-77517040/3238927703",
+        "241614097/8158656687"
+      ],
+      "upper_r": "377309/500000",
+      "bernstein_coefficient_count": 2064,
+      "minimum": "975261494169788989280827737895439937576365063058485797839717408436714020319087601/107001322112586202016374997215893873765384478977404955061226306024191770623537577984000000",
+      "proof": "Columns are 1, crossing-null rows (in increasing degree, odd index about T=-S/2), and -r. Low J<16 uses degree-K Bernstein coefficients in four uniform z intervals. For J>=16, t=1/J and s=J\u00b2z/(24+J\u00b2z). Multiply by (1-s)^K, check bidegree (K,2K) on a 6 by 2 mesh. All coefficients exact. For a crossed certificate append b[k,k-i]-c[k,i] for k=4..K and i=0..k-4 and split J parity in the opposite-helicity channel. The columns in C=J(J+1) and z are serialized explicitly."
+    },
+    {
+      "columns": {
+        "h0_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "0",
+              "3/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-5/12",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "1/3",
+              "-2/9",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "15/8",
+              "-49/96",
+              "11/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "5/6",
+              "-43/72",
+              "7/72",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "31/16",
+              "-269/480",
+              "63/1280",
+              "-1/576",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "4/3",
+              "-359/360",
+              "89/480",
+              "-1/96",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "1/5",
+              "-4/25",
+              "127/3600",
+              "-1/360",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "63/32",
+              "-563/960",
+              "6401/115200",
+              "-1627/691200",
+              "13/276480",
+              "-1/2764800"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-121/90",
+              "2333/8640",
+              "-967/51840",
+              "53/103680",
+              "-1/207360"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "7/10",
+              "-173/300",
+              "197/1440",
+              "-547/43200",
+              "41/86400",
+              "-1/172800"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "h4_parityNone": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-2109/2",
+              "1077/8",
+              "-593/96",
+              "35/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-5578",
+              "1373/2",
+              "-2147/72",
+              "13/24",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-28725/16",
+              "16263/64",
+              "-158011/11520",
+              "341/960",
+              "-41/9216",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-36905/2",
+              "20479/8",
+              "-193231/1440",
+              "599/180",
+              "-5/128",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-41145/16",
+              "25095/64",
+              "-1362073/57600",
+              "83653/115200",
+              "-2083/172800",
+              "143/1382400",
+              "-1/2764800"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-85895/2",
+              "51745/8",
+              "-36797/96",
+              "33067/2880",
+              "-2383/12960",
+              "31/20736",
+              "-1/207360"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-69289",
+              "40759/4",
+              "-2103817/3600",
+              "40223/2400",
+              "-2743/10800",
+              "167/86400",
+              "-1/172800"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ]
+      },
+      "id": "gravity_continuum_cubic_degree_6",
+      "K": 6,
+      "crossed": false,
+      "weights": [
+        "725529/1000000",
+        "3174829948/8051183857",
+        "1289858551/5998443791",
+        "-30032308/6483487671",
+        "570004334/6583259001",
+        "1265536/8278091369",
+        "-453841863/9775015807",
+        "57463669/4073641573",
+        "-5992631/421854024",
+        "-517073743/9308176952",
+        "44547725/6776185954",
+        "-17899962/8546810015"
+      ],
+      "upper_r": "725529/1000000",
+      "bernstein_coefficient_count": 2744,
+      "minimum": "224708600137982231351871/6092987135648691442990939641063931904",
+      "proof": "Columns are 1, crossing-null rows (in increasing degree, odd index about T=-S/2), and -r. Low J<16 uses degree-K Bernstein coefficients in four uniform z intervals. For J>=16, t=1/J and s=J\u00b2z/(24+J\u00b2z). Multiply by (1-s)^K, check bidegree (K,2K) on a 6 by 2 mesh. All coefficients exact. For a crossed certificate append b[k,k-i]-c[k,i] for k=4..K and i=0..k-4 and split J parity in the opposite-helicity channel. The columns in C=J(J+1) and z are serialized explicitly."
+    },
+    {
+      "columns": {
+        "h0_parity0": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "0",
+              "3/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-5/12",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "0",
+              "1/3",
+              "-2/9",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "15/8",
+              "-49/96",
+              "11/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "5/6",
+              "-43/72",
+              "7/72",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "31/16",
+              "-269/480",
+              "63/1280",
+              "-1/576",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "4/3",
+              "-359/360",
+              "89/480",
+              "-1/96",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "1/5",
+              "-4/25",
+              "127/3600",
+              "-1/360",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "63/32",
+              "-563/960",
+              "6401/115200",
+              "-1627/691200",
+              "13/276480",
+              "-1/2764800"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "7/4",
+              "-121/90",
+              "2333/8640",
+              "-967/51840",
+              "53/103680",
+              "-1/207360"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "7/10",
+              "-173/300",
+              "197/1440",
+              "-547/43200",
+              "41/86400",
+              "-1/172800"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "0",
+              "-1/4",
+              "3/16",
+              "-5/144",
+              "1/576"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "1/5",
+              "-4/25",
+              "127/3600",
+              "-1/360",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "0",
+              "-1/4",
+              "3/16",
+              "-5/144",
+              "1/576"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "-1/6",
+              "5/36",
+              "-731/21600",
+              "427/129600",
+              "-7/51840",
+              "1/518400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "1/5",
+              "-4/25",
+              "127/3600",
+              "-1/360",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "0",
+              "-1/4",
+              "3/16",
+              "-5/144",
+              "1/576"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "h4_parity0": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-2109/2",
+              "1077/8",
+              "-593/96",
+              "35/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-5578",
+              "1373/2",
+              "-2147/72",
+              "13/24",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-28725/16",
+              "16263/64",
+              "-158011/11520",
+              "341/960",
+              "-41/9216",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-36905/2",
+              "20479/8",
+              "-193231/1440",
+              "599/180",
+              "-5/128",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-41145/16",
+              "25095/64",
+              "-1362073/57600",
+              "83653/115200",
+              "-2083/172800",
+              "143/1382400",
+              "-1/2764800"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-85895/2",
+              "51745/8",
+              "-36797/96",
+              "33067/2880",
+              "-2383/12960",
+              "31/20736",
+              "-1/207360"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-69289",
+              "40759/4",
+              "-2103817/3600",
+              "40223/2400",
+              "-2743/10800",
+              "167/86400",
+              "-1/172800"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "3321",
+              "-13816/35",
+              "4601/280",
+              "-143/504",
+              "17/10080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-4385",
+              "250849/504",
+              "-21803/1120",
+              "27871/90720",
+              "-101/72576",
+              "-1/181440"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "28017",
+              "-140726/35",
+              "705409/3150",
+              "-34793/5600",
+              "82429/907200",
+              "-173/259200",
+              "1/518400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "14762",
+              "-262147/140",
+              "2203097/25200",
+              "-3947/2100",
+              "25/1344",
+              "-1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "5665",
+              "-310531/504",
+              "15259/672",
+              "-20801/64800",
+              "23/67200",
+              "1/30240",
+              "-1/3628800"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ],
+        "h4_parity1": [
+          {
+            "z_power": 0,
+            "C_ascending": [
+              "1"
+            ]
+          },
+          {
+            "z_power": 2,
+            "C_ascending": [
+              "-149",
+              "25/2",
+              "-1/4"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-1933/4",
+              "423/8",
+              "-89/48",
+              "1/48"
+            ]
+          },
+          {
+            "z_power": 3,
+            "C_ascending": [
+              "-871",
+              "177/2",
+              "-101/36",
+              "1/36"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-2109/2",
+              "1077/8",
+              "-593/96",
+              "35/288",
+              "-1/1152"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "-5578",
+              "1373/2",
+              "-2147/72",
+              "13/24",
+              "-1/288"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-28725/16",
+              "16263/64",
+              "-158011/11520",
+              "341/960",
+              "-41/9216",
+              "1/46080"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-36905/2",
+              "20479/8",
+              "-193231/1440",
+              "599/180",
+              "-5/128",
+              "1/5760"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-41145/16",
+              "25095/64",
+              "-1362073/57600",
+              "83653/115200",
+              "-2083/172800",
+              "143/1382400",
+              "-1/2764800"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-85895/2",
+              "51745/8",
+              "-36797/96",
+              "33067/2880",
+              "-2383/12960",
+              "31/20736",
+              "-1/207360"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "-69289",
+              "40759/4",
+              "-2103817/3600",
+              "40223/2400",
+              "-2743/10800",
+              "167/86400",
+              "-1/172800"
+            ]
+          },
+          {
+            "z_power": 4,
+            "C_ascending": [
+              "3321",
+              "-27633/70",
+              "1151/70",
+              "-2/7",
+              "1/560"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-10377",
+              "5499/4",
+              "-27179/400",
+              "157/100",
+              "-49/2880",
+              "1/14400"
+            ]
+          },
+          {
+            "z_power": 5,
+            "C_ascending": [
+              "-4385",
+              "250883/504",
+              "-196753/10080",
+              "28829/90720",
+              "-151/72576",
+              "1/181440"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "28017",
+              "-281453/70",
+              "2821771/12600",
+              "-313237/50400",
+              "82519/907200",
+              "-173/259200",
+              "1/518400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "14762",
+              "-262153/140",
+              "2203907/25200",
+              "-7919/4200",
+              "127/6720",
+              "-1/14400"
+            ]
+          },
+          {
+            "z_power": 6,
+            "C_ascending": [
+              "5665",
+              "-310649/504",
+              "46147/2016",
+              "-23299/64800",
+              "631/201600",
+              "-1/30240",
+              "1/3628800"
+            ]
+          },
+          {
+            "z_power": 1,
+            "C_ascending": [
+              "-21",
+              "1"
+            ]
+          }
+        ]
+      },
+      "id": "gravity_continuum_cubic_degree_6_crossed",
+      "K": 6,
+      "crossed": true,
+      "weights": [
+        "723649/1000000",
+        "3825717083/9702757036",
+        "1146129487/5580015856",
+        "-51034387/4373290348",
+        "645668941/9758203253",
+        "45769747/4896056074",
+        "-442362613/8295664357",
+        "127927531/9219082841",
+        "0",
+        "-279333031/9604328068",
+        "52258724/9227085879",
+        "3123792129/8841616264",
+        "62331245/2557017054",
+        "-71819163/4655294341",
+        "-60710113/8930399199",
+        "8704148881/8142432876",
+        "-2792167149/7790839934",
+        "933131/717307328"
+      ],
+      "upper_r": "723649/1000000",
+      "bernstein_coefficient_count": 3836,
+      "minimum": "1283510650903090014760565061239357961952535095611/71008196987588680443013751179090534304796110689890573268025344",
+      "proof": "Columns are 1, crossing-null rows (in increasing degree, odd index about T=-S/2), and -r. Low J<16 uses degree-K Bernstein coefficients in four uniform z intervals. For J>=16, t=1/J and s=J\u00b2z/(24+J\u00b2z). Multiply by (1-s)^K, check bidegree (K,2K) on a 6 by 2 mesh. All coefficients exact. For a crossed certificate append b[k,k-i]-c[k,i] for k=4..K and i=0..k-4 and split J parity in the opposite-helicity channel. The columns in C=J(J+1) and z are serialized explicitly."
+    }
+  ]
+}

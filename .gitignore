@@ -1,0 +1,25 @@
+# Lean 4 build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python environments & caches
+python/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS noise
+.DS_Store

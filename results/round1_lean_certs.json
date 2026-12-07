@@ -1,0 +1,1517 @@
+{
+  "conventions": {
+    "kinematics": "s + t + u = 0, M = 1, 8*pi*G = 1",
+    "invariants": "sigma_2 = s^2 + t^2 + u^2, sigma_3 = s*t*u",
+    "amplitude": "f(s,t) = 1/(s*t*u) + g_0 + g_2*sigma_2 + g_3*sigma_3 + g_4*sigma_2^2 + ...",
+    "virasoro_shapiro": {
+      "g0": 2.4041138063191885,
+      "g2": 1.03692775514337,
+      "g3": 2.8898815968672684,
+      "g4": 0.5041746386909615,
+      "g5": 2.492892332295739,
+      "g6": 0.25050209820652053,
+      "g6_prime": 2.983873677102836,
+      "g2_over_g0": 0.43131392216866604,
+      "g3_over_g0": 1.2020569031595942,
+      "g4_over_g0": 0.2097132994976126
+    }
+  },
+  "analytic_closed_form": {
+    "g2_over_g0_upper": {
+      "bound_num": 1,
+      "bound_den": 2,
+      "valid_all_D": true,
+      "proof": "g_0 - 2 g_2 = <2 y (1 - y^2)> >= 0"
+    },
+    "g2_over_g0_lower": {
+      "bound_num": 0,
+      "bound_den": 1,
+      "valid_all_D": true,
+      "proof": "g_2 = <y^3> >= 0"
+    },
+    "g4_over_g0_upper": {
+      "bound_num": 1,
+      "bound_den": 4,
+      "valid_all_D": true,
+      "proof": "g_0 - 4 g_4 = <2 y (1 - y^4)> >= 0"
+    },
+    "g3_over_g0_lower_X1": {
+      "bound_num": -1,
+      "bound_den": 9,
+      "valid_all_D": true,
+      "proof": "g_3 + X_1 + (1/9)*g_0 = <y^2 (1 - y^2) (4 J^2/(D-2)) + (y/9) (3y - 1)^2 (3y + 2)> >= 0"
+    },
+    "g3_over_g0_upper_N0": {
+      "bound_num": 3,
+      "bound_den": 2,
+      "valid_all_D": true,
+      "proof": "(3/2)*g_0 - g_3 = <y (3 - 3 y^3) + y^4 (4 J^2/(D-2))> >= 0"
+    }
+  },
+  "ratio_certs": {
+    "4": {
+      "g3_over_g0_upper_d2": {
+        "D": 4,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 67,
+        "bound_exact_den": 50,
+        "bound_float": 1.34,
+        "raw_sdp_bound": 1.3397142679753677,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -2840,
+            "coeff_den": 4661
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 818,
+            "coeff_den": 2833
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000571454839305022",
+          "min_P_loc": {
+            "J": 0,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.108409926183667",
+          "Q_inf_leading_coeff_exact": "409/2833"
+        }
+      },
+      "g3_over_g0_lower_d2": {
+        "D": 4,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 439,
+        "bound_exact_den": 10000,
+        "bound_float": 0.0439,
+        "raw_sdp_bound": 0.04360284407016559,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -699,
+            "coeff_den": 4136
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 8904,
+            "coeff_den": 4133
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000593885230964062",
+          "min_P_loc": {
+            "J": 2,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.0612842728797799",
+          "Q_inf_leading_coeff_exact": "4452/4133"
+        }
+      },
+      "g3_over_g0_upper_d4": {
+        "D": 4,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 3231,
+        "bound_exact_den": 2500,
+        "bound_float": 1.2924,
+        "raw_sdp_bound": 1.2919557068830962,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -3803,
+            "coeff_den": 4624
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 474,
+            "coeff_den": 703
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": -2067,
+            "coeff_den": 4993
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": -355,
+            "coeff_den": 2227
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 649,
+            "coeff_den": 1396
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000552772825566513",
+          "min_P_loc": {
+            "J": 10,
+            "y": "0.200886059060072"
+          },
+          "Q_inf_min_50dps": "0.0439200502142299",
+          "Q_inf_leading_coeff_exact": "454163/895360896"
+        }
+      },
+      "g3_over_g0_lower_d4": {
+        "D": 4,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 9,
+        "bound_exact_den": 10000,
+        "bound_float": 0.0009,
+        "raw_sdp_bound": 0.0006100978467971617,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -38,
+            "coeff_den": 4423
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1597,
+            "coeff_den": 3843
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": 1159,
+            "coeff_den": 1933
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 7455,
+            "coeff_den": 3067
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": -5917,
+            "coeff_den": 2064
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000563347295788649",
+          "min_P_loc": {
+            "J": 4,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.00144709422707791",
+          "Q_inf_leading_coeff_exact": "12626801/1823122944"
+        }
+      }
+    },
+    "5": {
+      "g3_over_g0_upper_d2": {
+        "D": 5,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 657,
+        "bound_exact_den": 500,
+        "bound_float": 1.314,
+        "raw_sdp_bound": 1.3137487931349165,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -3213,
+            "coeff_den": 4552
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1,
+            "coeff_den": 3
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000445503132919182",
+          "min_P_loc": {
+            "J": 6,
+            "y": "0.116033866873165"
+          },
+          "Q_inf_min_50dps": "0.136924165897066",
+          "Q_inf_leading_coeff_exact": "4/45"
+        }
+      },
+      "g3_over_g0_lower_d2": {
+        "D": 5,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 413,
+        "bound_exact_den": 10000,
+        "bound_float": 0.0413,
+        "raw_sdp_bound": 0.04104065795139613,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -730,
+            "coeff_den": 4229
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 773,
+            "coeff_den": 362
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000518670946997522",
+          "min_P_loc": {
+            "J": 0,
+            "y": "0.429910969565616"
+          },
+          "Q_inf_min_50dps": "0.0593432954239279",
+          "Q_inf_leading_coeff_exact": "1546/2715"
+        }
+      },
+      "g3_over_g0_upper_d4": {
+        "D": 5,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 12673,
+        "bound_exact_den": 10000,
+        "bound_float": 1.2673,
+        "raw_sdp_bound": 1.2670216167591435,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -3787,
+            "coeff_den": 4324
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 2423,
+            "coeff_den": 3619
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": -284,
+            "coeff_den": 729
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": -220,
+            "coeff_den": 3011
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1039,
+            "coeff_den": 3764
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000473353361353182",
+          "min_P_loc": {
+            "J": 10,
+            "y": "0.217582450449122"
+          },
+          "Q_inf_min_50dps": "0.0323519651858471",
+          "Q_inf_leading_coeff_exact": "1472269/8032550085"
+        }
+      },
+      "g3_over_g0_lower_d4": {
+        "D": 5,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 1,
+        "bound_exact_den": 1250,
+        "bound_float": 0.0008,
+        "raw_sdp_bound": 0.000562710560837329,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -14,
+            "coeff_den": 1611
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 688,
+            "coeff_den": 1667
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": 1179,
+            "coeff_den": 2060
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 9818,
+            "coeff_den": 4075
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": -9773,
+            "coeff_den": 3498
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000469103176679873",
+          "min_P_loc": {
+            "J": 4,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.0012971361411945",
+          "Q_inf_leading_coeff_exact": "57723506/20205541125"
+        }
+      }
+    },
+    "6": {
+      "g3_over_g0_upper_d2": {
+        "D": 6,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 12977,
+        "bound_exact_den": 10000,
+        "bound_float": 1.2977,
+        "raw_sdp_bound": 1.297496827095642,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -2395,
+            "coeff_den": 3157
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1429,
+            "coeff_den": 4041
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000406272027837566",
+          "min_P_loc": {
+            "J": 0,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.154164074688306",
+          "Q_inf_leading_coeff_exact": "1429/24246"
+        }
+      },
+      "g3_over_g0_lower_d2": {
+        "D": 6,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 397,
+        "bound_exact_den": 10000,
+        "bound_float": 0.0397,
+        "raw_sdp_bound": 0.039498057240390363,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -800,
+            "coeff_den": 4597
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 2578,
+            "coeff_den": 1215
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000403882569936101",
+          "min_P_loc": {
+            "J": 0,
+            "y": "0.426137836981799"
+          },
+          "Q_inf_min_50dps": "0.0579900530862941",
+          "Q_inf_leading_coeff_exact": "1289/3645"
+        }
+      },
+      "g3_over_g0_upper_d4": {
+        "D": 6,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 12531,
+        "bound_exact_den": 10000,
+        "bound_float": 1.2531,
+        "raw_sdp_bound": 1.252869414908251,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -4357,
+            "coeff_den": 4792
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 2997,
+            "coeff_den": 4480
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": -839,
+            "coeff_den": 2255
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 35,
+            "coeff_den": 4097
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 481,
+            "coeff_den": 4764
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000439503564637702",
+          "min_P_loc": {
+            "J": 10,
+            "y": "0.236076381122695"
+          },
+          "Q_inf_min_50dps": "0.029096350979403",
+          "Q_inf_leading_coeff_exact": "2304137/28106075520"
+        }
+      },
+      "g3_over_g0_lower_d4": {
+        "D": 6,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 1,
+        "bound_exact_den": 1250,
+        "bound_float": 0.0008,
+        "raw_sdp_bound": 0.0005338030713555829,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -43,
+            "coeff_den": 4946
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1388,
+            "coeff_den": 3385
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": 1214,
+            "coeff_den": 2175
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 2309,
+            "coeff_den": 962
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": -12379,
+            "coeff_den": 4487
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000531786739141838",
+          "min_P_loc": {
+            "J": 0,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.00132548932998534",
+          "Q_inf_leading_coeff_exact": "61197/43164940"
+        }
+      }
+    },
+    "10": {
+      "g3_over_g0_upper_d2": {
+        "D": 10,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 6341,
+        "bound_exact_den": 5000,
+        "bound_float": 1.2682,
+        "raw_sdp_bound": 1.2679775715686117,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -2461,
+            "coeff_den": 2981
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1039,
+            "coeff_den": 2874
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.00044484257406628",
+          "min_P_loc": {
+            "J": 0,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.179829132149624",
+          "Q_inf_leading_coeff_exact": "1039/57480"
+        }
+      },
+      "g3_over_g0_lower_d2": {
+        "D": 10,
+        "d_max": 2,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 37,
+        "bound_exact_den": 1000,
+        "bound_float": 0.037,
+        "raw_sdp_bound": 0.03674562844014572,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -469,
+            "coeff_den": 2677
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 4847,
+            "coeff_den": 2315
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.00050873995232454",
+          "min_P_loc": {
+            "J": 2,
+            "y": "0.110673136307854"
+          },
+          "Q_inf_min_50dps": "0.055675297539685",
+          "Q_inf_leading_coeff_exact": "4847/46300"
+        }
+      },
+      "g3_over_g0_upper_d4": {
+        "D": 10,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": 1,
+          "a4": 0
+        },
+        "bound_exact_num": 12299,
+        "bound_exact_den": 10000,
+        "bound_float": 1.2299,
+        "raw_sdp_bound": 1.229658495232982,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -2222,
+            "coeff_den": 2315
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 2888,
+            "coeff_den": 4395
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": -336,
+            "coeff_den": 1021
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 385,
+            "coeff_den": 4457
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": -269,
+            "coeff_den": 3295
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000482888694148103",
+          "min_P_loc": {
+            "J": 0,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.0194321689899377",
+          "Q_inf_leading_coeff_exact": "1338217/148033015200"
+        }
+      },
+      "g3_over_g0_lower_d4": {
+        "D": 10,
+        "d_max": 4,
+        "objective": {
+          "a2": 0,
+          "a3": -1,
+          "a4": 0
+        },
+        "bound_exact_num": 7,
+        "bound_exact_den": 10000,
+        "bound_float": 0.0007,
+        "raw_sdp_bound": 0.0004802369324099943,
+        "null_constraints": [
+          {
+            "name": "X_1_1",
+            "order_d": 1,
+            "terms": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "coeff_num": -2,
+            "coeff_den": 233
+          },
+          {
+            "name": "X_2_1",
+            "order_d": 2,
+            "terms": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": 1941,
+            "coeff_den": 4817
+          },
+          {
+            "name": "X_3_1",
+            "order_d": 3,
+            "terms": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "coeff_num": 1092,
+            "coeff_den": 2029
+          },
+          {
+            "name": "X_4_1",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                2
+              ],
+              [
+                1,
+                2,
+                -1
+              ]
+            ],
+            "coeff_num": 261,
+            "coeff_den": 109
+          },
+          {
+            "name": "X_4_2",
+            "order_d": 4,
+            "terms": [
+              [
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                0,
+                -1
+              ]
+            ],
+            "coeff_num": -13437,
+            "coeff_den": 4939
+          }
+        ],
+        "certification": {
+          "verified_50dps": true,
+          "min_P_exact_50dps": "0.000416140088666479",
+          "min_P_loc": {
+            "J": 4,
+            "y": "1.0"
+          },
+          "Q_inf_min_50dps": "0.00117323549333855",
+          "Q_inf_leading_coeff_exact": "3535/17227232"
+        }
+      }
+    }
+  },
+  "grav_certs_askey": {
+    "5": {
+      "D": 5,
+      "askey_exponent_min": 2,
+      "bound_exact_num": 150387367257,
+      "bound_exact_den": 11200000000,
+      "bound_float": 13.427443505089286,
+      "ratio_to_VS": 5.585194623397357,
+      "grav_askey_terms": [
+        {
+          "radius_num": 1,
+          "radius_den": 1,
+          "exponent": 2,
+          "weight_num": 451162101771,
+          "weight_den": 11200000000
+        }
+      ],
+      "f0_bernstein_degree": 8,
+      "f0_bernstein_weights": [
+        {
+          "k": 1,
+          "weight_num": 27,
+          "weight_den": 100
+        },
+        {
+          "k": 2,
+          "weight_num": 459,
+          "weight_den": 125
+        },
+        {
+          "k": 4,
+          "weight_num": 4347,
+          "weight_den": 1000
+        },
+        {
+          "k": 5,
+          "weight_num": 711,
+          "weight_den": 1000
+        }
+      ],
+      "certification": {
+        "verified_50dps": true,
+        "askey_positive_definite_all_b": true,
+        "min_spectral_dense_float": 9.88010716249495e-05,
+        "min_spectral_loc": {
+          "m2": 11.309129079794765,
+          "J": 118
+        },
+        "min_hankel_b_0_100": 8.999880591411993e-07,
+        "mpmath_50dps_spot_checks": {
+          "m2=1_J=0": "0.14355518582118732182",
+          "m2=1_J=2": "0.020812397329464758667",
+          "m2=1_J=4": "0.082686464360680601648",
+          "m2=2_J=0": "3.9425706143296255419",
+          "m2=2_J=2": "1.528808793108953357",
+          "m2=11.31_J=118": "0.000098801071620734399423"
+        }
+      }
+    },
+    "6": {
+      "D": 6,
+      "askey_exponent_min": 3,
+      "bound_exact_num": 880222617,
+      "bound_exact_den": 97600000,
+      "bound_float": 9.018674354508196,
+      "ratio_to_VS": 3.751350843209961,
+      "grav_askey_terms": [
+        {
+          "radius_num": 1,
+          "radius_den": 1,
+          "exponent": 3,
+          "weight_num": 880222617,
+          "weight_den": 4880000
+        }
+      ],
+      "f0_bernstein_degree": 8,
+      "f0_bernstein_weights": [
+        {
+          "k": 2,
+          "weight_num": 1271,
+          "weight_den": 500
+        },
+        {
+          "k": 3,
+          "weight_num": 23,
+          "weight_den": 20
+        },
+        {
+          "k": 4,
+          "weight_num": 1327,
+          "weight_den": 250
+        }
+      ],
+      "certification": {
+        "verified_50dps": true,
+        "askey_positive_definite_all_b": true,
+        "min_spectral_dense_float": 5.047604607381155e-05,
+        "min_spectral_loc": {
+          "m2": 12.913975307491427,
+          "J": 120
+        },
+        "min_hankel_b_0_100": 3.0808659984194567e-07,
+        "mpmath_50dps_spot_checks": {
+          "m2=1_J=0": "0.054329350339443754118",
+          "m2=1_J=2": "0.0091763368883001800237",
+          "m2=1_J=4": "0.06737725679650191079",
+          "m2=2_J=0": "3.7492150225225249154",
+          "m2=2_J=2": "1.6099226424185669426",
+          "m2=12.91_J=120": "0.000050476046074655600689"
+        }
+      }
+    },
+    "10": {
+      "D": 10,
+      "askey_exponent_min": 5,
+      "bound_exact_num": 96610014564563,
+      "bound_exact_den": 19457831250000,
+      "bound_float": 4.965096742966305,
+      "ratio_to_VS": 2.0652502930250636,
+      "grav_askey_terms": [
+        {
+          "radius_num": 1,
+          "radius_den": 1,
+          "exponent": 5,
+          "weight_num": 56408707,
+          "weight_den": 4100
+        },
+        {
+          "radius_num": 2,
+          "radius_den": 5,
+          "exponent": 7,
+          "weight_num": 188265243,
+          "weight_den": 41300
+        }
+      ],
+      "f0_bernstein_degree": 8,
+      "f0_bernstein_weights": [
+        {
+          "k": 4,
+          "weight_num": 1123,
+          "weight_den": 125
+        },
+        {
+          "k": 5,
+          "weight_num": 2,
+          "weight_den": 125
+        }
+      ],
+      "certification": {
+        "verified_50dps": true,
+        "askey_positive_definite_all_b": true,
+        "min_spectral_dense_float": 1.0297760597858494e-05,
+        "min_spectral_loc": {
+          "m2": 25.073439012227404,
+          "J": 120
+        },
+        "min_hankel_b_0_100": 7.079366535350295e-10,
+        "mpmath_50dps_spot_checks": {
+          "m2=1_J=0": "0.011020503071049148576",
+          "m2=1_J=2": "0.023741070236785756504",
+          "m2=1_J=4": "0.15493009354247146374",
+          "m2=2_J=0": "3.8290572247405634679",
+          "m2=2_J=2": "1.4201853485745867089",
+          "m2=25.07_J=120": "0.000010297760597860422913"
+        }
+      }
+    }
+  }
+}

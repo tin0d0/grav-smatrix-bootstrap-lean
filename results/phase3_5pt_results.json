@@ -1,0 +1,1097 @@
+{
+  "metadata": {
+    "script": "python/track2/phase3_5pt_siege.py",
+    "owner": "verifier-neon-2",
+    "mpmath_dps": 60,
+    "total_runtime_seconds": 64.16
+  },
+  "mission1_K3_survivor_siege": {
+    "audit_catch_verify_siege_line594": {
+      "bug_location": "theory/verify/verify_siege.py:594 (W_residue)",
+      "description": "W(s,t) = (1+s)(1+t)(1+u) V_{2,4}(s,t) evaluates at s=n to (1+n)(1+t)(1-n-t) * (-Res_{s=n} V_{2,4}). verify_siege.py omitted the factor (1+n), causing the claimed D=5 and D=10 c-windows in uniqueness_siege.md \u00a77.3 to be too wide by 5x-7x and hiding the true leading-trajectory bound c <= 1.",
+      "fable_claimed_D5": [
+        -3.5,
+        2.2011
+      ],
+      "true_all_n_D5": [
+        -0.7,
+        0.36685106319212385
+      ],
+      "fable_claimed_D10": [
+        -0.19057,
+        0.08844
+      ],
+      "true_all_n_D10": [
+        -0.03231196903981374,
+        0.014740334401193662
+      ],
+      "residue_verification_n2_to_n6": [
+        {
+          "n": 2,
+          "num_residue_at_t_m037": "-0.009922500000000000000002554",
+          "rel_err_vs_formula_with_1plusn": 2.5742750014334867e-22,
+          "buggy_verify_siege_ratio": 3.0
+        },
+        {
+          "n": 3,
+          "num_residue_at_t_m037": "0.02837153549999999999999971",
+          "rel_err_vs_formula_with_1plusn": 1.0397456698812117e-23,
+          "buggy_verify_siege_ratio": 4.0
+        },
+        {
+          "n": 4,
+          "num_residue_at_t_m037": "-0.007001896348218749999997538",
+          "rel_err_vs_formula_with_1plusn": 3.5168204867988857e-22,
+          "buggy_verify_siege_ratio": 5.0
+        },
+        {
+          "n": 5,
+          "num_residue_at_t_m037": "-0.001713900094139057343749598",
+          "rel_err_vs_formula_with_1plusn": 2.3483117159541183e-22,
+          "buggy_verify_siege_ratio": 6.0
+        },
+        {
+          "n": 6,
+          "num_residue_at_t_m037": "-0.0007656059329602313375838291",
+          "rel_err_vs_formula_with_1plusn": 2.0284052280467699e-22,
+          "buggy_verify_siege_ratio": 7.0
+        }
+      ]
+    },
+    "wilson_coefficients_50d": {
+      "f_VS": {
+        "g0": "2.404113806319188570799476323022899981529972584681",
+        "g2": "1.0369277551433699263313654864570341680570809195019",
+        "g3": "2.8898815968672684678273701576139756543674708115278",
+        "g4": "0.50417463869096141341989877492489837979993178028262",
+        "g5": "2.4928923322957386374449602775123871179822076019685"
+      },
+      "W_K3": {
+        "g0": "0.0046296296296296296296296296296296296296296296296296",
+        "g2": "-0.0014789094650205761316872427983539094650205761316872",
+        "g3": "0.0057503554133432941377890707684530691874672942020554",
+        "g4": "-0.00029917552583447645176040237768632830361225422953818",
+        "g5": "0.00056699360395351088420615118949867954144959879502176"
+      },
+      "W_K3_exact_closed_forms": {
+        "g0": "1/216",
+        "g2": "-23/15552",
+        "g3": "zeta(3)/108 - 251/46656",
+        "g4": "-335/1119744",
+        "g5": "zeta(5)/216 - (23/7776)*zeta(3) + (-1139/1679616)"
+      }
+    },
+    "high_n_unitarity_windows_n1_to_80": {
+      "D=4": {
+        "exact_c_min_n_le_80": "-133/94",
+        "exact_c_min_float": -1.4148936170212767,
+        "c_min_binding_n_J": [
+          4,
+          4
+        ],
+        "exact_c_max_n_le_80": "41657/41000",
+        "exact_c_max_n_le_80_float": 1.0160243902439023,
+        "c_max_n_le_80_binding_n_J": [
+          5,
+          0
+        ],
+        "asymptotic_leading_traj_ratio": "-n*(n-1)/((n+2)*(n+3)) -> -1 => c <= 1",
+        "true_all_n_c_max_exact": "1/1",
+        "true_all_n_c_max_float": 1.0,
+        "true_all_n_c_max_source": "asymptotic leading trajectory (n->inf, J=2n-2): c <= 1 (beats (5, 0) starting at n = 377!)",
+        "extra_high_n_tightening_above_n36": true,
+        "max_abs_ratio_by_n": {
+          "2": 0.1,
+          "3": 0.6571428571428571,
+          "4": 0.706766917293233,
+          "5": 0.9842283409751063,
+          "6": 0.46705426356589147,
+          "10": 0.5769230769230769,
+          "20": 0.7509881422924901,
+          "36": 0.8502024291497976,
+          "40": 0.8637873754152824,
+          "60": 0.9062980030721967,
+          "80": 0.9285924184543051
+        },
+        "first_n_leading_traj_beats_low_n": 377
+      },
+      "D=5": {
+        "exact_c_min_n_le_80": "-7/10",
+        "exact_c_min_float": -0.7,
+        "c_min_binding_n_J": [
+          4,
+          0
+        ],
+        "exact_c_max_n_le_80": "3060134/8341625",
+        "exact_c_max_n_le_80_float": 0.36685106319212385,
+        "c_max_n_le_80_binding_n_J": [
+          5,
+          0
+        ],
+        "asymptotic_leading_traj_ratio": "-n*(n-1)/((n+2)*(n+3)) -> -1 => c <= 1",
+        "true_all_n_c_max_exact": "3060134/8341625",
+        "true_all_n_c_max_float": 0.36685106319212385,
+        "true_all_n_c_max_source": "(5, 0)",
+        "extra_high_n_tightening_above_n36": false,
+        "max_abs_ratio_by_n": {
+          "2": 0.1,
+          "3": 0.8105263157894737,
+          "4": 1.4285714285714286,
+          "5": 2.7259018722709527,
+          "6": 0.5589430894308943,
+          "10": 0.5769230769230769,
+          "20": 0.7509881422924901,
+          "36": 0.8502024291497976,
+          "40": 0.8637873754152824,
+          "60": 0.9062980030721967,
+          "80": 0.9285924184543051
+        }
+      },
+      "D=6": {
+        "exact_c_min_n_le_80": "-203/680",
+        "exact_c_min_float": -0.2985294117647059,
+        "c_min_binding_n_J": [
+          4,
+          0
+        ],
+        "exact_c_max_n_le_80": "6902/43825",
+        "exact_c_max_n_le_80_float": 0.15749001711351968,
+        "c_max_n_le_80_binding_n_J": [
+          5,
+          0
+        ],
+        "asymptotic_leading_traj_ratio": "-n*(n-1)/((n+2)*(n+3)) -> -1 => c <= 1",
+        "true_all_n_c_max_exact": "6902/43825",
+        "true_all_n_c_max_float": 0.15749001711351968,
+        "true_all_n_c_max_source": "(5, 0)",
+        "extra_high_n_tightening_above_n36": false,
+        "max_abs_ratio_by_n": {
+          "2": 0.1,
+          "3": 1.0,
+          "4": 3.3497536945812807,
+          "5": 6.349608809040857,
+          "6": 1.460673699977207,
+          "10": 0.5769230769230769,
+          "20": 0.7509881422924901,
+          "36": 0.8502024291497976,
+          "40": 0.8637873754152824,
+          "60": 0.9062980030721967,
+          "80": 0.9285924184543051
+        }
+      },
+      "D=10": {
+        "exact_c_min_n_le_80": "-20748/642115",
+        "exact_c_min_float": -0.03231196903981374,
+        "c_min_binding_n_J": [
+          6,
+          0
+        ],
+        "exact_c_max_n_le_80": "41986/2848375",
+        "exact_c_max_n_le_80_float": 0.014740334401193662,
+        "c_max_n_le_80_binding_n_J": [
+          5,
+          0
+        ],
+        "asymptotic_leading_traj_ratio": "-n*(n-1)/((n+2)*(n+3)) -> -1 => c <= 1",
+        "true_all_n_c_max_exact": "41986/2848375",
+        "true_all_n_c_max_float": 0.014740334401193662,
+        "true_all_n_c_max_source": "(5, 0)",
+        "extra_high_n_tightening_above_n36": false,
+        "max_abs_ratio_by_n": {
+          "2": 0.1,
+          "3": 2.0285714285714285,
+          "4": 26.2374245472837,
+          "5": 67.84106606964227,
+          "6": 30.948284171968382,
+          "10": 0.5769230769230769,
+          "20": 0.7509881422924901,
+          "36": 0.8502024291497976,
+          "40": 0.8637873754152824,
+          "60": 0.9062980030721967,
+          "80": 0.9285924184543051
+        }
+      }
+    },
+    "double_copy_sign_change": {
+      "R2_K3_x": "(10 - c)/40 * x^2  (nonnegative for all c <= 10 -> NO sign change at n=2)",
+      "smallest_sign_change_level": 3,
+      "R3_K3_universal_probe": {
+        "x": "(1 - c)/3",
+        "value": "-c^2*(c - 2)*(c^2 - 7*c - 14)/2880"
+      },
+      "fixed_angle_n4_x0": "c/56  (kills all c < 0)",
+      "fixed_angle_n5_x1over5": "-c/140  (kills all c > 0)",
+      "theorem_D_n7_tm3_slope": "1/3150",
+      "samples": [
+        {
+          "c": "1",
+          "x_probe": "0",
+          "R3_val_num": -1,
+          "R3_val_den": 144,
+          "R3_val_float": -0.006944444444444444
+        },
+        {
+          "c": "1/2",
+          "x_probe": "1/6",
+          "R3_val_num": -23,
+          "R3_val_den": 10240,
+          "R3_val_float": -0.00224609375
+        },
+        {
+          "c": "1/100",
+          "x_probe": "33/100",
+          "R3_val_num": -27999101,
+          "R3_val_den": 28800000000000,
+          "R3_val_float": -9.721910069444445e-07
+        },
+        {
+          "c": "-1/100",
+          "x_probe": "101/300",
+          "R3_val_num": -3111011,
+          "R3_val_den": 3200000000000,
+          "R3_val_float": -9.721909375e-07
+        },
+        {
+          "c": "-7/10",
+          "x_probe": "17/30",
+          "R3_val_num": -126567,
+          "R3_val_den": 32000000,
+          "R3_val_float": -0.00395521875
+        },
+        {
+          "c": "-3/2",
+          "x_probe": "5/6",
+          "R3_val_num": -7,
+          "R3_val_den": 2048,
+          "R3_val_float": -0.00341796875
+        }
+      ]
+    },
+    "maximal_susy_6pt_parabola": {
+      "f_K3_exact_defect": "-c*(c + 502)/93312",
+      "f_K3_verdict": "STRICTLY_EXCLUDED_ALL_UNITARY_c_NE_0 (and c > 0 lies strictly BELOW parabola -> excluded even as multi-graviton mixture!)",
+      "K2_and_K3_all_6_pairs_on_parabola": [
+        {
+          "pair": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "in_K2": true,
+          "tangent_slope_dc2_dc1": "-64/17",
+          "tangent_dg0_dc1": "9/17",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.07370371412234261,
+                0.11979166666678481
+              ],
+              "c2_at_endpoints": [
+                0.27455300217556555,
+                -0.45833333333379045
+              ],
+              "g0_range_on_parabola": [
+                2.3647292174687915,
+                2.4666138063192493
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.0066303341047004305,
+                0.007242901938810775
+              ],
+              "c2_at_endpoints": [
+                0.024938026301313698,
+                -0.02729502235034431
+              ],
+              "g0_range_on_parabola": [
+                2.4006007255021524,
+                2.4079448304642064
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        },
+        {
+          "pair": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "in_K2": false,
+          "tangent_slope_dc2_dc1": "-46656/467",
+          "tangent_dg0_dc1": "251/467",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.025786392953769055,
+                0.032189892157744704
+              ],
+              "c2_at_endpoints": [
+                2.56655250332828,
+                -3.2307903491175978
+              ],
+              "g0_range_on_parabola": [
+                2.3902096008808282,
+                2.421346335749537
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.001751056536740625,
+                0.001259119649260232
+              ],
+              "c2_at_endpoints": [
+                0.17489640656663985,
+                -0.12581620299633745
+              ],
+              "g0_range_on_parabola": [
+                2.4031724553684044,
+                2.4047904435471694
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        },
+        {
+          "pair": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "in_K2": false,
+          "tangent_slope_dc2_dc1": "-2916/247",
+          "tangent_dg0_dc1": "139/247",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.009074182240004336,
+                0.018452411302489036
+              ],
+              "c2_at_endpoints": [
+                0.10697251265133698,
+                -0.21847667424101677
+              ],
+              "g0_range_on_parabola": [
+                2.3990015689921966,
+                2.4144744889460843
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.0003400944228943992,
+                0.00024720024336932767
+              ],
+              "c2_at_endpoints": [
+                0.004014825613036829,
+                -0.0029184782334397558
+              ],
+              "g0_range_on_parabola": [
+                2.4039224091412215,
+                2.404252914776134
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        },
+        {
+          "pair": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "in_K2": false,
+          "tangent_slope_dc2_dc1": "-12393/467",
+          "tangent_dg0_dc1": "1/467",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.1493239125589476,
+                0.13307959131056518
+              ],
+              "c2_at_endpoints": [
+                3.962674224652857,
+                -3.5316001482660986
+              ],
+              "g0_range_on_parabola": [
+                2.4037940312523425,
+                2.404398754546592
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.006547083016575084,
+                0.0057376983329913145
+              ],
+              "c2_at_endpoints": [
+                0.17374303049115514,
+                -0.1522640234735606
+              ],
+              "g0_range_on_parabola": [
+                2.40409978682402,
+                2.4041260925762122
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        },
+        {
+          "pair": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "in_K2": false,
+          "tangent_slope_dc2_dc1": "-12393/3952",
+          "tangent_dg0_dc1": "35/3952",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.033316901779869956,
+                0.05556498606538551
+              ],
+              "c2_at_endpoints": [
+                0.10447731085537318,
+                -0.17424658912717228
+              ],
+              "g0_range_on_parabola": [
+                2.4038187236283854,
+                2.4046058522022813
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.001222924997409336,
+                0.0009315457707610997
+              ],
+              "c2_at_endpoints": [
+                0.0038349460416146346,
+                -0.0029212166813709223
+              ],
+              "g0_range_on_parabola": [
+                2.4041029757330903,
+                2.4041220563301127
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        },
+        {
+          "pair": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "in_K2": false,
+          "tangent_slope_dc2_dc1": "-467/3952",
+          "tangent_dg0_dc1": "1/3952",
+          "unitary_parabola_segments": {
+            "D=4": {
+              "c1_unitary_range_on_parabola": [
+                -0.7071160113307151,
+                1.0746639265993672
+              ],
+              "c2_at_endpoints": [
+                0.08355830728680462,
+                -0.12699134071769985
+              ],
+              "g0_range_on_parabola": [
+                2.40393487320328,
+                2.404385719286122
+              ],
+              "survives_on_both_sides_of_VS": true
+            },
+            "D=10": {
+              "c1_unitary_range_on_parabola": [
+                -0.02675154946448355,
+                0.021641614734253356
+              ],
+              "c2_at_endpoints": [
+                0.003161177259861814,
+                -0.00255734685739617
+              ],
+              "g0_range_on_parabola": [
+                2.4041070371924036,
+                2.404119282429721
+              ],
+              "survives_on_both_sides_of_VS": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mission2_5pt_factorization_siege": {
+    "shift_group_verification_40d": {
+      "T1_to_T5_max_err": {
+        "T_1": 4.304788882405838e-42,
+        "T_2": 3.4438311059246704e-41,
+        "T_3": 1.1479437019748901e-41,
+        "T_4": 2.8698592549372254e-42,
+        "T_5": 1.1479437019748901e-41
+      },
+      "universal_KLT_shift_theorem_4_orderings": {
+        "(1, 2, 3, 4, 5)": {
+          "sign": 1,
+          "max_abs_err_40d": 4.304788882405838e-42
+        },
+        "(1, 3, 2, 4, 5)": {
+          "sign": 1,
+          "max_abs_err_40d": 5.739718509874451e-41
+        },
+        "(2, 1, 4, 3, 5)": {
+          "sign": -1,
+          "max_abs_err_40d": 1.8367099231598242e-40
+        },
+        "(3, 1, 4, 2, 5)": {
+          "sign": -1,
+          "max_abs_err_40d": 9.183549615799121e-41
+        }
+      },
+      "T1_exact_symbolic": [
+        [
+          "(s12 - 1)/(s12 - s34 + s51 - 1)",
+          "(-s12*s34 + s34)/(s12**2 + s12*s23 - s12*s34 - s12*s45 + s12*s51 - s12 - s23*s34 + s23*s51 - s23 + s34*s45 - s45*s51 + s45)"
+        ],
+        [
+          "(s23 + s34 - s51)/(s12 - s34 + s51 - 1)",
+          "(s12**2 - 2*s12*s34 - s12*s45 + s12*s51 - s12 - s23*s34 + s34*s45 + s34 - s45*s51 + s45)/(s12**2 + s12*s23 - s12*s34 - s12*s45 + s12*s51 - s12 - s23*s34 + s23*s51 - s23 + s34*s45 - s45*s51 + s45)"
+        ]
+      ]
+    },
+    "part_A_open_string_siege": {
+      "open_superstring_shifted_boxes": [
+        {
+          "box": "a_i >= 0, sum <= 1",
+          "num_shifts": 6,
+          "num_parameters": 24,
+          "distinct_D5_invariant_before_factorization": 1,
+          "distinct_after_s45_eq_0_factorization": 1,
+          "unique_undeformed_open_superstring": true
+        },
+        {
+          "box": "a_i >= 0, sum <= 2",
+          "num_shifts": 21,
+          "num_parameters": 84,
+          "distinct_D5_invariant_before_factorization": 3,
+          "distinct_after_s45_eq_0_factorization": 1,
+          "unique_undeformed_open_superstring": true
+        },
+        {
+          "box": "a_i >= 0, sum <= 3",
+          "num_shifts": 56,
+          "num_parameters": 224,
+          "distinct_D5_invariant_before_factorization": 9,
+          "distinct_after_s45_eq_0_factorization": 1,
+          "unique_undeformed_open_superstring": true
+        },
+        {
+          "box": "a_i in {-1,0,1}, a_4 >= 0, sum|a_i| <= 2",
+          "num_shifts": 42,
+          "num_parameters": 168,
+          "distinct_D5_invariant_before_factorization": 4,
+          "distinct_after_s45_eq_0_factorization": 1,
+          "unique_undeformed_open_superstring": true
+        }
+      ],
+      "open_superstring_verdict": "EXACT OBSTRUCTION in shifted disk-integral basis: D_5 symmetry + s_45=0 massless factorization collapses all 4 boxes (up to 224 parameters, including signed shifts with a_4 >= 0) to dim = 1 (pure undeformed 5-point open superstring ONLY).",
+      "degree2_D5_intertwiner_P2": {
+        "matrix": [
+          [
+            "-s12*s34 + s12*s51 + s34*s45",
+            "(-s12 - s23 + s45)*(s23 + s34 - s51)"
+          ],
+          [
+            "s12*s34",
+            "s12*s23 + s12*s34 + s23*s34 + s45*s51"
+          ]
+        ],
+        "s45_eq_0_eigenvalue": "s12*s23 (independent of s34, s51; violates Regge bound by +2 powers)"
+      },
+      "scalar_veneziano_u_variable_satellite": {
+        "P_sat_formula": "u12*u23 + u23*u34 + u34*u45 + u45*u51 + u51*u12 - 1",
+        "s45_eq_0_residue": "B(-s12,-s23) + eps*B(1-s12,1-s23)",
+        "double_residues_m_n_le_3": [
+          {
+            "n": 0,
+            "m": 0,
+            "deg_Z5": 0,
+            "deg_I_Psat": -1
+          },
+          {
+            "n": 0,
+            "m": 1,
+            "deg_Z5": 1,
+            "deg_I_Psat": 0
+          },
+          {
+            "n": 0,
+            "m": 2,
+            "deg_Z5": 2,
+            "deg_I_Psat": 1
+          },
+          {
+            "n": 0,
+            "m": 3,
+            "deg_Z5": 3,
+            "deg_I_Psat": 2
+          },
+          {
+            "n": 1,
+            "m": 0,
+            "deg_Z5": 1,
+            "deg_I_Psat": 0
+          },
+          {
+            "n": 1,
+            "m": 1,
+            "deg_Z5": 2,
+            "deg_I_Psat": 1
+          },
+          {
+            "n": 1,
+            "m": 2,
+            "deg_Z5": 3,
+            "deg_I_Psat": 2
+          },
+          {
+            "n": 1,
+            "m": 3,
+            "deg_Z5": 4,
+            "deg_I_Psat": 3
+          },
+          {
+            "n": 2,
+            "m": 0,
+            "deg_Z5": 2,
+            "deg_I_Psat": 1
+          },
+          {
+            "n": 2,
+            "m": 1,
+            "deg_Z5": 3,
+            "deg_I_Psat": 2
+          },
+          {
+            "n": 2,
+            "m": 2,
+            "deg_Z5": 4,
+            "deg_I_Psat": 3
+          },
+          {
+            "n": 2,
+            "m": 3,
+            "deg_Z5": 5,
+            "deg_I_Psat": 4
+          },
+          {
+            "n": 3,
+            "m": 0,
+            "deg_Z5": 3,
+            "deg_I_Psat": 2
+          },
+          {
+            "n": 3,
+            "m": 1,
+            "deg_Z5": 4,
+            "deg_I_Psat": 3
+          },
+          {
+            "n": 3,
+            "m": 2,
+            "deg_Z5": 5,
+            "deg_I_Psat": 4
+          },
+          {
+            "n": 3,
+            "m": 3,
+            "deg_Z5": 6,
+            "deg_I_Psat": 5
+          }
+        ],
+        "level11_exact_decomposition": "a*b + c + (1/2 + eps)*(a + b) + (1/2 + 5*eps)",
+        "extreme_point_eps_neg_half_obstruction": "g_0^2 = 0 yet (J1=0,J2=0) double residue = -2 != 0 (kills eps = -1/2!)"
+      }
+    },
+    "part_B_closed_klt_bilinear_siege": {
+      "non_symmetric_KLT_boxes": [
+        {
+          "box": "pos1 x pos1 (sum<=1, 6x6)",
+          "left_basis_size": 6,
+          "right_basis_size": 6,
+          "total_non_symmetric_C_ab_params": 36,
+          "S5_invariant_raw_null": 1,
+          "distinct_S5_invariant_closed_amplitudes": 1,
+          "unique_undeformed_M5_VS": true
+        },
+        {
+          "box": "pm1 x pm1 (a_i in {-1,0,1}, sum|a|<=1, INCLUDES L!=R & neg shifts!)",
+          "left_basis_size": 11,
+          "right_basis_size": 11,
+          "total_non_symmetric_C_ab_params": 121,
+          "S5_invariant_raw_null": 1,
+          "distinct_S5_invariant_closed_amplitudes": 1,
+          "unique_undeformed_M5_VS": true
+        },
+        {
+          "box": "pos2 x pm1 (asymmetric 21x11)",
+          "left_basis_size": 21,
+          "right_basis_size": 11,
+          "total_non_symmetric_C_ab_params": 231,
+          "S5_invariant_raw_null": 1,
+          "distinct_S5_invariant_closed_amplitudes": 1,
+          "unique_undeformed_M5_VS": true
+        },
+        {
+          "box": "pos2 x pos2 (sum<=2, 21x21 non-sym)",
+          "left_basis_size": 21,
+          "right_basis_size": 21,
+          "total_non_symmetric_C_ab_params": 441,
+          "S5_invariant_raw_null": 1,
+          "distinct_S5_invariant_closed_amplitudes": 1,
+          "unique_undeformed_M5_VS": true
+        }
+      ],
+      "S5_Sym2_intertwiner_dims_deg0_to_3": [
+        {
+          "deg": 0,
+          "total": 1,
+          "scalar_qI3": 1,
+          "non_scalar": 0
+        },
+        {
+          "deg": 1,
+          "total": 1,
+          "scalar_qI3": 1,
+          "non_scalar": 0
+        },
+        {
+          "deg": 2,
+          "total": 2,
+          "scalar_qI3": 2,
+          "non_scalar": 0
+        },
+        {
+          "deg": 3,
+          "total": 4,
+          "scalar_qI3": 3,
+          "non_scalar": 1
+        }
+      ],
+      "verdict": "EXACT OBSTRUCTION inside the finite-dimensional shifted 5-point KLT bilinear class (INCLUDING arbitrary non-symmetric L != R, non-PSD C_{ab}, and negative shifts a_i in {-1,0,1} where f_sat1 lives at 4 points!): S_5 permutation symmetry ALONE collapses all 4 boxes (up to 441 parameters) to dim = 1 = pure undeformed M_5^{VS}!",
+      "exact_scope_and_five_point_reconciliation": "This proves no single-tension same-spectrum deformation (f_sat1, f_K3, etc.) lifts inside the fixed-tension shifted KLT bilinear / worldsheet twisted-cohomology class (symmetric or non-symmetric). In full agreement with theorist-fable's theory/five_point.md Theorem 1, multi-tension convex mixtures sum_i w_i M_5^{VS}(L_i s) lie OUTSIDE fixed-tension Koba-Nielsen cohomology and pass all <=5-point tree tests."
+    },
+    "part_C_hVS_3g_X1_extraction_and_classification": {
+      "Res_s45_eq_1_G_VS_extractions_40d": [
+        {
+          "point": "ptA",
+          "s34": -0.19,
+          "s51": -0.67,
+          "rank1_det_rel": 8.643804847370255e-18,
+          "match_H_VS_rel_err": 1.011957040316917e-17
+        },
+        {
+          "point": "ptB",
+          "s34": -0.43,
+          "s51": -0.81,
+          "rank1_det_rel": 7.325191643630116e-18,
+          "match_H_VS_rel_err": 3.9244769871302265e-18
+        }
+      ],
+      "exact_stripped_h_VS": "-(st + tu + us) * Gamma(-s)*Gamma(-t)*Gamma(-u) / (Gamma(1+s)*Gamma(1+t)*Gamma(1+u))  (s+t+u = 1)",
+      "theorem_B_classification_A_K_h_K0_to_6": [
+        {
+          "K": 0,
+          "dim_A_K_h": 1,
+          "formula_floor_Kplus2_sq_over_4": 1,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "K": 1,
+          "dim_A_K_h": 2,
+          "formula_floor_Kplus2_sq_over_4": 2,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "K": 2,
+          "dim_A_K_h": 4,
+          "formula_floor_Kplus2_sq_over_4": 4,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "K": 3,
+          "dim_A_K_h": 6,
+          "formula_floor_Kplus2_sq_over_4": 6,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "K": 4,
+          "dim_A_K_h": 9,
+          "formula_floor_Kplus2_sq_over_4": 9,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "K": 5,
+          "dim_A_K_h": 12,
+          "formula_floor_Kplus2_sq_over_4": 12,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "K": 6,
+          "dim_A_K_h": 16,
+          "formula_floor_Kplus2_sq_over_4": 16,
+          "W_ab_1_basis_pairs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        }
+      ],
+      "level2_mixed_Gram_couplings": {
+        "rho20_hVS": "(7*D - 6)/(16*(D - 1))",
+        "rho20_W11": "-(D - 2)/(8*(D - 1))",
+        "rho20_W22": "(9*D - 10)/(24*(D - 1))",
+        "alpha_cancel_W11": "(7*D - 6)/(2*(D - 2))",
+        "beta_cancel_W22": "-3*(7*D - 6)/(2*(9*D - 10))"
+      }
+    }
+  }
+}

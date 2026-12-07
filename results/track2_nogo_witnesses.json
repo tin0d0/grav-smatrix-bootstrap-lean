@@ -1,0 +1,1072 @@
+{
+  "metadata": {
+    "description": "Exact rational partial-wave unitarity counterexample witnesses (rho_{n,J}^{(D)} < 0) formatted for zero-sorry Lean 4 formalization.",
+    "gegenbauer_convention": "P_J^{(D)}(x) = C_J^{((D-3)/2)}(x) / C_J^{((D-3)/2)}(1), normalized so P_J^{(D)}(1) = 1.",
+    "polynomial_convention": "residue_poly_x_coeffs[k] = [num, den] is the exact rational coefficient of x^k in R_n(x) = -Res_{s=m_n^2} f(s, t(x)).",
+    "verification_guarantee": "Every witness was verified identically in Q[x] (sum_J rho_J * P_J^{(D)}(x) == R_n(x)) AND cross-checked against 60-digit mpmath to < 1e-45.",
+    "total_witnesses": 19
+  },
+  "witnesses": [
+    {
+      "witness_id": "W01_OpenSuperstring_D11_n3_J0",
+      "family": "Benchmark_OpenSuperstring",
+      "theorem_statement": "Open superstring A_open(s,t) = -Gamma(-s)Gamma(-t)/Gamma(1-s-t) violates partial-wave unitarity in D=11 at level n=3, spin J=0: rho_{3,0}^{(11)} = -1/240 < 0 (general formula: (10-D)/(24(D-1))).",
+      "D": 11,
+      "n": 3,
+      "J": 0,
+      "even_only": false,
+      "parameter": {
+        "amplitude": "A_open",
+        "critical_D": 10
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          24
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 240,
+          "decimal": -0.004166666666666667
+        },
+        "1": {
+          "num": 0,
+          "den": 1,
+          "decimal": 0.0
+        },
+        "2": {
+          "num": 27,
+          "den": 80,
+          "decimal": 0.3375
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 240,
+        "decimal": -0.004166666666666667
+      },
+      "lean_proof_hint": "Expand R_3(x) = (9/24)*x^2 - 1/24 = (1/6)*((9/4)*x^2 - 1/4) in D=11 Gegenbauer P_0^(11)=1, P_2^(11)=(10x^2-1)/9: R_3(x) = (-1/240)*P_0^(11) + (27/80)*P_2^(11). Prove by ring + norm_num."
+    },
+    {
+      "witness_id": "W02_ClosedVS_Scalar_D24_n4_J4",
+      "family": "Benchmark_ClosedVS_Scalar",
+      "theorem_statement": "Stripped Virasoro-Shapiro f_VS(s,t) violates D-dim scalar Gegenbauer unitarity in D=24 at level n=4, spin J=4: rho_{4,4}^{(24)} = -88/62775 < 0 (general formula: D(23-D)(D-2)/(18(D+1)(D+3)(D+7))).",
+      "D": 24,
+      "n": 4,
+      "J": 4,
+      "even_only": true,
+      "parameter": {
+        "amplitude": "f_VS",
+        "scalar_critical_D": 23
+      },
+      "residue_poly_x_coeffs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          144
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          18
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": 89,
+          "den": 745200,
+          "decimal": 0.00011943102522812668
+        },
+        "2": {
+          "num": 407,
+          "den": 432216,
+          "decimal": 0.0009416588002295149
+        },
+        "4": {
+          "num": -88,
+          "den": 62775,
+          "decimal": -0.0014018319394663481
+        },
+        "6": {
+          "num": 4576,
+          "den": 72819,
+          "decimal": 0.06284074211400871
+        }
+      },
+      "negative_coeff": {
+        "J": 4,
+        "num": -88,
+        "den": 62775,
+        "decimal": -0.0014018319394663481
+      },
+      "lean_proof_hint": "Degree-6 even polynomial R_4(x) = (1/144)*x^2*(4x^2-1)^2. Match against P_0, P_2, P_4, P_6^(24) by ring + norm_num."
+    },
+    {
+      "witness_id": "W03_ClosedVS_Scalar_D25_n3_J2",
+      "family": "Benchmark_ClosedVS_Scalar",
+      "theorem_statement": "Stripped Virasoro-Shapiro f_VS(s,t) violates D-dim scalar Gegenbauer unitarity in D=25 at level n=3, spin J=2: rho_{3,2}^{(25)} = -23/21504 < 0 (general formula: (24-D)(D-2)/(32(D-1)(D+3))).",
+      "D": 25,
+      "n": 3,
+      "J": 2,
+      "even_only": true,
+      "parameter": {
+        "amplitude": "f_VS",
+        "n3_critical_D": 24
+      },
+      "residue_poly_x_coeffs": [
+        [
+          1,
+          576
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          32
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          64
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": 133,
+          "den": 119808,
+          "decimal": 0.0011101095085470085
+        },
+        "2": {
+          "num": -23,
+          "den": 21504,
+          "decimal": -0.0010695684523809525
+        },
+        "4": {
+          "num": 5175,
+          "den": 46592,
+          "decimal": 0.11107057005494506
+        }
+      },
+      "negative_coeff": {
+        "J": 2,
+        "num": -23,
+        "den": 21504,
+        "decimal": -0.0010695684523809525
+      },
+      "lean_proof_hint": "Degree-4 even polynomial R_3(x) = (1/36)*((9/4)*x^2 - 1/4)^2. Match against P_0,P_2,P_4^(25) by ring + norm_num."
+    },
+    {
+      "witness_id": "W04_Sat1_eps1_D11_n3_J0",
+      "family": "Family_C1_Satellite_k1",
+      "theorem_statement": "Satellite-deformed Virasoro-Shapiro f_VS + f^(1) (proven unitary for D<=10) violates scalar Gegenbauer unitarity in D=11 at level n=3, spin J=0: rho_{3,0}^{(11)} = -47/92160 < 0.",
+      "D": 11,
+      "n": 3,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "eps1": "1",
+        "critical_D": 10
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -23,
+          2304
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          11,
+          128
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          256
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -47,
+          "den": 92160,
+          "decimal": -0.0005099826388888889
+        },
+        "2": {
+          "num": 1629,
+          "den": 17920,
+          "decimal": 0.09090401785714286
+        },
+        "4": {
+          "num": 297,
+          "den": 14336,
+          "decimal": 0.020717075892857144
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -47,
+        "den": 92160,
+        "decimal": -0.0005099826388888889
+      },
+      "lean_proof_hint": "Degree-4 even polynomial R_3(x; eps=1) = (1/36)*((9/4)*x^2 - 1/4)*((9/16)*x^2 + 23/16). Match in D=11 Gegenbauer by ring + norm_num."
+    },
+    {
+      "witness_id": "W05_Sat1_D10_eps_neg1over4_n2_J0",
+      "family": "Family_C1_Satellite_k1",
+      "theorem_statement": "Satellite deformation f_VS + eps*f^(1) in D=10 violates unitarity for all eps < -3/16 at (n=2, J=0): rho_{2,0}^{(10)}(eps) = (16*eps + 3)/108. At eps = -1/4, rho_{2,0}^{(10)} = -1/108 < 0.",
+      "D": 10,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "eps1": "-1/4",
+        "threshold": "-3/16"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          24
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          24
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 108,
+          "decimal": -0.009259259259259259
+        },
+        "2": {
+          "num": 7,
+          "den": 27,
+          "decimal": 0.25925925925925924
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 108,
+        "decimal": -0.009259259259259259
+      },
+      "lean_proof_hint": "Degree-2 polynomial R_2(x; -1/4) = (7/24)*x^2 - 1/24. In D=10, P_2^(10)=(9x^2-1)/8, giving rho_0 = -1/108 < 0. Immediate 3-line Lean proof!"
+    },
+    {
+      "witness_id": "W06_Sat1_D4_eps_neg1_n2_J0",
+      "family": "Family_C1_Satellite_k1",
+      "theorem_statement": "Satellite deformation f_VS + eps*f^(1) in D=4 violates unitarity for all eps < -3/4 at (n=2, J=0): rho_{2,0}^{(4)}(eps) = (4*eps + 3)/36. At eps = -1, rho_{2,0}^{(4)} = -1/36 < 0.",
+      "D": 4,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "eps1": "-1",
+        "threshold": "-3/4"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          6
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          12
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 36,
+          "decimal": -0.027777777777777776
+        },
+        "2": {
+          "num": 5,
+          "den": 18,
+          "decimal": 0.2777777777777778
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 36,
+        "decimal": -0.027777777777777776
+      },
+      "lean_proof_hint": "Degree-2 polynomial R_2(x; -1) = (5/12)*x^2 - 1/6. In D=4 (Legendre P_2=(3x^2-1)/2), rho_0 = -1/36 < 0."
+    },
+    {
+      "witness_id": "W07_Sat1_D10_eps_3over2_n3_J4",
+      "family": "Family_C1_Satellite_k1",
+      "theorem_statement": "Satellite deformation f_VS + eps*f^(1) violates unitarity in EVERY dimension D>=4 for eps > 1 on the leading Regge trajectory J=2n-2 (factor 1 - eps*n/(n+1) < 0 for n > 1/(eps-1)). At eps=3/2, D=10, (n=3, J=4): rho_{3,4}^{(10)} = -45/4576 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 4,
+      "even_only": true,
+      "parameter": {
+        "eps1": "3/2",
+        "threshold": "1"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -73,
+          4608
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          37,
+          256
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -9,
+          512
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 3168,
+          "decimal": -0.0003156565656565657
+        },
+        "2": {
+          "num": 227,
+          "den": 1872,
+          "decimal": 0.12126068376068376
+        },
+        "4": {
+          "num": -45,
+          "den": 4576,
+          "decimal": -0.009833916083916084
+        }
+      },
+      "negative_coeff": {
+        "J": 4,
+        "num": -45,
+        "den": 4576,
+        "decimal": -0.009833916083916084
+      },
+      "lean_proof_hint": "Leading x^4 coefficient of R_3(x; 3/2) is negative: (9/16)*(1 - (3/2)*(3/4))/36 < 0, forcing rho_{3,4}^{(D)} < 0 in EVERY D >= 3!"
+    },
+    {
+      "witness_id": "W08_Sat2_D10_eps2_neg1over10_n3_J0",
+      "family": "Family_C2_Satellite_k2",
+      "theorem_statement": "Second satellite deformation f_VS + eps2*f^(2) in D=10 violates unitarity at (n=3, J=0) for eps2 = -1/10: rho_{3,0}^{(10)} = -299/39600 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "eps2": "-1/10"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -23,
+          2304
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -49,
+          3200
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          873,
+          6400
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -299,
+          "den": 39600,
+          "decimal": -0.0075505050505050506
+        },
+        "2": {
+          "num": 991,
+          "den": 23400,
+          "decimal": 0.04235042735042735
+        },
+        "4": {
+          "num": 873,
+          "den": 11440,
+          "decimal": 0.07631118881118881
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -299,
+        "den": 39600,
+        "decimal": -0.0075505050505050506
+      },
+      "lean_proof_hint": "Degree-4 even polynomial in D=10 Gegenbauer basis; verify by ring + norm_num."
+    },
+    {
+      "witness_id": "W09_OpenCR_D10_r4_n3_J0",
+      "family": "Family_A1_Open_CheungRemmen",
+      "theorem_statement": "Open-string Cheung-Remmen hypergeometric amplitude A_CR(s,t; r) violates unitarity in D=10 for ALL r > 3 at (n=3, J=0): rho_{3,0}^{(10)}(r) = -r(r-3)/(2(r+1)(r+2)(r+3)). At r=4, rho_{3,0}^{(10)} = -1/105 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 0,
+      "even_only": false,
+      "parameter": {
+        "r": "4",
+        "threshold_n3": "3"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          30
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          14
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 105,
+          "decimal": -0.009523809523809525
+        },
+        "1": {
+          "num": 1,
+          "den": 7,
+          "decimal": 0.14285714285714285
+        },
+        "2": {
+          "num": 4,
+          "den": 21,
+          "decimal": 0.19047619047619047
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 105,
+        "decimal": -0.009523809523809525
+      },
+      "lean_proof_hint": "Degree-2 polynomial in x expanded in D=10 Gegenbauer P_0, P_1, P_2^(10). rho_0 = -1/105 < 0."
+    },
+    {
+      "witness_id": "W10_OpenCR_D10_r2_n4_J0",
+      "family": "Family_A1_Open_CheungRemmen",
+      "theorem_statement": "Open-string Cheung-Remmen hypergeometric amplitude A_CR(s,t; r=2) violates unitarity in D=10 at (n=4, J=0): rho_{4,0}^{(10)} = -1/540 < 0.",
+      "D": 10,
+      "n": 4,
+      "J": 0,
+      "even_only": false,
+      "parameter": {
+        "r": "2"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          60
+        ],
+        [
+          1,
+          180
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 540,
+          "decimal": -0.001851851851851852
+        },
+        "1": {
+          "num": 71,
+          "den": 1980,
+          "decimal": 0.03585858585858586
+        },
+        "2": {
+          "num": 16,
+          "den": 135,
+          "decimal": 0.11851851851851852
+        },
+        "3": {
+          "num": 8,
+          "den": 99,
+          "decimal": 0.08080808080808081
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 540,
+        "decimal": -0.001851851851851852
+      },
+      "lean_proof_hint": "Degree-3 polynomial in x expanded in D=10 Gegenbauer P_0..P_3^(10). rho_0 = -1/540 < 0."
+    },
+    {
+      "witness_id": "W11_ClosedHVS_etaNeg1_D10_r1_n2_J0",
+      "family": "Family_A2_Closed_HVS",
+      "theorem_statement": "Alternating-sign closed hypergeometric Virasoro-Shapiro f_HVS(s,t; r=1, eta=-1) violates unitarity in D=10 at (n=2, J=0): rho_{2,0}^{(10)} = -95/1296 < 0.",
+      "D": 10,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "r": "1",
+        "eta": -1,
+        "power": 1
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          49,
+          144
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -95,
+          "den": 1296,
+          "decimal": -0.07330246913580248
+        },
+        "2": {
+          "num": 49,
+          "den": 162,
+          "decimal": 0.30246913580246915
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -95,
+        "den": 1296,
+        "decimal": -0.07330246913580248
+      },
+      "lean_proof_hint": "Degree-2 even polynomial in D=10 Gegenbauer basis; immediate 3-line Lean proof!"
+    },
+    {
+      "witness_id": "W12_ClosedHVS_etaPos1_D10_r1_n5_J0",
+      "family": "Family_A2_Closed_HVS",
+      "theorem_statement": "Closed hypergeometric Virasoro-Shapiro f_HVS(s,t; r=1, eta=+1) violates unitarity in D=10 at (n=5, J=0): rho_{5,0}^{(10)} = -2170243189/6725182464000 < 0 (while remaining unitary in D=4).",
+      "D": 10,
+      "n": 5,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "r": "1",
+        "eta": 1,
+        "power": 1
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -240991,
+          393216000
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -747433,
+          1337720832
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4854595,
+          297271296
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -19911875,
+          445906944
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          371715625,
+          5350883328
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -2170243189,
+          "den": 6725182464000,
+          "decimal": -0.00032270398619180127
+        },
+        "2": {
+          "num": 5950621,
+          "den": 1222760448,
+          "decimal": 0.0048665468446686296
+        },
+        "4": {
+          "num": 568248275,
+          "den": 45973204992,
+          "decimal": 0.012360423318297765
+        },
+        "6": {
+          "num": 13750625,
+          "den": 989853696,
+          "decimal": 0.013891573123953865
+        },
+        "8": {
+          "num": 21865625,
+          "den": 2382815232,
+          "decimal": 0.009176382921493764
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -2170243189,
+        "den": 6725182464000,
+        "decimal": -0.00032270398619180127
+      },
+      "lean_proof_hint": "Degree-8 even polynomial in D=10 Gegenbauer basis; exact rational rho_{5,0}^{(10)} < 0."
+    },
+    {
+      "witness_id": "W13_ClosedHVSsq_D10_r0_n4_J0",
+      "family": "Family_A3_Closed_HVS_sq",
+      "theorem_statement": "Squared-Pochhammer closed hypergeometric Virasoro-Shapiro f_HVS-sq(s,t; r=0) violates unitarity in D=10 at (n=4, J=0): rho_{4,0}^{(10)} = -1141969/1494484992 < 0 (while remaining unitary in D=4).",
+      "D": 10,
+      "n": 4,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "r": "0",
+        "eta": 1,
+        "power": 2
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -521,
+          161280
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          78401,
+          5806080
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          13927,
+          725760
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          11969,
+          362880
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1141969,
+          "den": 1494484992,
+          "decimal": -0.0007641220929704726
+        },
+        "2": {
+          "num": 174017,
+          "den": 6531840,
+          "decimal": 0.02664134455222418
+        },
+        "4": {
+          "num": 45833,
+          "den": 1696464,
+          "decimal": 0.027016783144234124
+        },
+        "6": {
+          "num": 11969,
+          "den": 1253070,
+          "decimal": 0.009551740924289944
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1141969,
+        "den": 1494484992,
+        "decimal": -0.0007641220929704726
+      },
+      "lean_proof_hint": "Degree-6 even polynomial in D=10 Gegenbauer basis; exact rational rho_{4,0}^{(10)} < 0."
+    },
+    {
+      "witness_id": "W14_ClosedCoon_B1_D10_q1over2_n2_J0",
+      "family": "Family_B1_ClosedCoon_DoubleCopy",
+      "theorem_statement": "Closed-string symmetrized Coon double-copy (Family B1) violates unitarity in D=10 for all 0 < q < (sqrt(7)-1)/2 at (n=2, J=0): rho_{2,0}^{(10)}(q) = -(q^2+q-3)(2q^2+2q-3)/(9(q+1)^2). At q=1/2, rho_{2,0}^{(10)} = -1/6 < 0.",
+      "D": 10,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "q": "1/2"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -25,
+          144
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          16
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -1,
+          "den": 6,
+          "decimal": -0.16666666666666666
+        },
+        "2": {
+          "num": 1,
+          "den": 18,
+          "decimal": 0.05555555555555555
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -1,
+        "den": 6,
+        "decimal": -0.16666666666666666
+      },
+      "lean_proof_hint": "Degree-2 even polynomial R_2(x; 1/2) = (1/16)*x^2 - 25/144. In D=10, rho_0 = -1/6 < 0. Immediate 3-line Lean proof!"
+    },
+    {
+      "witness_id": "W15_ClosedCoon_B1_D4_q1over2_n2_J0",
+      "family": "Family_B1_ClosedCoon_DoubleCopy",
+      "theorem_statement": "Closed-string symmetrized Coon double-copy (Family B1) violates unitarity even in D=4 at q=1/2, (n=2, J=0): rho_{2,0}^{(4)} = -11/72 < 0.",
+      "D": 4,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "q": "1/2"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -25,
+          144
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          16
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -11,
+          "den": 72,
+          "decimal": -0.1527777777777778
+        },
+        "2": {
+          "num": 1,
+          "den": 24,
+          "decimal": 0.041666666666666664
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -11,
+        "den": 72,
+        "decimal": -0.1527777777777778
+      },
+      "lean_proof_hint": "Degree-2 even polynomial in D=4 Legendre basis P_0=1, P_2=(3x^2-1)/2: rho_0 = -11/72 < 0."
+    },
+    {
+      "witness_id": "W16_ClosedCoon_B2_D10_q1over3_n2_J0",
+      "family": "Family_B2_ClosedCoon_SymRoot",
+      "theorem_statement": "Closed-string symmetric-root logarithmic Coon (Family B2) violates unitarity in D=10 for ALL 0 < q < 1/2 at (n=2, J=0): rho_{2,0}^{(10)}(q) = -(q-2)(2q-1)/(9(q+1)^2). At q=1/3, rho_{2,0}^{(10)} = -5/144 < 0.",
+      "D": 10,
+      "n": 2,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "q": "1/3",
+        "threshold_n2": "1/2"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -1,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -5,
+          "den": 144,
+          "decimal": -0.034722222222222224
+        },
+        "2": {
+          "num": 2,
+          "den": 9,
+          "decimal": 0.2222222222222222
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -5,
+        "den": 144,
+        "decimal": -0.034722222222222224
+      },
+      "lean_proof_hint": "Degree-2 even polynomial R_2(x; 1/3) = (1/4)*x^2 - 1/16. In D=10, rho_0 = -5/144 < 0. Immediate 3-line Lean proof!"
+    },
+    {
+      "witness_id": "W17_ClosedCoon_B2_D10_q1over2_n3_J0",
+      "family": "Family_B2_ClosedCoon_SymRoot",
+      "theorem_statement": "Even at the n=2 threshold q=1/2, Family B2 violates unitarity in D=10 at the very next level (n=3, J=0): rho_{3,0}^{(10)} = -271/174636 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 0,
+      "even_only": true,
+      "parameter": {
+        "q": "1/2"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          25,
+          28224
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -13,
+          288
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          49,
+          576
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -271,
+          "den": 174636,
+          "decimal": -0.0015517991708467898
+        },
+        "2": {
+          "num": -11,
+          "den": 2106,
+          "decimal": -0.0052231718898385565
+        },
+        "4": {
+          "num": 245,
+          "den": 5148,
+          "decimal": 0.04759129759129759
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -271,
+        "den": 174636,
+        "decimal": -0.0015517991708467898
+      },
+      "lean_proof_hint": "Degree-4 even polynomial in D=10 Gegenbauer basis; exact rational rho_{3,0}^{(10)} < 0."
+    },
+    {
+      "witness_id": "W18_OpenCoon_D10_q9over10_n3_J0",
+      "family": "Family_B3_OpenCoon",
+      "theorem_statement": "In D=10, the open-string Coon amplitude violates unitarity for ALL q in (0.8711, 1) at (n=3, J=0): rho_{3,0}^{(10)}(q) = (q-1)(5q^6+15q^5+30q^4+22q^3-27q-18)/(18(q+1)(q^2+q+1)) < 0. Any infinitesimal q-deformation of the 10D open superstring immediately introduces a ghost! At q=9/10, rho_{3,0}^{(10)} = -109679/20596000 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 0,
+      "even_only": false,
+      "parameter": {
+        "q": "9/10",
+        "infinitesimal_nogo_interval": "(0.87107..., 1)"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -7045511,
+          205960000
+        ],
+        [
+          54441,
+          380000
+        ],
+        [
+          197559,
+          760000
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -109679,
+          "den": 20596000,
+          "decimal": -0.005325257331520683
+        },
+        "1": {
+          "num": 54441,
+          "den": 380000,
+          "decimal": 0.1432657894736842
+        },
+        "2": {
+          "num": 21951,
+          "den": 95000,
+          "decimal": 0.23106315789473683
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -109679,
+        "den": 20596000,
+        "decimal": -0.005325257331520683
+      },
+      "lean_proof_hint": "Degree-2 polynomial in x expanded in D=10 Gegenbauer P_0, P_1, P_2^(10). Exact rational rho_{3,0}^{(10)} < 0 by ring + norm_num."
+    },
+    {
+      "witness_id": "W19_OpenCoon_D10_q19over20_n3_J0",
+      "family": "Family_B3_OpenCoon",
+      "theorem_statement": "Open-string Coon amplitude at q=19/20 in D=10 violates unitarity at (n=3, J=0): rho_{3,0}^{(10)} = -191099021/25631424000 < 0.",
+      "D": 10,
+      "n": 3,
+      "J": 0,
+      "even_only": false,
+      "parameter": {
+        "q": "19/20"
+      },
+      "residue_poly_x_coeffs": [
+        [
+          -401503407,
+          9493120000
+        ],
+        [
+          989881,
+          12480000
+        ],
+        [
+          7826119,
+          24960000
+        ]
+      ],
+      "gegenbauer_decomp": {
+        "0": {
+          "num": -191099021,
+          "den": 25631424000,
+          "decimal": -0.00745565369290446
+        },
+        "1": {
+          "num": 989881,
+          "den": 12480000,
+          "decimal": 0.07931738782051283
+        },
+        "2": {
+          "num": 7826119,
+          "den": 28080000,
+          "decimal": 0.2787079415954416
+        }
+      },
+      "negative_coeff": {
+        "J": 0,
+        "num": -191099021,
+        "den": 25631424000,
+        "decimal": -0.00745565369290446
+      },
+      "lean_proof_hint": "Degree-2 polynomial in x expanded in D=10 Gegenbauer P_0, P_1, P_2^(10)."
+    }
+  ]
+}

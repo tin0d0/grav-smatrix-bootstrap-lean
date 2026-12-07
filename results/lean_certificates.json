@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "measure": "dnu=2 dmu; integral of 1 equals g0; z=1/m^2",
+  "inequality": "upper*g0 - dot(direction,(g2,g3,g4)) >= 0",
+  "proof": "Mass quarters, degree max(4,level) Bernstein coefficients; spins 0,2,4,6 then all powers of J-8. Add strict_margin_per_unit_g0 for strict pointwise positivity.",
+  "null_degree": 4,
+  "ratio_certificates": {
+    "4": [
+      {
+        "direction": [
+          "1",
+          "0",
+          "0"
+        ],
+        "upper": "1/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "-1",
+          "0",
+          "0"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "1",
+          "0"
+        ],
+        "upper": "3/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "-1",
+          "0"
+        ],
+        "upper": "25/16458",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "800/2743",
+          "s^0t^3-s^3t^0": "11887/8229",
+          "s^0t^4-s^4t^0": "3475/2743",
+          "s^1t^3-s^3t^1": "-18227/5486"
+        },
+        "strict_upper": "12500008229/8229000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "1"
+        ],
+        "upper": "1/4",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "250000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      }
+    ],
+    "5": [
+      {
+        "direction": [
+          "1",
+          "0",
+          "0"
+        ],
+        "upper": "1/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      },
+      {
+        "direction": [
+          "-1",
+          "0",
+          "0"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      },
+      {
+        "direction": [
+          "0",
+          "1",
+          "0"
+        ],
+        "upper": "3/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      },
+      {
+        "direction": [
+          "0",
+          "-1",
+          "0"
+        ],
+        "upper": "440/296463",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "28160/98821",
+          "s^0t^3-s^3t^0": "438829/296463",
+          "s^0t^4-s^4t^0": "122320/98821",
+          "s^1t^3-s^3t^1": "-334522/98821"
+        },
+        "strict_upper": "440000296463/296463000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "1"
+        ],
+        "upper": "1/4",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "250000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 196
+      }
+    ],
+    "6": [
+      {
+        "direction": [
+          "1",
+          "0",
+          "0"
+        ],
+        "upper": "1/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "-1",
+          "0",
+          "0"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "1",
+          "0"
+        ],
+        "upper": "3/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "-1",
+          "0"
+        ],
+        "upper": "5/3426",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "160/571",
+          "s^0t^3-s^3t^0": "2579/1713",
+          "s^0t^4-s^4t^0": "695/571",
+          "s^1t^3-s^3t^1": "-1960/571"
+        },
+        "strict_upper": "2500001713/1713000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "1"
+        ],
+        "upper": "1/4",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "250000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      }
+    ],
+    "10": [
+      {
+        "direction": [
+          "1",
+          "0",
+          "0"
+        ],
+        "upper": "1/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "-1",
+          "0",
+          "0"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "1",
+          "0"
+        ],
+        "upper": "3/2",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1500000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "-1",
+          "0"
+        ],
+        "upper": "20/14259",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "1280/4753",
+          "s^0t^3-s^3t^0": "22297/14259",
+          "s^0t^4-s^4t^0": "5560/4753",
+          "s^1t^3-s^3t^1": "-16871/4753"
+        },
+        "strict_upper": "20000014259/14259000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "1"
+        ],
+        "upper": "1/4",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "250000001/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      },
+      {
+        "direction": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "upper": "0",
+        "null_multipliers": {
+          "s^0t^1-s^1t^0": "0",
+          "s^0t^2-s^2t^0": "0",
+          "s^0t^3-s^3t^0": "0",
+          "s^0t^4-s^4t^0": "0",
+          "s^1t^3-s^3t^1": "0"
+        },
+        "strict_upper": "1/1000000000",
+        "strict_margin_per_unit_g0": "1/1000000000",
+        "verified_bernstein_and_tail_coefficients": 197
+      }
+    ]
+  },
+  "gravity": {
+    "a": "9/10",
+    "smearing": "wG=p\u00b2(1-p/a)^n, w0=wG(1-p\u00b2)",
+    "n": 4,
+    "g0_upper": "140000/4671",
+    "denominator": "(1-a^2 r^2 z)^(11/2)",
+    "variables": [
+      "r=p/a",
+      "z=1/m^2"
+    ],
+    "fourth_derivative_bernstein": [
+      [
+        "48",
+        "56",
+        "1995361/25000",
+        "12121479/100000",
+        "4549313/25000",
+        "2638591/10000",
+        "184323/500"
+      ],
+      [
+        "48",
+        "56",
+        "938213/12500",
+        "5199507/50000",
+        "1770229/12500",
+        "933803/5000",
+        "59559/250"
+      ],
+      [
+        "48",
+        "2773/50",
+        "2404552/34375",
+        "39155446179/440000000",
+        "6073027163/55000000",
+        "529611643/4000000",
+        "168774411/1100000"
+      ],
+      [
+        "48",
+        "2719/50",
+        "8845117/137500",
+        "33154254999/440000000",
+        "4704067439/55000000",
+        "4114789157/44000000",
+        "542024259/5500000"
+      ],
+      [
+        "48",
+        "1319/25",
+        "39952133/687500",
+        "13746099051/220000000",
+        "1781929739479/27500000000",
+        "354924331117/5500000000",
+        "67926066753/1100000000"
+      ],
+      [
+        "48",
+        "253/5",
+        "14111627/275000",
+        "22052662461/440000000",
+        "516678955783/11000000000",
+        "8402326529/200000000",
+        "1431048903/40000000"
+      ],
+      [
+        "48",
+        "479/10",
+        "1100959/25000",
+        "33727635459/880000000",
+        "2439990875263/77000000000",
+        "37895049285199/1540000000000",
+        "2721621105969/154000000000"
+      ],
+      [
+        "48",
+        "2233/50",
+        "10030253/275000",
+        "24156134379/880000000",
+        "42320946839/2200000000",
+        "2699041825999/220000000000",
+        "13706540499/2000000000"
+      ],
+      [
+        "48",
+        "1022/25",
+        "7948013/275000",
+        "3964721949/220000000",
+        "55563931403/5500000000",
+        "24788978459/5000000000",
+        "267060171/125000000"
+      ],
+      [
+        "48",
+        "914/25",
+        "7457179/343750",
+        "145904751/13750000",
+        "15289974023/3437500000",
+        "56405932687/34375000000",
+        "37515319329/68750000000"
+      ],
+      [
+        "48",
+        "317/10",
+        "2104999/137500",
+        "309731679/55000000",
+        "2382184757/1375000000",
+        "585354413/1250000000",
+        "3129379401/27500000000"
+      ],
+      [
+        "48",
+        "263/10",
+        "64363/6250",
+        "7721019/2500000",
+        "24238699/31250000",
+        "843998867/5000000000",
+        "3949693419/125000000000"
+      ],
+      [
+        "48",
+        "509/25",
+        "73/10",
+        "571311/250000",
+        "2036401/3125000",
+        "435045793/2500000000",
+        "5536427043/125000000000"
+      ]
+    ],
+    "minimum": "3949693419/125000000000",
+    "domain": "D >= 5 via sphere restriction",
+    "source": "https://arxiv.org/abs/2102.08951, eqs. (3.37), (3.41)",
+    "strictness": "Angular term nonnegative; positive integrated 2(p^2 z)^2/(1-(p^2 z)^2) for every finite mass and spin."
+  }
+}
