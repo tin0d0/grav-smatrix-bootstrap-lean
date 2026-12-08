@@ -1,9 +1,13 @@
 # Gravitational S-Matrix Bootstrap in Lean 4
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24944450.svg)](https://doi.org/10.5281/zenodo.24944450)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24944450.svg)](https://doi.org/10.5281/zenodo.24944450)
+[![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24980550.svg)](https://doi.org/10.5281/zenodo.24980550)
+[![Paper 3 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24980705.svg)](https://doi.org/10.5281/zenodo.24980705)
 
 **Author:** Valentino Dore  
-**Paper #1 Preprint (`v1.0` tag — Zenodo / CERN):** [https://doi.org/10.5281/zenodo.24944450](https://doi.org/10.5281/zenodo.24944450) ([Record 24944450](https://zenodo.org/records/24944450))  
+**Paper #1 (`v1.0` — Gravitational S-Matrix Bootstrap in Lean 4):** [https://doi.org/10.5281/zenodo.24944450](https://doi.org/10.5281/zenodo.24944450) ([Record 24944450](https://zenodo.org/records/24944450) · `paper/`)  
+**Paper #2 (`v2.0` — Cosmic Causality Cages & DESI / Supernova Forensics):** [https://doi.org/10.5281/zenodo.24980550](https://doi.org/10.5281/zenodo.24980550) ([Record 24980550](https://zenodo.org/records/24980550) · `paper2/`)  
+**Paper #3 (`v2.0` — Quantum Gravity Frontier, Extremal Kerr, GWTC-5.0 & $D=10$ String Corner):** [https://doi.org/10.5281/zenodo.24980705](https://doi.org/10.5281/zenodo.24980705) ([Record 24980705](https://zenodo.org/records/24980705) · `paper3/`)  
 **Release `v2.0`:** Expands the verified Lean 4.36 + Mathlib library to **27 modules · 55,074 LOC · 2,827 declarations · 1,580 theorems/lemmas** (`lake build`: **7,306 jobs, exit 0**, **0 `sorry`**, **0 custom `axiom`**, **0 `native_decide`**; `#print axioms` = exclusively `[propext, Classical.choice, Quot.sound]`), while preserving Paper #1 (`v1.0` tag & `paper/`) completely intact.
 
 > **License & Access:** Open-access public release — code & Lean 4 formalization under the [MIT License](LICENSE); manuscripts under `CC BY 4.0`.
@@ -38,4 +42,4 @@ cd ../paper
 tectonic main.tex
 ```
 
-Tag `v1.0` marks the exact Paper #1 Zenodo release (`10.5281/zenodo.24944450`); tag `v2.0` adds the four new Lean 4 modules (`TidalLoveAndExtremalKerr`, `StringCornerSiege`, `SharpUnconditionalAndLoops`, `CosmicCausalityCage`) and Phases 10–17 verification suites (`GWTC-5.0`, `DES-Dovekie`, `Union3`, `ZTF DR2`, `ACT DR6`).
+Tag `v1.0` marks the exact Paper #1 Zenodo release (`10.5281/zenodo.24944450`); tag `v2.0` adds the four new Lean 4 modules (`TidalLoveAndExtremalKerr`, `StringCornerSiege`, `SharpUnconditionalAndLoops`, `CosmicCausalityCage`) and Phases 10–17 verification suites (`GWTC-5.0`, `DES-Dovekie`, `Union3`, `ZTF DR2`, `ACT DR6`) accompanying Paper #2 (`10.5281/zenodo.24980550`) and Paper #3 (`10.5281/zenodo.24980705`).
